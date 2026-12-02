@@ -35,6 +35,7 @@ function render(){
  el('caption').textContent=descriptions[s.view];
  el('canvas').innerHTML=filtered.length?chart(filtered,edges,s,db).svg:'<div class="empty">没有符合条件的节点。可调整年份、分支或搜索词。</div>';
  const chosen=db.get(s.selected);el('detail').innerHTML=chosen?card(chosen):'<p>选择图中节点查看研究卡。</p>';
+ el('chartTools').innerHTML=s.view==='graph'?[0,1,2].map(d=>'<button data-depth="'+d+'" aria-pressed="'+(s.depth===d)+'">'+(d?d+' 跳邻域':'完整网络')+'</button>').join(''):'';
  // view controls
 }
 el('branch').innerHTML='<option value="">全部分支</option>'+branches.map(b=>'<option>'+b+'</option>').join('');
@@ -45,7 +46,8 @@ el('search').oninput=e=>update({query:(e.target as HTMLInputElement).value});
 el('kind').onchange=e=>update({kind:(e.target as HTMLSelectElement).value});
 el('branch').onchange=e=>update({branch:(e.target as HTMLSelectElement).value});
 el('year').oninput=e=>update({year:Number((e.target as HTMLInputElement).value)});
-document.addEventListener('click',e=>{const t=(e.target as Element).closest<HTMLElement>('[data-node],[data-view]');if(t?.dataset.node)update({selected:t.dataset.node});if(t?.dataset.view)update({view:t.dataset.view});});
+document.addEventListener('click',e=>{const depth=(e.target as Element).closest<HTMLElement>('[data-depth]');if(depth)update({depth:Number(depth.dataset.depth)});
+ const t=(e.target as Element).closest<HTMLElement>('[data-node],[data-view]');if(t?.dataset.node)update({selected:t.dataset.node});if(t?.dataset.view)update({view:t.dataset.view});});
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test((e.target as Element).tagName))return;if(e.key==='t')el('theme').click();if(e.key==='/'){e.preventDefault();el('search').focus();}if(['Enter',' '].includes(e.key)){const id=(e.target as HTMLElement).dataset?.node;if(id){e.preventDefault();update({selected:id});}}});
 window.addEventListener('hashchange',()=>{s=decode(location.hash);render();});
 render();
