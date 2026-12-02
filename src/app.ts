@@ -1,3 +1,4 @@
+import {svgSnapshot,pngSnapshot} from './snapshot';
 import {bindCamera,home,zoom,directional} from './camera';
 import {bindLasso} from './lasso';
 import {hubEdges,creditRoles,shortest} from './network';
@@ -85,6 +86,10 @@ function render(){
      const pos=marks.map(m=>{const v=m.transform.baseVal.getItem(0).matrix;return {id:m.dataset.node!,x:v.e,y:v.f};});const next=directional(pos,id,...d[e.key]);marks.forEach(m=>m.setAttribute('tabindex',m.dataset.node===next?'0':'-1'));marks.find(m=>m.dataset.node===next)?.focus();});
    el('chartTools').insertAdjacentHTML('beforeend','<button data-zoom="in" aria-label="放大图谱">＋</button><button data-zoom="out" aria-label="缩小图谱">−</button><button data-zoom="home">复位视野</button>');
  }
+ if(activeSvg){el('chartTools').insertAdjacentHTML('beforeend','<button id="exportSvg" title="保存矢量快照">SVG</button><button id="exportPng" title="保存高清图像">PNG</button><span id="exportStatus" role="status"></span>');
+ const snap=()=>svgSnapshot(activeSvg,palette),name='lineage-'+s.view+'-'+s.year;
+ el('exportSvg').onclick=()=>download(new Blob([snap()],{type:'image/svg+xml'}),name+'.svg');
+ el('exportPng').onclick=async()=>{try{const blob=await pngSnapshot(snap());download(blob,name+'.png');el('exportStatus').textContent='PNG 已生成';}catch(err){el('exportStatus').textContent=String(err);}};}
  // view controls
 }
 el('branch').innerHTML='<option value="">全部分支</option>'+branches.map(b=>'<option>'+b+'</option>').join('');
