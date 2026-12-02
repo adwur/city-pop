@@ -1,6 +1,6 @@
 import type {Filters} from './engine';
 export interface State extends Filters {view:string;selected:string;theme:string;depth:number;hub:string}
-export const views:Record<string,string>={quadrant:'双轴象限',graph:'谱系网络',timeline:'代际时间轴'};
+export const views:Record<string,string>={quadrant:'双轴象限',graph:'谱系网络',timeline:'代际时间轴',matrix:'销量与回流'};
 export const initial:State={view:'quadrant',year:2025,kind:'',branch:'',query:'',selected:'tatsuro',theme:'paper',depth:1,hub:''};
 export function decode(hash:string):State {
   const p=new URLSearchParams(hash.replace(/^#/,'')),s={...initial};

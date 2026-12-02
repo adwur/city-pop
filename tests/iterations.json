@@ -93,5 +93,24 @@
       "frames": 9,
       "browser_ms": 60.4
     }
+  },
+  {
+    "id": 5,
+    "title": "发行影响与全球回流矩阵",
+    "status": "[KEPT]",
+    "metrics": {
+      "tests": 10,
+      "layout_ms": 6.63,
+      "render_ms": 26.54,
+      "overlaps": 0,
+      "clipped": 0,
+      "labelCount": 88,
+      "p99_ms": 0.0429,
+      "queries": 500,
+      "min_contrast": 5.56,
+      "clipping": 0,
+      "frames": 12,
+      "browser_ms": 61.6
+    }
   }
 ]

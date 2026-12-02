@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {matrix,levels} from '../src/market.ts';import {nodes} from '../src/data/catalog.ts';test('商业矩阵限专辑且将缺失和低量级分列',()=>{assert.notEqual(levels.indexOf('unknown'),levels.indexOf('limited'));const p=matrix(nodes);assert.equal(p.length,nodes.filter(n=>n.kind==='album').length);assert.ok(nodes.find(n=>n.id==='reflections')?.commercial==='exceptional'||nodes.find(n=>n.id==='reflections')?.commercial==='high');});

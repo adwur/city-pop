@@ -1,6 +1,6 @@
 import {hubEdges,creditRoles} from './network';
 import {nodes,edges} from './data/catalog';
-import {branches,roles} from './data/model';
+import {branches,roles,markets} from './data/model';
 import type {AtlasNode} from './data/model';
 import {query,createIndex} from './engine';
 import {chart,html,kindNames} from './chart';
@@ -11,16 +11,16 @@ const db=new Map(nodes.map(n=>[n.id,n]));
 const index=createIndex(nodes);
 let s=decode(location.hash);
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id)! as T;
-const icons:Record<string,string>={quadrant:'M3 12H21M12 3V21 M6 8h1m10 8h1m-11 2h1m8-12h1',timeline:'M3 6H21M3 12H21M3 18H21M7 4v4m7 2v4m3 2v4',graph:'M5 16L11 5 19 13 5 16 M11 5l3 14 M4 15h2m4-11h2m6 8h2'};
-const names:Record<string,string>={quadrant:'Quadrant Atlas',graph:'Lineage Graph',timeline:'Epoch Timeline'};
-const descriptions:Record<string,string>={quadrant:'横轴从欧美音乐根源走向日本本土歌谣，纵轴从夜间都市走向日间海岸。引线连接原始坐标与避让后的节点。',timeline:'1970 年代奠基、1978–1986 鼎盛、1987 至 1990 年代分化、2010 年后回流。横轴为入谱年，七条泳道标出分支；线段表示入选的跨分支关联。',graph:'箭头从来源指向作品或风格。选择节点可查看关联署名与风格判断。'};
+const icons:Record<string,string>={quadrant:'M3 12H21M12 3V21 M6 8h1m10 8h1m-11 2h1m8-12h1',matrix:'M3 3v18h18 M8 15h2v2H8z M14 7h2v2h-2z',timeline:'M3 6H21M3 12H21M3 18H21M7 4v4m7 2v4m3 2v4',graph:'M5 16L11 5 19 13 5 16 M11 5l3 14 M4 15h2m4-11h2m6 8h2'};
+const names:Record<string,string>={quadrant:'Quadrant Atlas',graph:'Lineage Graph',timeline:'Epoch Timeline',matrix:'Canon vs. Commercial'};
+const descriptions:Record<string,string>={quadrant:'横轴从欧美音乐根源走向日本本土歌谣，纵轴从夜间都市走向日间海岸。引线连接原始坐标与避让后的节点。',matrix:'横向比较发行时的日本商业影响，纵向比较当代海外传播。资料不足单列；同格排列仅为避让，细微位置没有额外含义。',timeline:'1970 年代奠基、1978–1986 鼎盛、1987 至 1990 年代分化、2010 年后回流。横轴为入谱年，七条泳道标出分支；线段表示入选的跨分支关联。',graph:'箭头从来源指向作品或风格。选择节点可查看关联署名与风格判断。'};
 const confidence={verified:'有据可查',consensus:'常见判断',debatable:'归类有争议'};
 function gauge(title:string,v:number){return '<div class="gauge">'+title+'<span>'+(v>0?'+':'')+v+'</span><i><b style="left:'+((v+100)/2)+'%"></b></i></div>';}
 function card(n:AtlasNode){
  const rel=edges.filter(e=>e.from===n.id||e.to===n.id);
  const chips=(list:typeof rel)=>list.map(e=>{const id=e.from===n.id?e.to:e.from;return '<button data-node="'+html(id)+'" title="'+html(e.musicology_note)+'">'+html(db.get(id)?.zh)+' · '+roles[e.role]+'</button>';}).join('');
  const works=rel.filter(e=>e.role==='artist'),credits=rel.filter(e=>['lyrics','composition','arrangement','production','bass','guitar','drums','member'].includes(e.role));
- return '<p class="kicker">研究卡 · '+kindNames[n.kind]+'</p><h3>'+html(n.zh)+'</h3><p class="en">'+html(n.en)+'</p><p class="meta">'+n.year+' · '+html(n.branch)+' · '+confidence[n.confidence]+'</p><h4 class="sectionTitle">双轴读数</h4>'+gauge('洋乐 ↔ 邦乐',n.x)+gauge('夜间 ↔ 日间',n.y)+'<h4 class="sectionTitle">听感与归类</h4><p>'+html(n.musicology_note)+'</p><a class="source" target="_blank" rel="noreferrer" href="'+html(n.source)+'">查阅资料 ↗</a>'+(works.length?'<h4 class="sectionTitle">作品与主艺人</h4><div class="chips">'+chips(works)+'</div>':'')+(credits.length?'<h4 class="sectionTitle">幕后与团员</h4><div class="chips">'+chips(credits)+'</div>':'');
+ return '<p class="kicker">研究卡 · '+kindNames[n.kind]+'</p><h3>'+html(n.zh)+'</h3><p class="en">'+html(n.en)+'</p><p class="meta">'+n.year+' · '+html(n.branch)+' · '+confidence[n.confidence]+'</p><h4 class="sectionTitle">双轴读数</h4>'+gauge('洋乐 ↔ 邦乐',n.x)+gauge('夜间 ↔ 日间',n.y)+'<h4 class="sectionTitle">听感与归类</h4><p>'+html(n.musicology_note)+'</p>'+(n.kind==='album'?'<h4 class="sectionTitle">发行与回流</h4><p class="meta">发行当年 '+markets[n.commercial!]+' · 当代回流 '+markets[n.revival!]+'</p><p>'+html(n.market_note)+'</p>'+(n.market_source?'<a class="source" href="'+html(n.market_source)+'" target="_blank" rel="noreferrer">市场资料 ↗</a>':''):'')+'<a class="source" target="_blank" rel="noreferrer" href="'+html(n.source)+'">查阅资料 ↗</a>'+(works.length?'<h4 class="sectionTitle">作品与主艺人</h4><div class="chips">'+chips(works)+'</div>':'')+(credits.length?'<h4 class="sectionTitle">幕后与团员</h4><div class="chips">'+chips(credits)+'</div>':'');
 }
 function update(part:Partial<State>){s={...s,...part};history.replaceState(null,'',encode(s));render();}
 function render(){
@@ -33,7 +33,7 @@ function render(){
  el('views').innerHTML=Object.entries(views).map(([key,name])=>'<button data-view="'+key+'" aria-pressed="'+(s.view===key)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="'+icons[key]+'"/></svg>'+name+'</button>').join('');
  const effectiveEdges=s.hub?hubEdges(edges,s.hub):edges;
  const eligible=s.hub?new Set([s.hub,...effectiveEdges.map(e=>e.to)]):undefined;
- const filtered=query(index,s).filter(n=>!eligible||eligible.has(n.id));
+ const filtered=query(index,s).filter(n=>(!eligible||eligible.has(n.id))&&(s.view!=='matrix'||n.kind==='album'));
  el('viewEn').textContent=names[s.view];el('viewTitle').textContent=views[s.view];el('count').textContent=filtered.length+' / '+nodes.length+' 节点';
  el('caption').textContent=descriptions[s.view];
  el('canvas').innerHTML=filtered.length?chart(filtered,effectiveEdges,s,db).svg:'<div class="empty">没有符合条件的节点。可调整年份、分支或搜索词。</div>';
