@@ -13,7 +13,7 @@ let s=decode(location.hash);
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id)! as T;
 const icons:Record<string,string>={quadrant:'M3 12H21M12 3V21 M6 8h1m10 8h1m-11 2h1m8-12h1',matrix:'M3 3v18h18 M8 15h2v2H8z M14 7h2v2h-2z',timeline:'M3 6H21M3 12H21M3 18H21M7 4v4m7 2v4m3 2v4',graph:'M5 16L11 5 19 13 5 16 M11 5l3 14 M4 15h2m4-11h2m6 8h2'};
 const names:Record<string,string>={quadrant:'Quadrant Atlas',graph:'Lineage Graph',timeline:'Epoch Timeline',matrix:'Canon vs. Commercial'};
-const descriptions:Record<string,string>={quadrant:'横轴从欧美音乐根源走向日本本土歌谣，纵轴从夜间都市走向日间海岸。引线连接原始坐标与避让后的节点。',matrix:'横向比较发行时的日本商业影响，纵向比较当代海外传播。资料不足单列；同格排列仅为避让，细微位置没有额外含义。',timeline:'1970 年代奠基、1978–1986 鼎盛、1987 至 1990 年代分化、2010 年后回流。横轴为入谱年，七条泳道标出分支；线段表示入选的跨分支关联。',graph:'箭头从来源指向作品或风格。选择节点可查看关联署名与风格判断。'};
+const descriptions:Record<string,string>={quadrant:'横轴从欧美音乐根源走向日本本土歌谣，纵轴从夜间都市走向日间海岸。引线连接原始坐标与避让后的节点。金色轨迹为逐年累计的艺人与专辑样本重心。',matrix:'横向比较发行时的日本商业影响，纵向比较当代海外传播。资料不足单列；同格排列仅为避让，细微位置没有额外含义。',timeline:'1970 年代奠基、1978–1986 鼎盛、1987 至 1990 年代分化、2010 年后回流。横轴为入谱年，七条泳道标出分支；线段表示入选的跨分支关联。',graph:'箭头从来源指向作品或风格。选择节点可查看关联署名与风格判断。'};
 const confidence={verified:'有据可查',consensus:'常见判断',debatable:'归类有争议'};
 function gauge(title:string,v:number){return '<div class="gauge">'+title+'<span>'+(v>0?'+':'')+v+'</span><i><b style="left:'+((v+100)/2)+'%"></b></i></div>';}
 function card(n:AtlasNode){
@@ -23,7 +23,11 @@ function card(n:AtlasNode){
  return '<p class="kicker">研究卡 · '+kindNames[n.kind]+'</p><h3>'+html(n.zh)+'</h3><p class="en">'+html(n.en)+'</p><p class="meta">'+n.year+' · '+html(n.branch)+' · '+confidence[n.confidence]+'</p><h4 class="sectionTitle">双轴读数</h4>'+gauge('洋乐 ↔ 邦乐',n.x)+gauge('夜间 ↔ 日间',n.y)+'<h4 class="sectionTitle">听感与归类</h4><p>'+html(n.musicology_note)+'</p>'+(n.kind==='album'?'<h4 class="sectionTitle">发行与回流</h4><p class="meta">发行当年 '+markets[n.commercial!]+' · 当代回流 '+markets[n.revival!]+'</p><p>'+html(n.market_note)+'</p>'+(n.market_source?'<a class="source" href="'+html(n.market_source)+'" target="_blank" rel="noreferrer">市场资料 ↗</a>':''):'')+'<a class="source" target="_blank" rel="noreferrer" href="'+html(n.source)+'">查阅资料 ↗</a>'+(works.length?'<h4 class="sectionTitle">作品与主艺人</h4><div class="chips">'+chips(works)+'</div>':'')+(credits.length?'<h4 class="sectionTitle">幕后与团员</h4><div class="chips">'+chips(credits)+'</div>':'');
 }
 function update(part:Partial<State>){s={...s,...part};history.replaceState(null,'',encode(s));render();}
+let playTimer:ReturnType<typeof setInterval>|undefined, lastYear=s.year;
+function stopPlay(){if(playTimer!==undefined){clearInterval(playTimer);playTimer=undefined;}}
 function render(){
+ const oldCenter=document.querySelector<SVGCircleElement>('#centroid');
+ const oldXY=oldCenter?[oldCenter.cx.baseVal.value,oldCenter.cy.baseVal.value]:undefined;
  const palette=s.theme==='slate'?themes.slate:themes.paper;
  for(const [k,v] of Object.entries(palette))document.documentElement.style.setProperty('--'+k,v);
  el<HTMLInputElement>('search').value=s.query;
@@ -43,6 +47,12 @@ function render(){
  el('filterExtra').innerHTML='<label>幕后枢纽 <select id="hub"><option value="">全部关联</option>'+hubs.map(n=>'<option value="'+html(n.id)+'" '+(n.id===s.hub?'selected':'')+'>'+html(n.zh)+'</option>').join('')+'</select></label>';
  el('hub').onchange=e=>{const hub=(e.target as HTMLSelectElement).value;update({hub,selected:hub||s.selected,view:hub?'graph':s.view});};
  el('extra').innerHTML=s.query&&filtered.length?'<section class="sheet"><h4>检索结果 · '+filtered.length+'</h4><div class="chips">'+filtered.slice(0,40).map(n=>'<button data-node="'+html(n.id)+'">'+html(n.zh)+' · '+n.year+'</button>').join('')+'</div></section>':'';
+ if(s.view==='quadrant'&&oldXY&&lastYear!==s.year&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const mark=document.querySelector<SVGCircleElement>('#centroid');if(mark){const dx=oldXY[0]-mark.cx.baseVal.value,dy=oldXY[1]-mark.cy.baseVal.value;mark.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:240,easing:'ease-out'});}
+ }
+ lastYear=s.year;
+ el('filterExtra').insertAdjacentHTML('beforeend','<button id="play" aria-pressed="'+(playTimer!==undefined)+'">'+(playTimer===undefined?'▷ 播放年代':'暂停播放')+'</button>');
+ el('play').onclick=()=>{if(playTimer!==undefined){stopPlay();render();return;}if(s.year>=2025)update({year:1970});playTimer=setInterval(()=>{if(s.year>=2025){stopPlay();render();}else update({year:s.year+1});},420);render();};
  // view controls
 }
 el('branch').innerHTML='<option value="">全部分支</option>'+branches.map(b=>'<option>'+b+'</option>').join('');

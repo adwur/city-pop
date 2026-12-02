@@ -131,5 +131,24 @@
       "frames": 12,
       "browser_ms": 64.2
     }
+  },
+  {
+    "id": 7,
+    "title": "年代播放与风格重心轨迹",
+    "status": "[KEPT]",
+    "metrics": {
+      "tests": 12,
+      "layout_ms": 6.99,
+      "render_ms": 47.61,
+      "overlaps": 0,
+      "clipped": 0,
+      "labelCount": 88,
+      "p99_ms": 0.234,
+      "queries": 500,
+      "min_contrast": 5.56,
+      "clipping": 0,
+      "frames": 12,
+      "browser_ms": 63
+    }
   }
 ]

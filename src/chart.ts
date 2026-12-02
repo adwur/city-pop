@@ -1,3 +1,4 @@
+import {trail} from './trajectory';
 import {matrix,marketAxes} from './market';
 import {timeline,timeAxes} from './chronology';
 import {neighbors} from './network';
@@ -25,5 +26,5 @@ export function chart(nodes:AtlasNode[],edges:Edge[],s:State,db:Map<string,Atlas
  const dots=pts.map(p=>{const n=db.get(p.id)!;const leader=!g&&Math.hypot(p.ax-p.x,p.ay-p.y)>6?'<path class="leader" d="M'+p.ax+' '+p.ay+'L'+p.x+' '+p.y+'"/>':'';
  return leader+'<g class="mark" opacity="'+(near&&!near.has(p.id)?.2:1)+'" data-node="'+html(p.id)+'" tabindex="0" role="button" aria-label="'+html(n.zh)+'" transform="translate('+p.x+' '+p.y+')"><title>'+html(n.zh+' · '+n.en+' · '+n.year)+'</title>'+(p.id===s.selected?'<circle class="selectedRing" r="10"/>':'')+'<circle r="8" fill="transparent"/>'+glyph(n)+'</g>';}).join('');
  const captions=labels(pts,db,s.selected).filter(l=>!near||near.has(l.id)).map(l=>'<text class="nodeLabel" data-node="'+html(l.id)+'" x="'+l.x+'" y="'+(l.y+13)+'" textLength="'+l.w+'" lengthAdjust="spacingAndGlyphs">'+html(l.text)+'</text>').join('');
- return {points:pts,svg:'<svg id="plot" viewBox="0 0 '+width+' '+height+'" role="group" aria-label="音乐谱系分析图"><defs><marker id="arrow" viewBox="0 0 10 10" refX="17" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted)"/></marker></defs><g id="scene">'+(s.view==='matrix'?marketAxes():s.view==='timeline'?timeAxes():g?'':axes())+links+dots+captions+'</g></svg>'};
+ return {points:pts,svg:'<svg id="plot" viewBox="0 0 '+width+' '+height+'" role="group" aria-label="音乐谱系分析图"><defs><marker id="arrow" viewBox="0 0 10 10" refX="17" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted)"/></marker></defs><g id="scene">'+(s.view==='matrix'?marketAxes():s.view==='timeline'?timeAxes():g?'':axes())+links+dots+(s.view==='quadrant'?trail(nodes,s.year):'')+captions+'</g></svg>'};
 }

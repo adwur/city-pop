@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {trajectory} from '../src/trajectory.ts';import {anchored} from '../src/engine.ts';test('轨迹仅计入当时已经出现的艺人与专辑',()=>{const a={kind:'artist',x:0,y:20,year:1971},b={kind:'album',x:40,y:50,year:1973};const p=trajectory([a,b,{...a,kind:'genre',year:1900}],1973);assert.equal(p.length,3);assert.equal(p[0].count,1);assert.equal(p[2].count,2);assert.equal(p[2].x,(anchored(a).x+anchored(b).x)/2);});
