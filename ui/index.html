@@ -1,6 +1,42 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F5F1E8"><title>City Pop & AOR · 音乐谱系交互图谱</title><!--CSS--></head><body>
-<header class="mast"><div class="identity"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="8"/></g><circle cx="24" cy="24" r="3" fill="currentColor"/></svg><div><h1>City Pop <i>&amp;</i> AOR</h1><p>音乐谱系交互图谱</p></div></div><div class="mastTools"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索艺人、唱片、流派…" aria-label="多语言检索"><kbd>/</kbd></label><button id="theme" title="主题切换 (T)" aria-label="切换主题">◐</button></div></header>
-<main><section class="intro"><div><p class="kicker" lang="en">City Pop &amp; AOR Lineage Atlas</p><h2>音乐谱系研究图谱</h2><p>从日本新音乐的源头，到海岸、都会与流媒体时代的回声。</p></div><div id="stats" class="stats"></div></section>
-<nav id="views" aria-label="分析视图"></nav><section class="filters" aria-label="图谱筛选"><label>类型 <select id="kind"><option value="">全部节点</option><option value="artist">艺人 / 幕后</option><option value="album">专辑</option><option value="genre">流派 / 根源</option></select></label><label>分支 <select id="branch"></select></label><label class="year">截至 <output id="yearOut"></output><input type="range" id="year" min="1970" max="2025" aria-label="年份上限"></label><div id="filterExtra"></div><button id="clear">重置筛选</button></section>
-<div class="workspace"><section class="canvasCard"><div class="chartHead"><div><p class="kicker" id="viewEn"></p><h3 id="viewTitle"></h3></div><span id="count"></span></div><div id="chartTools" class="tools"></div><div id="canvas"></div><div class="legend"><span><b class="dot"></b>艺人 / 幕后</span><span><b class="diamond"></b>专辑</span><span><b class="square"></b>流派 / 根源</span></div><p id="caption" class="caption"></p></section>
-<aside id="detail" aria-label="节点研究卡"></aside></div><section id="extra"></section><footer>City Pop &amp; AOR Lineage Atlas <span>音乐史研究 · 离线版本</span></footer></main><!--JS--></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F5F1E8"><title>City Pop &amp; AOR · 音乐图谱</title><!--CSS-->
+</head>
+<body>
+<header class="mast"><div class="mastInner">
+  <div class="identity"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="currentColor"/><g fill="none" stroke="var(--surface)" stroke-width="1.2"><path d="M7 22a16 16 0 0 1 17-15M11 23a12 12 0 0 1 12-12M16 24a8 8 0 0 1 7-9M39 24a16 16 0 0 1-16 15M35 24a12 12 0 0 1-12 11"/></g><circle cx="23" cy="23" r="4" fill="var(--surface)"/></svg><div><strong>City Pop <i>&amp;</i> AOR</strong><small>音乐谱系图谱</small></div></div>
+  <div class="mastTools"><div class="searchWrap"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="search" type="search" placeholder="搜唱片、艺人或流派" aria-label="搜索整个图谱" aria-controls="searchMatches"><kbd>/</kbd></label><div id="searchMatches" class="searchMatches" hidden></div></div><button id="theme" class="theme" aria-label="切换明暗主题" title="切换明暗主题（T）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="M12 3.7a8.3 8.3 0 0 1 0 16.6Z" fill="currentColor" stroke="none"/></svg></button></div>
+</div></header>
+<main>
+  <section class="cover" aria-labelledby="coverTitle">
+    <div class="coverText"><h1 id="coverTitle">City Pop 更像海岸，<br>还是深夜的城市？</h1>
+      <p>从山下达郎的《For You》到寺尾聪的《Reflections》，用六张唱片读懂声音里的风景。</p>
+      <button id="startGuide" class="primary">从六张唱片开始 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5.5 3.5 4.5 4.5-4.5 4.5"/></svg></button>
+    </div>
+    <figure class="coverImage"><img src="HARBOR_IMAGE" alt="夕阳下，从镰仓腰越海岸望向江之岛。" width="1100" height="443"><figcaption>镰仓 · 腰越海岸，2015</figcaption></figure>
+  </section>
+  <nav id="views" aria-label="选择想探索的问题"></nav>
+  <section id="explorer" aria-label="音乐研究图谱">
+    <div class="workspace">
+      <section class="canvasCard" aria-labelledby="viewTitle">
+        <div class="chartHead">
+          <div class="scopeRow"><div class="scopeSwitch" role="group" aria-label="选择图谱范围"><button id="scopeGuide">入门精选</button><button id="scopeAll">完整图谱</button></div><span id="count"></span></div>
+          <h2 id="viewTitle" tabindex="-1"></h2><p id="readHelp"></p>
+          <div class="disclosures"><details id="filtersPanel"><summary>筛选 <span id="filterTotal"></span></summary><section class="filters" aria-label="图谱筛选">
+            <label>节点类型 <select id="kind"><option value="">全部节点</option><option value="artist">艺人 / 幕后</option><option value="album">专辑</option><option value="genre">流派 / 根源</option></select></label>
+            <label>音乐分支 <select id="branch"></select></label><label class="year">截至 <output id="yearOut"></output><input type="range" id="year" min="1970" max="2025" aria-label="年份上限"></label>
+            <div id="filterExtra"></div><button id="clear">清除筛选</button>
+          </section></details><details id="toolsPanel"><summary>图表工具</summary><div id="chartTools" class="tools"></div><p id="caption" class="caption"></p></details></div>
+        </div>
+        <div id="canvas"></div>
+        <div id="legend" class="legend" aria-label="图例"></div>
+        <div id="choiceBox" class="choiceBox"><span id="choiceTitle"></span><div id="guideChoices" class="guideChoices"></div></div>
+      </section>
+      <aside id="detail" aria-label="所选音乐档案" tabindex="-1"></aside>
+    </div>
+    <div id="extra"></div>
+  </section>
+  <footer><span>City Pop &amp; AOR Lineage Atlas</span><span id="stats"></span><span class="photoCredit">封面摄影 <a href="https://commons.wikimedia.org/wiki/File:Kamakura_Enoshima_20151124.jpg" target="_blank" rel="noreferrer">Antilovsky</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>（缩放与裁切）</span></footer>
+</main><!--JS--></body></html>

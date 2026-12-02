@@ -1,3 +1,5 @@
+import {card} from './detail';
+import {guides, fullReading} from './guide';
 import { svgSnapshot, pngSnapshot } from './snapshot';
 import { bindCamera, home, zoom, directional } from './camera';
 import { bindLasso } from './lasso';
@@ -17,11 +19,11 @@ try {
 catch {
     patchMessage = '本地存储不可用或补丁无效，已载入基础知识库。';
 }
-import { branches, roles, markets } from './data/model';
-import type { AtlasNode } from './data/model';
+import { branches, roles } from './data/model';
+import type {AtlasNode} from './data/model';
 import { query, createIndex } from './engine';
-import { chart, html, kindNames } from './chart';
-import { decode, encode, views, initial, pin } from './state';
+import { chart, html } from './chart';
+import { decode, encode, views, pin } from './state';
 import type { State } from './state';
 import { themes } from './theme';
 let db = new Map(nodes.map(n => [n.id, n]));
@@ -29,17 +31,49 @@ let index = createIndex(nodes);
 let s = decode(location.hash);
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id)! as T;
 const icons: Record<string, string> = { quadrant: 'M3 12H21M12 3V21 M6 8h1m10 8h1m-11 2h1m8-12h1', matrix: 'M3 3v18h18 M8 15h2v2H8z M14 7h2v2h-2z', timeline: 'M3 6H21M3 12H21M3 18H21M7 4v4m7 2v4m3 2v4', graph: 'M5 16L11 5 19 13 5 16 M11 5l3 14 M4 15h2m4-11h2m6 8h2' };
-const names: Record<string, string> = { quadrant: 'Quadrant Atlas', graph: 'Lineage Graph', timeline: 'Epoch Timeline', matrix: 'Canon vs. Commercial' };
+
 const descriptions: Record<string, string> = { quadrant: '横轴从欧美音乐根源走向日本本土歌谣，纵轴从夜间都市走向日间海岸。引线连接原始坐标与避让后的节点。金色轨迹为逐年累计的艺人与专辑样本重心。', matrix: '横向为发行期日本商绩，纵向为复兴关注度代理。资料包括榜位、问卷、单曲传播与 Last.fm 累计听众，各卡片注明年份和口径。资料不足单列；同格排列仅为避让，细微位置没有额外含义。', timeline: '1970 年代奠基、1978–1986 鼎盛、1987 至 1990 年代分化、2010 年后回流。横轴为入谱年，七条泳道标出分支；线段表示入选的跨分支关联。', graph: '箭头从来源指向作品或风格。选择节点可查看关联署名与风格判断。' };
 const confidence = { verified: '有据可查', consensus: '常见判断', debatable: '归类有争议' };
-function gauge(title: string, v: number) { return '<div class="gauge">' + title + '<span>' + (v > 0 ? '+' : '') + v + '</span><i><b style="left:' + ((v + 100) / 2) + '%"></b></i></div>'; }
-function card(n: AtlasNode) {
-    const rel = edges.filter(e => e.from === n.id || e.to === n.id);
-    const chips = (list: typeof rel) => list.map(e => { const id = e.from === n.id ? e.to : e.from; return '<button data-node="' + html(id) + '" title="' + html(e.musicology_note) + '">' + html(db.get(id)?.zh) + ' · ' + roles[e.role] + '</button>'; }).join('');
-    const works = rel.filter(e => e.role === 'artist'), credits = rel.filter(e => ['lyrics', 'composition', 'arrangement', 'production', 'bass', 'guitar', 'drums', 'member'].includes(e.role));
-    return '<p class="kicker">研究卡 · ' + kindNames[n.kind] + '</p><h3>' + html(n.zh) + '</h3><p class="en">' + html(n.en) + '</p><p class="meta">' + n.year + ' · ' + html(n.branch) + ' · ' + confidence[n.confidence] + '</p><h4 class="sectionTitle">双轴读数</h4>' + gauge('洋乐 ↔ 邦乐', n.x) + gauge('夜间 ↔ 日间', n.y) + '<h4 class="sectionTitle">听感与归类</h4><p>' + html(n.musicology_note) + '</p>' + (n.kind === 'album' ? '<h4 class="sectionTitle">发行与回流</h4><p class="meta">发行当年 ' + markets[n.commercial!] + ' · 当代回流 ' + markets[n.revival!] + '</p><p>' + html(n.market_note) + '</p>' + (n.commercial_source ? '<a class="source" href="' + html(n.commercial_source) + '" target="_blank" rel="noreferrer">商绩资料 ↗</a> ' : '') + (n.market_source ? '<a class="source" href="' + html(n.market_source) + '" target="_blank" rel="noreferrer">市场资料 ↗</a>' : '') : '') + '<a class="source" target="_blank" rel="noreferrer" href="' + html(n.source) + '">查阅资料 ↗</a>' + (works.length ? '<h4 class="sectionTitle">作品与主艺人</h4><div class="chips">' + chips(works) + '</div>' : '') + (credits.length ? '<h4 class="sectionTitle">幕后与团员</h4><div class="chips">' + chips(credits) + '</div>' : '');
+let searchActive = false;
+let visibleIds = new Set<string>();
+function choiceButton(n: AtlasNode) {
+    const name=n.kind==='album'?n.en:n.zh;
+    return '<button data-node="'+html(n.id)+'" aria-pressed="'+(n.id===s.selected)+'">'+html(name)+'</button>';
 }
-function update(part: Partial<State>) { s = { ...s, ...part }; history.replaceState(null, '', encode(s)); render(); }
+function displayChoices(list: AtlasNode[]) {
+    if(s.view!=='quadrant') return list.map(choiceButton).join('');
+    return [{name:'偏日间海岸',items:list.filter(n=>n.y>=0)},{name:'偏夜间都市',items:list.filter(n=>n.y<0)}]
+        .map(group=>'<div class="choiceGroup"><small>'+group.name+'</small><div>'+group.items.map(choiceButton).join('')+'</div></div>').join('');
+}
+function update(part: Partial<State>) {
+    s = {...s, ...part};
+    render();
+    history.replaceState(null, '', encode(s));
+}
+function focusExplorer() {
+    el('viewTitle').focus({preventScroll:true});
+    el('views').scrollIntoView({block:'start',behavior:'instant'});
+}
+function openGuide(view:string) {
+    stopPlay();
+    camera=home();
+    lassoOn=false;
+    lassoIds=[];
+    searchActive=false;
+    update({view,scope:'guide',kind:'',branch:'',year:2025,certainty:'',query:'',hub:'',depth:1,selected:guides[view].selected});
+}
+function selectNode(id:string, fromMap=false) {
+    if(!db.has(id)) return;
+    if(!visibleIds.has(id)) {
+        update({selected:id,scope:'all',view:s.view==='matrix'&&db.get(id)!.kind!=='album'?'quadrant':s.view,kind:'',branch:'',year:2025,certainty:'',query:'',hub:''});
+    } else {
+        update({selected:id});
+    }
+    if(fromMap&&matchMedia('(max-width: 780px)').matches) {
+        el('detail').focus({preventScroll:true});
+        el('detail').scrollIntoView({block:'start',behavior:'instant'});
+    }
+}
 let camera = home(), cameraView = s.view;
 let pathDirected = false;
 let lassoOn = false, lassoIds: string[] = [];
@@ -54,32 +88,58 @@ function render() {
     const palette = s.theme === 'slate' ? themes.slate : themes.paper;
     for (const [k, v] of Object.entries(palette))
         document.documentElement.style.setProperty('--' + k, v);
+    document.documentElement.dataset.theme=s.theme;
     el<HTMLInputElement>('search').value = s.query;
     el<HTMLSelectElement>('kind').value = s.kind;
     el<HTMLSelectElement>('branch').value = s.branch;
     el<HTMLInputElement>('year').value = String(s.year);
     el('yearOut').textContent = String(s.year);
     el('theme').setAttribute('aria-label', s.theme === 'slate' ? '切换纸感日间主题' : '切换低蓝光暮色主题');
-    el('views').innerHTML = Object.entries(views).map(([key, name]) => '<button data-view="' + key + '" aria-pressed="' + (s.view === key) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="' + icons[key] + '"/></svg>' + name + '</button>').join('');
+    el('views').innerHTML = Object.entries(views).map(([key,name]) =>
+        '<button data-view="'+key+'" aria-pressed="'+(s.view===key)+'"><span class="viewIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="'+icons[key]+'"/></svg></span><span><strong>'+name+'</strong><small>'+guides[key].tabQuestion+'</small></span></button>').join('');
     const effectiveEdges = s.hub ? hubEdges(edges, s.hub) : edges;
     if (s.hub) {
         const works = new Set(effectiveEdges.filter(e => db.get(e.to)?.kind === 'album').map(e => e.to));
         effectiveEdges.push(...edges.filter(e => e.role === 'artist' && works.has(e.to)));
     }
     const eligible = s.hub ? new Set([s.hub, ...effectiveEdges.flatMap(e => [e.from, e.to])]) : undefined;
-    const filtered = query(index, s).filter(n => (!eligible || eligible.has(n.id)) && (s.view !== 'matrix' || n.kind === 'album'));
-    el('viewEn').textContent = names[s.view];
-    el('viewTitle').textContent = views[s.view];
-    el('count').textContent = filtered.length + ' / ' + nodes.length + ' 节点';
+    const guide=guides[s.view];
+    const inGuide=s.scope==='guide';
+    const matches=query(index,s).filter(n=>(!eligible||eligible.has(n.id))&&(s.view!=='matrix'||n.kind==='album'));
+    const filtered=inGuide?guide.ids.flatMap(id=>matches.filter(n=>n.id===id)):matches;
+    visibleIds=new Set(filtered.map(n=>n.id));
+    if(!visibleIds.has(s.selected)) s.selected=filtered[0]?.id??'';
+    el('scopeGuide').setAttribute('aria-pressed',String(inGuide));
+    el('scopeAll').setAttribute('aria-pressed',String(!inGuide));
+    el('scopeAll').setAttribute('aria-label','探索完整图谱，共 '+nodes.length+' 个节点');
+    el('explorer').classList.toggle('guided',inGuide);
+    el('explorer').dataset.chart=s.view;
+    el('viewTitle').textContent=inGuide?guide.title:views[s.view]+' · 全部资料';
+    el('readHelp').textContent=inGuide?guide.reading:fullReading[s.view];
+    el('count').textContent=inGuide?filtered.length+(filtered.every(n=>n.kind==='album')?' 张唱片':' 个节点'):filtered.length+' / '+nodes.length+' 个节点';
+    const filters=[s.kind,s.branch,s.query,s.certainty,s.hub,s.year<2025].filter(Boolean).length;
+    el('filterTotal').textContent=filters?String(filters):'';
+    el('legend').innerHTML=inGuide&&s.view==='quadrant'?'':s.view==='matrix'?
+        '<span><b class="diamond"></b>一张专辑</span>':
+        '<span><b class="dot"></b>艺人 / 幕后</span><span><b class="diamond"></b>专辑</span><span><b class="square"></b>音乐流派</span>';
+    el('choiceBox').hidden=!inGuide;
+    el('choiceTitle').textContent=filtered.every(n=>n.kind==='album')?'点选唱片':'点选图中人物或作品';
+    el('guideChoices').innerHTML=inGuide?displayChoices(filtered):'';
+    const hints=searchActive&&s.query.trim()?matches.slice(0,7):[];
+    const box=el('searchMatches');
+    box.hidden=!searchActive||!s.query.trim();
+    box.innerHTML=hints.length?hints.map(n=>'<button data-hit="'+html(n.id)+'"><strong>'+html(n.zh)+'</strong><small>'+html(n.en)+' · '+n.year+'</small></button>').join(''):
+       '<p>当前条件没有匹配项，可换个名称试试。</p>';
+    el('search').setAttribute('aria-expanded',String(!box.hidden));
     el('caption').textContent = descriptions[s.view];
     el('canvas').innerHTML = filtered.length ? chart(filtered, effectiveEdges, s, db).svg : '<div class="empty">没有符合条件的节点。可调整年份、分支或搜索词。</div>';
     const chosen = db.get(s.selected);
-    el('detail').innerHTML = chosen ? card(chosen) : '<p>选择图中节点查看研究卡。</p>';
+    el('detail').innerHTML = chosen ? card(chosen,edges,db) : '<p>没有可显示的音乐档案。试着清除筛选，或换一个搜索词。</p>';
     el('chartTools').innerHTML = s.view === 'graph' ? [0, 1, 2].map(d => '<button data-depth="' + d + '" aria-pressed="' + (s.depth === d) + '">' + (d ? d + ' 跳邻域' : '完整网络') + '</button>').join('') : '';
     const hubs = nodes.filter(n => n.kind === 'artist' && edges.some(e => e.from === n.id && creditRoles.has(e.role))).sort((a, b) => a.zh.localeCompare(b.zh, 'zh'));
-    el('filterExtra').innerHTML = '<label>幕后枢纽 <select id="hub"><option value="">全部关联</option>' + hubs.map(n => '<option value="' + html(n.id) + '" ' + (n.id === s.hub ? 'selected' : '') + '>' + html(n.zh) + '</option>').join('') + '</select></label>';
-    el('hub').onchange = e => { const hub = (e.target as HTMLSelectElement).value; update({ hub, selected: hub || s.selected, view: hub ? 'graph' : s.view }); };
-    el('extra').innerHTML = s.query && filtered.length ? '<section class="sheet"><h4>检索结果 · ' + filtered.length + '</h4><div class="chips">' + filtered.slice(0, 40).map(n => '<button data-node="' + html(n.id) + '">' + html(n.zh) + ' · ' + n.year + '</button>').join('') + '</div></section>' : '';
+    el('filterExtra').innerHTML = '<label>按幕后人物 <select id="hub"><option value="">全部关联</option>' + hubs.map(n => '<option value="' + html(n.id) + '" ' + (n.id === s.hub ? 'selected' : '') + '>' + html(n.zh) + '</option>').join('') + '</select></label>';
+    el('hub').onchange = e => { const hub = (e.target as HTMLSelectElement).value; update({ hub, scope:'all', selected: hub || s.selected, view: hub ? 'graph' : s.view }); };
+    el('extra').replaceChildren();
     if (s.view === 'quadrant' && oldXY && lastYear !== s.year && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const mark = document.querySelector<SVGCircleElement>('#centroid');
         if (mark) {
@@ -94,21 +154,26 @@ function render() {
         render();
         return;
     } if (s.year >= 2025)
-        update({ year: 1970 }); playTimer = setInterval(() => { if (s.year >= 2025) {
+        update({ scope:'all',year: 1970 }); playTimer = setInterval(() => { if (s.year >= 2025) {
         stopPlay();
         render();
     }
     else
-        update({ year: s.year + 1 }); }, 420); render(); };
+        update({ scope:'all',year: s.year + 1 }); }, 420); render(); };
     const pinned = s.pins.filter(id => db.has(id));
     el('detail').classList.toggle('comparison', pinned.length === 2);
     document.querySelector('.workspace')!.classList.toggle('comparing', pinned.length === 2);
-    if (pinned.length === 2)
-        el('detail').innerHTML = '';
-    if (chosen)
-        el('detail').insertAdjacentHTML('afterbegin', '<div class="pinBar"><button id="pinCurrent">' + (pinned.includes(chosen.id) ? '取消固定' : '固定对比') + ' · ' + html(chosen.zh) + '</button><small>' + pinned.length + ' / 2</small></div>');
-    if (pinned.length) {
-        el('detail').insertAdjacentHTML('beforeend', '<h4 class="sectionTitle">已固定的对比</h4><div class="compareGrid">' + pinned.map(id => '<article><button data-unpin="' + html(id) + '" aria-label="移除 ' + html(db.get(id)!.zh) + '">移除</button>' + card(db.get(id)!) + '</article>').join('') + '</div>');
+    const showPair = pinned.length===2 && pinned.includes(s.selected);
+    if(showPair) el('detail').innerHTML='';
+    if(chosen) {
+        const pinBar='<div class="pinBar"><button id="pinCurrent">'+(pinned.includes(chosen.id)?'从对比中移除':'加入对比')+'</button><small>'+(pinned.length===1?'已选 1 个，再选一个可并排看':pinned.length===2?'已选 2 个':'可并排看两个档案')+'</small></div>';
+        const header=el('detail').querySelector('.record-header');
+        if(header) header.insertAdjacentHTML('afterend',pinBar);
+        else el('detail').insertAdjacentHTML('afterbegin',pinBar);
+    }
+    if(pinned.length===2 || (pinned.length===1 && pinned[0]!==s.selected)) {
+        const pair=pinned.map(id=>'<article><button data-unpin="'+html(id)+'" aria-label="移除 '+html(db.get(id)!.zh)+'">移除</button>'+card(db.get(id)!,edges,db,true)+'</article>').join('');
+        el('detail').insertAdjacentHTML('beforeend','<details class="savedPair" '+(showPair?'open':'')+'><summary>已加入对比 · '+pinned.length+'</summary><div class="compareGrid">'+pair+'</div></details>');
     }
     if (chosen)
         el('pinCurrent').onclick = () => update({ pins: pin(s.pins, chosen.id) });
@@ -123,7 +188,7 @@ function render() {
     }
     if (pinned.length === 2) {
         const route = shortest(pinned[0], pinned[1], edges, pathDirected);
-        el('detail').insertAdjacentHTML('beforeend', '<h4 class="sectionTitle">最短关联链</h4><button id="pathMode" aria-pressed="' + pathDirected + '">' + (pathDirected ? '严格顺向' : '允许反向遍历') + '</button><p class="muted">检索完整知识库，箭头保留史料中的关系方向。</p>' + (route ? '<ol class="pathList">' + route.map(e => '<li>' + html(db.get(e.from)!.zh) + ' → ' + html(db.get(e.to)!.zh) + '<br><small>' + roles[e.role] + ' · ' + e.year + ' · ' + confidence[e.confidence] + '</small></li>').join('') + '</ol>' : '<p>这两个节点之间没有符合方向条件的链路。</p>'));
+        el('detail').insertAdjacentHTML('beforeend', '<details class="pathPanel"><summary>这两者怎样联系起来？</summary><button id="pathMode" aria-pressed="' + pathDirected + '">' + (pathDirected ? '严格顺向' : '允许反向遍历') + '</button><p class="muted">检索完整知识库，箭头保留史料中的关系方向。</p>' + (route ? '<ol class="pathList">' + route.map(e => '<li>' + html(db.get(e.from)!.zh) + ' → ' + html(db.get(e.to)!.zh) + '<br><small>' + roles[e.role] + ' · ' + e.year + ' · ' + confidence[e.confidence] + '</small></li>').join('') + '</ol>' : '<p>这两个节点之间没有符合方向条件的链路。</p>')+'</details>');
         el('pathMode').onclick = () => { pathDirected = !pathDirected; render(); };
     }
     el('extra').insertAdjacentHTML('beforeend', '<details class="sheet" id="notebook"><summary>研究笔记与数据补丁</summary><p class="muted">记录当前节点，或以 JSON 导入新节点及带出处的关系。数据保存在此浏览器。</p><label>个人笔记 · ' + html(chosen?.zh ?? '未选择') + '<textarea id="note" maxlength="8000">' + html(patch.notes[s.selected] ?? '') + '</textarea></label><div class="tools"><button id="saveNote">保存笔记</button><button id="exportPatch">导出 JSON</button><label>导入 JSON <input id="importPatch" type="file" accept=".json,application/json"></label></div><p role="status" id="noteStatus">' + html(patchMessage) + '</p></details>');
@@ -189,26 +254,34 @@ function render() {
     el('extra').insertAdjacentHTML('beforeend', '<details class="sheet mobileIndex"><summary>当前视图的节点索引 · ' + filtered.length + '</summary><div class="chips">' + filtered.map(n => '<button data-node="' + html(n.id) + '">' + html(n.zh) + ' · ' + n.year + '</button>').join('') + '</div></details>');
     if (chosen && !filtered.some(n => n.id === chosen.id))
         el('detail').insertAdjacentHTML('afterbegin', '<p class="muted">当前研究卡位于筛选范围之外。</p>');
-    el('filterExtra').insertAdjacentHTML('beforeend', '<label>置信度 <select id="certainty"><option value="">全部证据</option>' + Object.entries(confidence).map(([k, v]) => '<option value="' + k + '" ' + (s.certainty === k ? 'selected' : '') + '>' + v + '</option>').join('') + '</select></label>');
-    el('certainty').onchange = e => update({ certainty: (e.target as HTMLSelectElement).value });
-    if (chosen) {
-        const related = edges.filter(e => e.from === chosen.id || e.to === chosen.id);
-        el('detail').insertAdjacentHTML('beforeend', '<details class="evidence"><summary>关系与出处 · ' + related.length + '</summary>' + related.map(e => '<article><b>' + html(db.get(e.from)!.zh) + ' → ' + html(db.get(e.to)!.zh) + '</b><p class="meta">' + e.year + ' · ' + roles[e.role] + ' · 权重 ' + e.weight + ' · ' + confidence[e.confidence] + '</p><p>' + html(e.musicology_note) + '</p><a class="source" href="' + html(e.source) + '" target="_blank" rel="noreferrer">关系出处 ↗</a></article>').join('') + '</details>');
-    }
-    // view controls
+    el('filterExtra').insertAdjacentHTML('beforeend', '<label>资料确定程度 <select id="certainty"><option value="">全部证据</option>' + Object.entries(confidence).map(([k, v]) => '<option value="' + k + '" ' + (s.certainty === k ? 'selected' : '') + '>' + v + '</option>').join('') + '</select></label>');
+    el('certainty').onchange = e => update({ scope:'all', certainty: (e.target as HTMLSelectElement).value });
+    el('detail').insertAdjacentHTML('beforeend','<button id="backToMap" class="backToMap">回到图上</button>');
+    el('backToMap').onclick=focusExplorer;
 }
 el('branch').innerHTML = '<option value="">全部分支</option>' + branches.map(b => '<option>' + b + '</option>').join('');
 function updateStats() {
-    el('stats').innerHTML = [['艺人与幕后', nodes.filter(n => n.kind === 'artist').length], ['里程碑唱片', nodes.filter(n => n.kind === 'album').length], ['谱系关联', edges.length]].map(([l, v]) => '<div><strong>' + v + '</strong><small>' + l + '</small></div>').join('');
+    el('stats').textContent=nodes.filter(n=>n.kind==='album').length+' 张唱片 · '+nodes.length+' 个节点 · '+edges.length+' 条关系';
 }
 updateStats();
 el('theme').onclick = () => update({ theme: s.theme === 'slate' ? 'paper' : 'slate' });
-el('clear').onclick = () => update({ kind: '', branch: '', query: '', year: 2025, hub: '', certainty: '' });
-el('search').oninput = e => update({ query: (e.target as HTMLInputElement).value });
-el('kind').onchange = e => update({ kind: (e.target as HTMLSelectElement).value });
-el('branch').onchange = e => update({ branch: (e.target as HTMLSelectElement).value });
-el('year').oninput = e => update({ year: Number((e.target as HTMLInputElement).value) });
+el('clear').onclick = () => update({ scope:'all', kind: '', branch: '', query: '', year: 2025, hub: '', certainty: '' });
+el('startGuide').onclick=()=>{openGuide('quadrant');focusExplorer();};
+el('scopeGuide').onclick=()=>openGuide(s.view);
+el('scopeAll').onclick=()=>{stopPlay();lassoOn=false;lassoIds=[];camera=home();update({scope:'all'});};
+el('search').oninput=e=>{searchActive=true;update({scope:'all',view:s.view==='matrix'?'quadrant':s.view,query:(e.target as HTMLInputElement).value,kind:'',branch:'',hub:'',certainty:'',year:2025});};
+el('search').addEventListener('keydown',e=>{
+    if(e.key==='Escape'){searchActive=false;el('searchMatches').hidden=true;el('search').setAttribute('aria-expanded','false');}
+    if(e.key==='Enter'&&searchActive){const hit=el('searchMatches').querySelector<HTMLButtonElement>('[data-hit]');if(hit){e.preventDefault();hit.click();}}
+    if(e.key==='ArrowDown'&&searchActive){const hit=el('searchMatches').querySelector<HTMLButtonElement>('[data-hit]');if(hit){e.preventDefault();hit.focus();}}
+});
+document.addEventListener('focusin',e=>{if(searchActive&&!(e.target as Element).closest('.searchWrap')){searchActive=false;el('searchMatches').hidden=true;el('search').setAttribute('aria-expanded','false');}});
+el('kind').onchange = e => update({ scope:'all',kind: (e.target as HTMLSelectElement).value });
+el('branch').onchange = e => update({ scope:'all',branch: (e.target as HTMLSelectElement).value });
+el('year').oninput = e => update({ scope:'all',year: Number((e.target as HTMLInputElement).value) });
 document.addEventListener('click', e => {
+    const hit=(e.target as Element).closest<HTMLElement>('[data-hit]');
+    if(hit?.dataset.hit){searchActive=false;selectNode(hit.dataset.hit,true);if(!matchMedia('(max-width: 780px)').matches)focusExplorer();return;}
     const zb = (e.target as Element).closest<HTMLElement>('[data-zoom]');
     if (zb) {
         camera = zb.dataset.zoom === 'home' ? home() : zoom(camera, zb.dataset.zoom === 'in' ? 1.25 : .8);
@@ -225,11 +298,17 @@ document.addEventListener('click', e => {
     if (depth)
         update({ depth: Number(depth.dataset.depth) });
     const t = (e.target as Element).closest<HTMLElement>('[data-node],[data-view]');
-    if (t?.dataset.node)
-        update({ selected: t.dataset.node });
+    if (t?.dataset.node) {
+        const fromList=!!t.closest('#guideChoices');
+        selectNode(t.dataset.node,!!t.closest('#canvas,#guideChoices,.mobileIndex'));
+        if(fromList && e.detail===0 && !matchMedia('(max-width: 780px)').matches) {
+            el('guideChoices').querySelector<HTMLButtonElement>('[data-node="'+CSS.escape(t.dataset.node)+'"]')?.focus({preventScroll:true});
+        }
+    }
     if (t?.dataset.view) {
         const view = t.dataset.view;
-        update({ view, selected: view === 'matrix' && db.get(s.selected)?.kind !== 'album' ? 'reflections' : s.selected });
+        if(s.scope==='guide') openGuide(view);
+        else update({ view, selected: view === 'matrix' && db.get(s.selected)?.kind !== 'album' ? 'reflections' : s.selected });
         document.querySelector<HTMLButtonElement>('[data-view="' + view + '"]')?.focus({ preventScroll: true });
     }
 });
@@ -239,12 +318,14 @@ document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altK
     e.preventDefault();
     el('search').focus();
 } if (['Enter', ' '].includes(e.key)) {
-    const id = (e.target as HTMLElement).dataset?.node;
+    const svgNode=(e.target as Element).closest<SVGGElement>('#plot .mark');
+    const id=svgNode?.dataset.node;
     if (id) {
         e.preventDefault();
         update({ selected: id });
         document.querySelector<SVGGElement>('.mark[data-node="' + CSS.escape(id) + '"]')?.focus();
     }
 } });
+matchMedia('(max-width: 580px)').addEventListener('change',()=>render());
 window.addEventListener('hashchange', () => { s = decode(location.hash); render(); });
 render();

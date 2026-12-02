@@ -11,12 +11,78 @@ cp.on('error',err=>{for(const fn of pending.values())fn.reject(err);});
 cp.on('exit',()=>{for(const fn of pending.values())fn.reject(Error('Chromium 提前退出'));});
 function send(method,params={},sid){const id=++serial;return new Promise((resolve,reject)=>{pending.set(id,{resolve,reject});cp.stdio[3].write(JSON.stringify({id,method,params,sessionId:sid})+'\0');});}
 async function js(expression){const v=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true},session);if(v.exceptionDetails)throw Error(v.exceptionDetails.exception?.description||JSON.stringify(v.exceptionDetails));return v.result.value;}
-const timeout=setTimeout(()=>cp.kill('SIGKILL'),22000);
+async function waitFor(expression, message) {
+  for (let i = 0; i < 120; i++) {
+    if (await js(expression)) return;
+    await new Promise(resolve => setTimeout(resolve, 25));
+  }
+  assert.fail(message);
+}
+async function clickVisible(selector) {
+  const position = await js(`(() => {
+    const target = document.querySelector(${JSON.stringify(selector)});
+    if (!target || !target.checkVisibility()) throw Error('控件不可见 ' + ${JSON.stringify(selector)});
+    target.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+    const box = target.getBoundingClientRect();
+    const x = box.left + box.width / 2, y = box.top + box.height / 2;
+    if (!target.contains(document.elementFromPoint(x,y))) throw Error('控件被遮挡 ' + ${JSON.stringify(selector)});
+    return {x,y};
+  })()`);
+  await send('Input.dispatchMouseEvent',{type:'mousePressed',...position,button:'left',buttons:1,clickCount:1},session);
+  await send('Input.dispatchMouseEvent',{type:'mouseReleased',...position,button:'left',buttons:0,clickCount:1},session);
+}
+const timeout=setTimeout(()=>cp.kill('SIGKILL'),40000);
 try{
  const {targetId}=await send('Target.createTarget',{url:'about:blank'});({sessionId:session}=await send('Target.attachToTarget',{targetId,flatten:true}));
  await send('Page.navigate',{url:fixtureUrl},session);
  for(let i=0;i<100&&!await js("!!document.querySelector('.mark')");i++)await new Promise(r=>setTimeout(r,30));
- assert.ok(await js("document.querySelectorAll('.mark').length>=100"),'页面未显示完整知识库');
+ await waitFor("document.querySelectorAll('.mark').length===6",'初次访问应展示 6 张精选唱片');
+ assert.ok(await js("/for you/i.test(document.querySelector('#detail').textContent)"),'初选 For You 研究卡');
+ assert.ok(await js("['filtersPanel','toolsPanel'].every(id=>!document.getElementById(id).open)"),'研究工具默认收起');
+ await clickVisible('#startGuide');
+ const openGuideQuestion=await js("document.querySelector('#viewTitle').textContent.trim()");
+ assert.ok(openGuideQuestion.length>3);
+ const altId=await js("Array.from(document.querySelectorAll('.guideChoices [data-node]')).find(b=>b.dataset.node!=='for-you').dataset.node");
+ await clickVisible('.guideChoices [data-node="'+altId+'"]');
+ assert.equal(await js("new URLSearchParams(location.hash.slice(1)).get('selected')"),altId,'点名字与点图形对应同一档案');
+ await clickVisible('#filtersPanel > summary');
+ assert.ok(await js("document.querySelector('#kind').checkVisibility()"),'筛选器展开可用');
+ await clickVisible('#filtersPanel > summary');
+ await clickVisible('#toolsPanel > summary');
+ assert.ok(await js("document.querySelector('#exportSvg').checkVisibility()"),'展开图表工具可导出');
+ await clickVisible('#toolsPanel > summary');
+ const guidedViews=await js(`(()=>{
+   const questions=[];
+   for (const id of ['graph','timeline','matrix','quadrant']) {
+     document.querySelector('nav [data-view="'+id+'"]').click();
+     const count=document.querySelectorAll('.mark').length;
+     if(count<2||count>=100)throw Error('精选样本规模异常 '+id);
+     questions.push(document.querySelector('#viewTitle').textContent.trim());
+   }
+   return new Set(questions).size;
+ })()`);
+ assert.equal(guidedViews,4,'四种视图分别给出具体读图问题');
+ await js("document.querySelector('#search').value='Terao';document.querySelector('#search').dispatchEvent(new Event('input',{bubbles:true}))");
+ assert.ok(await js("new URLSearchParams(location.hash.slice(1)).get('scope')==='all'&&document.querySelectorAll('.mark').length>0"),'检索可进入全库');
+ await js("document.querySelector('#clear').click()");
+ await clickVisible('#scopeGuide');
+ await waitFor("document.querySelectorAll('.mark').length===6",'可返回精选');
+ await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false},session);
+ assert.ok(await js("document.documentElement.scrollWidth<=innerWidth+1"),'精选模式窄屏横向溢出');
+ await clickVisible('.guideChoices [data-node="'+altId+'"]');
+ assert.equal(await js("new URLSearchParams(location.hash.slice(1)).get('selected')"),altId,'窄屏可用文字选择档案');
+ await clickVisible('#theme');
+ assert.ok(await js("new URLSearchParams(location.hash.slice(1)).get('theme')==='slate'"),'窄屏切换暮色主题');
+ await clickVisible('#theme');
+ await send('Emulation.clearDeviceMetricsOverride',{},session);
+ // A pre-redesign hash carries no scope. Restore the original full-dataset view and selected node.
+ await js("location.hash='view=graph&selected=tatsuro'");
+ await waitFor("document.querySelectorAll('.mark').length>=100 && document.querySelector('nav [data-view=graph]').getAttribute('aria-pressed')==='true'",'旧版链接应恢复完整谱系网络');
+ assert.ok(await js("/Tatsuro/i.test(document.querySelector('#detail').textContent)"),'旧链接保留人物');
+ await js("document.querySelector('nav [data-view=quadrant]').click()");
+ await clickVisible('#scopeGuide');
+ await clickVisible('#scopeAll');
+ assert.ok(await js("document.querySelectorAll('.mark').length>=100"),'全库压测须展示至少 100 个节点');
  const outcome=await js(`(async()=>{
    const durations=[];let clipping=0,frames=0,labelCollisions=0,glyphLabelCollisions=0;
    const views=[...document.querySelectorAll('[data-view]')].map(b=>b.dataset.view);
@@ -34,7 +100,21 @@ try{
  assert.equal(outcome.clipping,0);assert.equal(outcome.labelCollisions,0);assert.equal(outcome.glyphLabelCollisions,0);
  assert.ok(await js(`(async()=>{const api=load('snapshot'),svg=document.querySelector('#plot'),p=load('theme').themes.paper,source=api.svgSnapshot(svg,p);
  const doc=new DOMParser().parseFromString(source,'image/svg+xml');if(doc.querySelector('parsererror')||source.includes('var(--'))return false;const bitmap=await createImageBitmap(await api.pngSnapshot(source));return bitmap.width===2000&&bitmap.height===1064;})()`),'PNG/SVG 离线解码');
- for(const width of [390,1440]){await send('Emulation.setDeviceMetricsOverride',{width,height:860,deviceScaleFactor:1,mobile:false},session);assert.ok(await js("document.documentElement.scrollWidth<=innerWidth+1"),'页面溢出 '+width);}
+ for(const width of [390,1440]){
+   await send('Emulation.setDeviceMetricsOverride',{width,height:860,deviceScaleFactor:1,mobile:false},session);
+   assert.ok(await js("document.documentElement.scrollWidth<=innerWidth+1"),'页面溢出 '+width);
+   if(width===390){
+     const accessibleIndex=await js(`(()=>{
+       const index=document.querySelector('.mobileIndex');
+       if(!index?.checkVisibility())return false;
+       index.querySelector('summary').click();
+       return index.open&&index.querySelector('button[data-node]')?.checkVisibility();
+     })()`);
+     assert.ok(accessibleIndex,'窄屏完整图谱提供可展开的节点索引');
+     await js("document.querySelector('.mobileIndex').open=false");
+     assert.ok(await js("(()=>{const c=document.querySelector('#canvas');return c.scrollWidth<=c.clientWidth+1||['auto','scroll'].includes(getComputedStyle(c).overflowX);})()"),'窄屏过宽图面应可局部滚动');
+   }
+ }
  await send('Emulation.clearDeviceMetricsOverride',{},session);
 
  const acts=await js(`(async()=>{
@@ -43,11 +123,11 @@ try{
  document.querySelector('[data-view=quadrant]').click();input('search','Terao','input');take(document.querySelectorAll('.mark').length>0,'罗马音查找');document.querySelector('#clear').click();
  input('hub','hayashi');take(document.querySelectorAll('.mark').length>=2&&document.querySelector('.mark[data-node=miki]'),'林哲司合作网络');document.querySelector('#clear').click();
  document.querySelector('[data-view=matrix]').click();document.querySelector('.mark[data-node=reflections]').dispatchEvent(new MouseEvent('click',{bubbles:true}));document.querySelector('#pinCurrent').click();
- document.querySelector('.mark[data-node=variety]').dispatchEvent(new MouseEvent('click',{bubbles:true}));document.querySelector('#pinCurrent').click();take(document.querySelectorAll('.compareGrid article').length===2&&!!document.querySelector('#pathMode'),'固定与链路');
+ document.querySelector('.mark[data-node=variety]').dispatchEvent(new MouseEvent('click',{bubbles:true}));document.querySelector('#pinCurrent').click();take(document.querySelectorAll('.compareGrid > article').length===2&&!!document.querySelector('#pathMode'),'固定与链路');
  const original=getComputedStyle(document.body).backgroundColor;document.dispatchEvent(new KeyboardEvent('keydown',{key:'t',bubbles:true}));take(getComputedStyle(document.body).backgroundColor!==original,'主题快捷键');
  document.querySelector('#notebook').open=true;input('note','浏览器门禁笔记','input');document.querySelector('#saveNote').click();take(JSON.parse(localStorage.getItem('lineage-atlas-patch')).notes.variety==='浏览器门禁笔记','笔记保存');
  input('certainty','debatable');take(location.hash.includes('certainty=debatable'),'筛选链接');document.querySelector('#clear').click();
- take(!!document.querySelector('.evidence article a'),'逐条出处');
+ take(!!document.querySelector('.record-relations li .record-sources a'),'逐条出处');
  return true;})()`);
  assert.ok(acts);
  const navigation=await js(`(async()=>{
@@ -63,17 +143,33 @@ try{
    return true;
  })()`);assert.ok(navigation);
  await send('Page.reload',{},session);for(let i=0;i<100&&!await js("!!document.querySelector('#pinCurrent')");i++)await new Promise(r=>setTimeout(r,30));
- assert.ok(await js("document.querySelectorAll('.compareGrid article').length===2&&JSON.parse(localStorage.getItem('lineage-atlas-patch')).notes.variety==='浏览器门禁笔记'"),'重载保留对比和笔记');
+ assert.ok(await js("document.querySelectorAll('.compareGrid > article').length===2&&JSON.parse(localStorage.getItem('lineage-atlas-patch')).notes.variety==='浏览器门禁笔记'"),'重载保留对比和笔记');
 
  // browser assertions
  // Exercise a real drag with pointer capture, then choose two records from the selection.
- await js("document.querySelector('[data-view=quadrant]').click();document.querySelector('#lassoBtn').click();");
- const box=await js("(()=>{const b=document.querySelector('#plot').getBoundingClientRect();return {left:b.left+2,top:b.top+2,right:b.right-2,bottom:Math.min(b.bottom-2,innerHeight-3)};})()");
- assert.ok(box.bottom>box.top);
+ await js("document.querySelector('[data-view=quadrant]').click();document.querySelector('#toolsPanel').open=true;document.querySelector('#lassoBtn').click();document.querySelector('#plot').scrollIntoView({block:'start',behavior:'instant'});");
+ const box=await js(`(()=>{
+   const svg=document.querySelector('#plot'), canvas=document.querySelector('#canvas');
+   const bounds=svg.getBoundingClientRect(), frame=canvas.getBoundingClientRect();
+   // Full mode may scroll a wide SVG inside a narrow panel. Drag only on the visible chart surface.
+   const left=Math.max(0,bounds.left,frame.left)+8;
+   const top=Math.max(0,bounds.top,frame.top)+8;
+   const right=Math.min(innerWidth,bounds.right,frame.left+canvas.clientWidth)-8;
+   const bottom=Math.min(innerHeight,bounds.bottom,frame.top+canvas.clientHeight)-8;
+   const corners=[[left,top],[right,top],[right,bottom],[left,bottom]];
+   const hittable=corners.every(([x,y])=>svg.contains(document.elementFromPoint(x,y)));
+   const expected=Array.from(svg.querySelectorAll('.mark')).filter(mark=>{
+     const p=new DOMPoint().matrixTransform(mark.getScreenCTM());
+     return p.x>left+2 && p.x<right-2 && p.y>top+2 && p.y<bottom-2;
+   }).map(mark=>mark.dataset.node);
+   return {left,top,right,bottom,hittable,expected};
+ })()`);
+ assert.ok(box.hittable && box.expected.length>=2, '真实拖动必须在可见图面内圈住至少两个节点');
  await send('Input.dispatchMouseEvent',{type:'mousePressed',x:box.left,y:box.top,button:'left',buttons:1,clickCount:1},session);
  for(const [x,y] of [[box.right,box.top],[box.right,box.bottom],[box.left,box.bottom],[box.left,box.top]])await send('Input.dispatchMouseEvent',{type:'mouseMoved',x,y,buttons:1},session);
  await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:box.left,y:box.top,button:'left',buttons:0,clickCount:1},session);
- assert.ok(await js("document.querySelectorAll('[data-pin]').length>=2"),'真实指针圈选');
+ const selectedIds=await js("Array.from(document.querySelectorAll('[data-pin]'),b=>b.dataset.pin)");
+ assert.ok(box.expected.every(id=>selectedIds.includes(id)),'真实指针圈选应包含拖动区域内的全部节点');
  const imported=await js(`(async()=>{
    const patch=JSON.parse(localStorage.getItem('lineage-atlas-patch'));const original=load('data/catalog').nodes.find(n=>n.id==='reflections');patch.nodes=[{...original,x:23}];patch.notes.reflections='已导入的笔记';
    const data=new DataTransfer();data.items.add(new File([JSON.stringify(patch)],'valid.json',{type:'application/json'}));

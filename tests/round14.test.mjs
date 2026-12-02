@@ -1,2 +1,12 @@
-import test from 'node:test';import assert from 'node:assert/strict';
-import fs from 'node:fs';test('窄屏具有局部滚动图面与节点索引',()=>{const css=fs.readFileSync('ui/style.css','utf8');assert.match(css,/\.mobileIndex\{display:block/);assert.match(css,/#canvas\{max-width:100%;overflow:auto/);});
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+test('手机页面使用设备宽度并允许用户放大阅读', () => {
+  const markup = readFileSync('ui/index.html', 'utf8');
+  const viewport = markup.match(/<meta\b[^>]*name=["']viewport["'][^>]*>/i)?.[0];
+  assert.ok(viewport, '缺少 viewport 配置');
+  assert.match(viewport, /width\s*=\s*device-width/i);
+  assert.doesNotMatch(viewport, /user-scalable\s*=\s*no|maximum-scale\s*=\s*1(?:[,"'\s]|$)/i);
+  // tests/browser.mjs additionally checks index visibility, selection and real overflow at 390 px.
+});

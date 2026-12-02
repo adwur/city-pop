@@ -1,0 +1,171 @@
+.record-file {
+  min-width: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.record-file h4 {
+  margin: 0 0 .55rem;
+  font-size: .97rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+.record-header {
+  padding: .25rem 0 .9rem;
+  border-bottom: 1px solid var(--line);
+}
+.record-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem .6rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.record-meta span:first-child {
+  font-weight: 650;
+  color: var(--blue);
+}
+.record-header h3 {
+  margin: .38rem 0 .18rem;
+  font: 550 clamp(1.6rem, 2.2vw, 2.2rem)/1.12 "DM Serif Text", "Noto Serif CJK SC", Georgia, serif;
+  letter-spacing: -.015em;
+}
+.record-names {
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: .92rem;
+}
+.record-byline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem .5rem;
+  padding-top: .55rem;
+  font-size: .92rem;
+}
+.record-byline > span,
+.record-axis-words dt,
+.record-market dt,
+.record-scale-caption,
+.record-relations small,
+.record-host { color: var(--muted); }
+button.record-node {
+  padding: .05rem 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--blue);
+  font-size: inherit;
+  text-align: start;
+  line-height: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: .19em;
+  overflow-wrap: anywhere;
+}
+button.record-node:hover {
+  color: var(--blue);
+  background: transparent;
+  text-decoration-color: currentColor;
+}
+.record-reading { padding: .9rem 0; }
+.record-axis-words,
+.record-market dl { margin: 0; }
+.record-axis-words > div {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .7rem;
+  margin: .24rem 0;
+  align-items: baseline;
+}
+.record-axis-words dt,
+.record-market dt,
+.record-disclosure summary,
+.record-relations small,
+.record-sources { font-size: .875rem; }
+.record-axis-words dd,
+.record-market dd { margin: 0; }
+.record-axis-words dd { font-size: .94rem; }
+.record-note { margin-top: .65rem; line-height: 1.72; }
+.record-debate {
+  display: block;
+  margin-top: .45rem;
+  color: var(--plum);
+  font-size: .875rem;
+}
+.record-market,
+.record-works {
+  padding: .8rem 0;
+  border-top: 1px solid var(--line);
+}
+.record-market dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6rem;
+}
+.record-market dl > div {
+  border-left: 2px solid var(--line);
+  padding-left: .55rem;
+}
+.record-market dd { font-weight: 600; color: var(--blue); }
+.record-works > div,
+.record-relations li > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .22rem .65rem;
+}
+.record-disclosure { padding: .48rem 0; border-top: 1px solid var(--line); }
+.record-disclosure summary {
+  padding: .14rem 0;
+  width: fit-content;
+  cursor: pointer;
+  color: var(--blue);
+  font-weight: 550;
+}
+.record-disclosure summary small { font-size: inherit; color: var(--muted); }
+.record-disclosure > p { font-size: .93rem; line-height: 1.64; margin: .4rem 0; }
+.record-market .record-disclosure { margin-top: .5rem; padding-bottom: 0; border: 0; }
+.record-scale { margin: .65rem .35rem .85rem; }
+.record-scale > div { display: flex; justify-content: space-between; gap: .4rem; font-size: .875rem; }
+.record-scale > div b { color: var(--blue); font-variant-numeric: tabular-nums; }
+.record-scale > i {
+  position: relative;
+  display: block;
+  height: 3px;
+  margin: .35rem 0;
+  border-radius: 3px;
+  background: var(--line);
+}
+.record-scale > i::before {
+  content: "";
+  position: absolute;
+  height: .5rem;
+  top: -.16rem;
+  left: 50%;
+  border-left: 1px solid var(--muted);
+}
+.record-scale > i > b {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: .6rem;
+  height: .6rem;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.record-relations { margin: .35rem 0; padding: 0; list-style: none; }
+.record-relations li { padding: .65rem 0; border-bottom: 1px solid var(--line); }
+.record-relations li:last-child { border-bottom: 0; }
+.record-relations li > div:first-child > span {
+  color: var(--muted);
+  font-size: .875rem;
+}
+.record-relations li > p { margin: .22rem 0; font-size: .94rem; }
+.record-sources a { display: block; width: fit-content; max-width: 100%; margin: .25rem 0; }
+.record-host { font-size: .82rem; }
+.record-file--compact .record-header h3 { font-size: 1.35rem; }
+.record-file--compact .record-axis-words > div { display: block; margin-bottom: .45rem; }
+.record-file--compact .record-market dl { grid-template-columns: minmax(0, 1fr); }
+.record-file--compact .record-note { line-height: 1.6; }
+.record-file--compact .record-byline { gap: .2rem .4rem; }

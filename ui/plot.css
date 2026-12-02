@@ -1,0 +1,10 @@
+#plot .axisEnd { font-size: 15px; fill: var(--ink); font-weight: 600; }
+#plot .axisEnd[x="32"], #plot .axisEnd[x="969"] { font-size: 13px; }
+#plot .sampleTitle { font: 600 20px Georgia, serif; stroke-width: 3px; }
+#plot .sampleCredit { font: 14px system-ui, sans-serif; fill: var(--muted); stroke-width: 3px; }
+#plot .positionLeader { pointer-events: none; opacity: .72; }
+#plot .selectedRing { stroke: var(--blue); stroke-width: 1.6; }
+#plot .relation { fill: none; }
+#plot .sampleName { font: 600 16px system-ui, sans-serif; stroke-width: 3px; }
+#plot .mobileSampleTitle { font: 600 40px Georgia, serif; stroke-width: 3px; }
+#plot.mobileSamplePlot .axisEnd { font-size: 33px; }
