@@ -264,5 +264,24 @@
       "frames": 12,
       "browser_ms": 140.8
     }
+  },
+  {
+    "id": 14,
+    "title": "移动端可读图面与宽屏分栏",
+    "status": "[KEPT]",
+    "metrics": {
+      "tests": 19,
+      "layout_ms": 5.78,
+      "render_ms": 38.76,
+      "overlaps": 0,
+      "clipped": 0,
+      "labelCount": 88,
+      "p99_ms": 0.2024,
+      "queries": 500,
+      "min_contrast": 5.56,
+      "clipping": 0,
+      "frames": 12,
+      "browser_ms": 43.8
+    }
   }
 ]

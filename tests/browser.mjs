@@ -32,6 +32,8 @@ try{
  assert.equal(outcome.clipping,0);
  assert.ok(await js(`(async()=>{const api=load('snapshot'),svg=document.querySelector('#plot'),p=load('theme').themes.paper,source=api.svgSnapshot(svg,p);
  const doc=new DOMParser().parseFromString(source,'image/svg+xml');if(doc.querySelector('parsererror')||source.includes('var(--'))return false;const bitmap=await createImageBitmap(await api.pngSnapshot(source));return bitmap.width===2000&&bitmap.height===1064;})()`),'PNG/SVG 离线解码');
+ for(const width of [390,1440]){await send('Emulation.setDeviceMetricsOverride',{width,height:860,deviceScaleFactor:1,mobile:false},session);assert.ok(await js("document.documentElement.scrollWidth<=innerWidth+1"),'页面溢出 '+width);}
+ await send('Emulation.clearDeviceMetricsOverride',{},session);
  // browser assertions
  console.log(JSON.stringify(outcome));
 }finally{fixture.close();clearTimeout(timeout);cp.kill();await new Promise(r=>cp.exitCode!==null||cp.signalCode!==null?r():cp.once('exit',r));fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:40});}

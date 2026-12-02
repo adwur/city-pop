@@ -90,6 +90,8 @@ function render(){
  const snap=()=>svgSnapshot(activeSvg,palette),name='lineage-'+s.view+'-'+s.year;
  el('exportSvg').onclick=()=>download(new Blob([snap()],{type:'image/svg+xml'}),name+'.svg');
  el('exportPng').onclick=async()=>{try{const blob=await pngSnapshot(snap());download(blob,name+'.png');el('exportStatus').textContent='PNG 已生成';}catch(err){el('exportStatus').textContent=String(err);}};}
+ el('extra').insertAdjacentHTML('beforeend','<details class="sheet mobileIndex"><summary>当前视图的节点索引 · '+filtered.length+'</summary><div class="chips">'+filtered.map(n=>'<button data-node="'+html(n.id)+'">'+html(n.zh)+' · '+n.year+'</button>').join('')+'</div></details>');
+ if(chosen&&!filtered.some(n=>n.id===chosen.id))el('detail').insertAdjacentHTML('afterbegin','<p class="muted">当前研究卡位于筛选范围之外。</p>');
  // view controls
 }
 el('branch').innerHTML='<option value="">全部分支</option>'+branches.map(b=>'<option>'+b+'</option>').join('');
@@ -104,7 +106,7 @@ document.addEventListener('click',e=>{const zb=(e.target as Element).closest<HTM
  const picked=(e.target as Element).closest<HTMLElement>('[data-pin]');if(picked)update({pins:pin(s.pins,picked.dataset.pin!)});
  const unpin=(e.target as Element).closest<HTMLElement>('[data-unpin]');if(unpin)update({pins:s.pins.filter(id=>id!==unpin.dataset.unpin)});
  const depth=(e.target as Element).closest<HTMLElement>('[data-depth]');if(depth)update({depth:Number(depth.dataset.depth)});
- const t=(e.target as Element).closest<HTMLElement>('[data-node],[data-view]');if(t?.dataset.node)update({selected:t.dataset.node});if(t?.dataset.view)update({view:t.dataset.view});});
+ const t=(e.target as Element).closest<HTMLElement>('[data-node],[data-view]');if(t?.dataset.node)update({selected:t.dataset.node});if(t?.dataset.view){const view=t.dataset.view;update({view,selected:view==='matrix'&&db.get(s.selected)?.kind!=='album'?'reflections':s.selected});document.querySelector<HTMLButtonElement>('[data-view="'+view+'"]')?.focus({preventScroll:true});}});
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test((e.target as Element).tagName))return;if(e.key==='t')el('theme').click();if(e.key==='/'){e.preventDefault();el('search').focus();}if(['Enter',' '].includes(e.key)){const id=(e.target as HTMLElement).dataset?.node;if(id){e.preventDefault();update({selected:id});document.querySelector<SVGGElement>('.mark[data-node="'+CSS.escape(id)+'"]')?.focus();}}});
 window.addEventListener('hashchange',()=>{s=decode(location.hash);render();});
 render();
