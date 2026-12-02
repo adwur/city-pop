@@ -11,9 +11,9 @@ const db=new Map(nodes.map(n=>[n.id,n]));
 const index=createIndex(nodes);
 let s=decode(location.hash);
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id)! as T;
-const icons:Record<string,string>={quadrant:'M3 12H21M12 3V21 M6 8h1m10 8h1m-11 2h1m8-12h1',graph:'M5 16L11 5 19 13 5 16 M11 5l3 14 M4 15h2m4-11h2m6 8h2'};
-const names:Record<string,string>={quadrant:'Quadrant Atlas',graph:'Lineage Graph'};
-const descriptions:Record<string,string>={quadrant:'横轴从欧美音乐根源走向日本本土歌谣，纵轴从夜间都市走向日间海岸。引线连接原始坐标与避让后的节点。',graph:'箭头从来源指向作品或风格。选择节点可查看关联署名与风格判断。'};
+const icons:Record<string,string>={quadrant:'M3 12H21M12 3V21 M6 8h1m10 8h1m-11 2h1m8-12h1',timeline:'M3 6H21M3 12H21M3 18H21M7 4v4m7 2v4m3 2v4',graph:'M5 16L11 5 19 13 5 16 M11 5l3 14 M4 15h2m4-11h2m6 8h2'};
+const names:Record<string,string>={quadrant:'Quadrant Atlas',graph:'Lineage Graph',timeline:'Epoch Timeline'};
+const descriptions:Record<string,string>={quadrant:'横轴从欧美音乐根源走向日本本土歌谣，纵轴从夜间都市走向日间海岸。引线连接原始坐标与避让后的节点。',timeline:'1970 年代奠基、1978–1986 鼎盛、1987 至 1990 年代分化、2010 年后回流。横轴为入谱年，七条泳道标出分支；线段表示入选的跨分支关联。',graph:'箭头从来源指向作品或风格。选择节点可查看关联署名与风格判断。'};
 const confidence={verified:'有据可查',consensus:'常见判断',debatable:'归类有争议'};
 function gauge(title:string,v:number){return '<div class="gauge">'+title+'<span>'+(v>0?'+':'')+v+'</span><i><b style="left:'+((v+100)/2)+'%"></b></i></div>';}
 function card(n:AtlasNode){

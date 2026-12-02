@@ -1,3 +1,4 @@
+import {timeline,timeAxes} from './chronology';
 import {neighbors} from './network';
 import {layout,labels,plot,width,height} from './engine';
 import type {Point} from './engine';
@@ -16,12 +17,12 @@ export function axes(){
  '<g class="axisTitle"><text x="'+mx+'" y="26" text-anchor="middle">日间 · 海岸度假</text><text x="'+mx+'" y="519" text-anchor="middle">夜间 · 都市霓虹</text><text x="14" y="'+(my-14)+'">洋乐</text><text x="950" y="'+(my-14)+'">邦乐</text></g>';
 }
 export function chart(nodes:AtlasNode[],edges:Edge[],s:State,db:Map<string,AtlasNode>){
- const pts=layout(nodes,edges,s.view), by=new Map(pts.map(p=>[p.id,p]));
+ const pts=s.view==='timeline'?timeline(nodes):layout(nodes,edges,s.view), by=new Map(pts.map(p=>[p.id,p]));
  const g=s.view==='graph';
  const near=g&&s.depth&&by.has(s.selected)?neighbors(s.selected,edges,s.depth,new Set(by.keys())):undefined;
- const links=g?edges.map(e=>{const a=by.get(e.from),b=by.get(e.to);return a&&b?'<path class="edge" opacity="'+(near&&(!near.has(e.from)||!near.has(e.to))?.09:.24+.5*e.weight)+'" d="M'+a.x+' '+a.y+'L'+b.x+' '+b.y+'" marker-end="url(#arrow)"><title>'+html(e.musicology_note)+'</title></path>':'';}).join(''):'';
+ const links=g||s.view==='timeline'?edges.filter(e=>g||((e.role==='style'||e.role==='influence'||e.role==='revival')&&db.get(e.from)?.branch!==db.get(e.to)?.branch)).map(e=>{const a=by.get(e.from),b=by.get(e.to);return a&&b?'<path class="edge" opacity="'+(near&&(!near.has(e.from)||!near.has(e.to))?.09:.24+.5*e.weight)+'" d="M'+a.x+' '+a.y+'L'+b.x+' '+b.y+'" marker-end="url(#arrow)"><title>'+html(e.musicology_note)+'</title></path>':'';}).join(''):'';
  const dots=pts.map(p=>{const n=db.get(p.id)!;const leader=!g&&Math.hypot(p.ax-p.x,p.ay-p.y)>6?'<path class="leader" d="M'+p.ax+' '+p.ay+'L'+p.x+' '+p.y+'"/>':'';
  return leader+'<g class="mark" opacity="'+(near&&!near.has(p.id)?.2:1)+'" data-node="'+html(p.id)+'" tabindex="0" role="button" aria-label="'+html(n.zh)+'" transform="translate('+p.x+' '+p.y+')"><title>'+html(n.zh+' · '+n.en+' · '+n.year)+'</title>'+(p.id===s.selected?'<circle class="selectedRing" r="10"/>':'')+'<circle r="8" fill="transparent"/>'+glyph(n)+'</g>';}).join('');
  const captions=labels(pts,db,s.selected).filter(l=>!near||near.has(l.id)).map(l=>'<text class="nodeLabel" data-node="'+html(l.id)+'" x="'+l.x+'" y="'+(l.y+13)+'" textLength="'+l.w+'" lengthAdjust="spacingAndGlyphs">'+html(l.text)+'</text>').join('');
- return {points:pts,svg:'<svg id="plot" viewBox="0 0 '+width+' '+height+'" role="group" aria-label="音乐谱系分析图"><defs><marker id="arrow" viewBox="0 0 10 10" refX="17" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted)"/></marker></defs><g id="scene">'+(g?'':axes())+links+dots+captions+'</g></svg>'};
+ return {points:pts,svg:'<svg id="plot" viewBox="0 0 '+width+' '+height+'" role="group" aria-label="音乐谱系分析图"><defs><marker id="arrow" viewBox="0 0 10 10" refX="17" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted)"/></marker></defs><g id="scene">'+(s.view==='timeline'?timeAxes():g?'':axes())+links+dots+captions+'</g></svg>'};
 }
