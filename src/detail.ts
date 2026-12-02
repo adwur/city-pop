@@ -9,7 +9,7 @@ const certainty = {
     debatable: '归类存在争议',
 };
 
-function originalTitle(node: AtlasNode) {
+export function originalTitle(node: AtlasNode) {
     // For English-language covers, keep readable title case from the English field.
     const same = node.ja.normalize('NFKC').toLowerCase() === node.en.normalize('NFKC').toLowerCase();
     return node.kind === 'album' ? (same ? node.en : node.ja) : node.zh;
@@ -69,61 +69,92 @@ function sourceLinks(node: AtlasNode) {
     return [...unique].map(([url, labels]) => safeSource(url, labels.join('、'))).filter(Boolean).join('');
 }
 
-export function card(n: AtlasNode, allEdges: Edge[], db: Map<string, AtlasNode>, compact = false): string {
-    const relations = allEdges.filter(e => e.from === n.id || e.to === n.id);
-    const byId = (edge: Edge) => db.get(edge.from === n.id ? edge.to : edge.from);
-    const artists = relations.filter(e => e.role === 'artist' && e.to === n.id).map(byId)
-        .filter((node): node is AtlasNode => Boolean(node));
-    const primaryLinks = relations.filter(e => e.role === 'artist' && e.from === n.id).map(byId)
-        .filter((node): node is AtlasNode => node?.kind === 'album').sort((a, b) => a.year - b.year);
-    const heading = originalTitle(n);
-    const kind = n.kind === 'album' ? '专辑' : n.kind === 'genre' ? '流派' : n.kind === 'event' ? '传播事件' : '音乐人 / 乐队';
-    const yearLabel = n.kind === 'album' ? '发行' : n.kind === 'event' ? '发生' : '入谱';
-    const byline = artists.length ? '<p class="record-byline"><span>主艺人</span> ' +
-        artists.map(a => nodeButton(a, a.zh)).join(' ') + '</p>' : '';
-    const fileHeader = '<header class="record-header"><p class="record-meta"><span>' + kind + '</span><span>' +
-        html(n.year) + ' 年' + yearLabel + '</span></p><h3>' + html(heading) + '</h3>' +
-        secondaryNames(n, heading) + byline + '</header>';
-    const works = primaryLinks.slice(0, compact ? 1 : 3);
-    const workLinks = works.length ? '<div class="record-works"><h4>收录作品</h4><div>' +
-        works.map(work => nodeButton(work)).join(' ') + '</div></div>' : '';
-    const relationRows = relations.flatMap(e => {
-        const other = byId(e);
-        if (!other) return [];
-        const outgoing = e.from === n.id;
-        const line = e.role === 'influence' ? (outgoing ? '影响了' : '受到影响') :
-            e.role === 'revival' ? (outgoing ? '关联再发现' : '复兴关联') :
-            e.role === 'inclusion' ? (outgoing ? '曲目获收录' : '所选曲目的原艺人或出处') :
-            e.role === 'curation' ? (outgoing ? '参与编选' : '编选者') :
-            e.role === 'member' ? (outgoing ? '所属组合' : '成员') : roles[e.role];
-        return '<li><div><span>' + html(line) + '</span>' + nodeButton(other) +
-            '</div><p>' + html(e.musicology_note) + '</p><small>' + html(e.year) + ' 年 · ' +
-            html(certainty[e.confidence]) + ' · 图中连线的编辑权重 ' + html(e.weight) + '</small>' +
-            '<div class="record-sources">' + safeSource(e.source, '关系出处') + '</div></li>';
-    });
-    const relationDetails = relationRows.length ? '<details class="record-disclosure"><summary>署名与音乐关联 <small>' +
-        relationRows.length + '</small></summary><ul class="record-relations">' + relationRows.join('') + '</ul></details>' : '';
-    const audience = n.platform_audience;
-    const bands = {limited:'不足 1 万',medium:'1 万至不足 10 万',high:'至少 10 万'};
-    const platform = audience ? '<p><strong>Last.fm 专辑页</strong> · 截至 ' + html(audience.observed_on) +
-        '，该页累计独立听众' + bands[audience.band] + '。该统计未区分国家或收听年份，其他版本也可能另设页面。</p>' : '';
-    const market = n.kind === 'album' ? '<section class="record-market"><h4>这张唱片的传播</h4><dl>' +
-        '<div><dt>日本发行期商绩</dt><dd>' + html(markets[n.commercial ?? 'unknown']) + '</dd></div>' +
-        '<div><dt>专辑再发现的记录</dt><dd>' + html(revivalLabels[n.revival_basis ?? 'unknown']) + '</dd></div></dl>' +
-        (n.market_note ? '<details class="record-disclosure"><summary>查看榜位、销量和传播依据</summary><p>' +
-            html(n.market_note) + '</p></details>' : '') + platform + '</section>' : '';
-    const coordinateDetails = '<details class="record-disclosure"><summary>查看双轴数值</summary>' +
-        scale('欧美音乐', '日本本土歌谣', n.x) + scale('夜间都市', '日间海岸', n.y) +
-        '<p class="record-scale-caption">刻度从 −100 到 +100，由编者按听感定位，未做声学测量。</p></details>';
-    const edition = n.kind === 'event' ? editions.find(e => e.source===n.source) : undefined;
-    const trackLink = edition ? '<button type="button" class="record-node" data-edition="' + html(edition.catalog) +
-        '">查看全部 ' + edition.tracks.length + ' 首曲目 ↗</button>' : '';
-    const links = sourceLinks(n);
-    const sources = '<details class="record-disclosure"><summary>出处与归类依据</summary><p>' +
-        html(n.branch) + ' · ' + html(certainty[n.confidence]) + '</p><div class="record-sources">' + links + '</div></details>';
-    return '<section class="record-file' + (compact ? ' record-file--compact' : '') + '">' + fileHeader +
-        '<div class="record-reading"><h4>' + (n.kind === 'event' ? '发生了什么' : '为什么放在这里') + '</h4>' + (n.kind === 'event' ? '' : axesInWords(n)) +
-        '<p class="record-note">' + html(n.musicology_note) + '</p>' +
-        (n.confidence === 'debatable' ? '<small class="record-debate">这一归类存在争议</small>' : '') +
-        '</div>' + trackLink + workLinks + market + (n.kind === 'event' ? '' : coordinateDetails) + relationDetails + sources + '</section>';
+export type ReaderSection = 'relations'|'market'|'axes'|'sources';
+const sectionTitles:Record<ReaderSection,string> = {
+    relations:'署名与关联', market:'发行与传播', axes:'听感坐标', sources:'资料出处'
+};
+
+function recordRelations(n:AtlasNode, edges:Edge[]) {
+    return edges.filter(edge=>edge.from===n.id || edge.to===n.id);
+}
+
+export function readerSections(n:AtlasNode, relations:Edge[]) {
+    const keys:ReaderSection[]=[];
+    if (relations.length) keys.push('relations');
+    if (n.kind==='album') keys.push('market');
+    if (n.kind!=='event') keys.push('axes');
+    keys.push('sources');
+    return keys;
+}
+
+function marketSummary(n:AtlasNode) {
+    return '<dl><div><dt>日本发行期商绩</dt><dd>'+html(markets[n.commercial??'unknown'])+'</dd></div>'+
+        '<div><dt>再发现记录</dt><dd>'+html(revivalLabels[n.revival_basis??'unknown'])+'</dd></div></dl>';
+}
+
+function relationRows(n:AtlasNode, relations:Edge[], db:Map<string,AtlasNode>) {
+    return '<ul class="record-relations">'+relations.flatMap(e=>{
+        const outgoing=e.from===n.id, other=db.get(outgoing?e.to:e.from);
+        if(!other) return [];
+        const role=e.role==='influence'?(outgoing?'影响了':'受到影响'):
+            e.role==='revival'?(outgoing?'关联再发现':'复兴关联'):
+            e.role==='inclusion'?(outgoing?'曲目获收录':'原艺人或曲目出处'):
+            e.role==='curation'?(outgoing?'参与编选':'编选者'):
+            e.role==='member'?(outgoing?'所属组合':'成员'):roles[e.role];
+        return '<li><div class="credit-line"><span class="credit-role">'+html(role)+'</span>'+nodeButton(other)+
+            '<time>'+e.year+'</time></div><p>'+html(e.musicology_note)+'</p><footer class="credit-foot"><small>'+
+            html(certainty[e.confidence])+' · 连线权重 '+html(e.weight)+'</small><div class="record-sources">'+
+            safeSource(e.source,'出处')+'</div></footer></li>';
+    }).join('')+'</ul>';
+}
+
+export function readerPage(n:AtlasNode, allEdges:Edge[], db:Map<string,AtlasNode>, requested:ReaderSection) {
+    const relations=recordRelations(n,allEdges), sections=readerSections(n,relations);
+    const active=sections.includes(requested)?requested:sections[0];
+    const nav=sections.map(key=>'<button type="button" data-section="'+key+'" aria-controls="readerContent" aria-pressed="'+
+        (key===active)+'">'+sectionTitles[key]+'</button>').join('');
+    let body='';
+    if(active==='relations') {
+        body=relationRows(n,relations,db);
+    } else if(active==='market') {
+        const audience=n.platform_audience;
+        const bands={limited:'不足 1 万',medium:'1 万至不足 10 万',high:'至少 10 万'};
+        body='<section class="record-market">'+marketSummary(n)+'</section><p>'+html(n.market_note??'')+'</p>';
+        if(audience) body+='<h4>Last.fm 专辑页</h4><p>截至 '+html(audience.observed_on)+'，该页累计独立听众'+
+            bands[audience.band]+'。该统计未区分国家或收听年份，其他版本也可能另设页面。</p>';
+        body+='<div class="record-sources">'+sourceLinks(n)+'</div>';
+    } else if(active==='axes') {
+        body=axesInWords(n)+scale('欧美音乐','日本本土歌谣',n.x)+scale('夜间都市','日间海岸',n.y)+
+            '<p class="record-scale-caption">两轴的刻度均为 −100 到 +100。位置取自编者对录音的听感判断。</p>'+
+            '<p>'+html(n.musicology_note)+'</p>';
+    } else {
+        body='<p>'+html(n.branch)+' · '+html(certainty[n.confidence])+'</p><div class="record-sources">'+sourceLinks(n)+'</div>';
+    }
+    return {nav,section:active,content:'<h3 id="readerSectionTitle">'+sectionTitles[active]+'</h3>'+body};
+}
+
+export function card(n:AtlasNode, allEdges:Edge[], db:Map<string,AtlasNode>, compact=false) {
+    const relations=recordRelations(n,allEdges);
+    const artists=relations.filter(e=>e.role==='artist'&&e.to===n.id).map(e=>db.get(e.from)).filter((v):v is AtlasNode=>!!v);
+    const works=relations.filter(e=>e.role==='artist'&&e.from===n.id).map(e=>db.get(e.to))
+        .filter((v):v is AtlasNode=>v?.kind==='album').sort((a,b)=>a.year-b.year).slice(0,compact?1:3);
+    const title=originalTitle(n);
+    const kind={album:'专辑', artist:'音乐人 / 乐队', genre:'流派', event:'传播事件'}[n.kind];
+    const yearLabel=n.kind==='album'?'发行':n.kind==='event'?'发生':'入谱';
+    const byline=artists.length?'<p class="record-byline"><span>主艺人</span>'+artists.map(a=>nodeButton(a,a.zh)).join(' / ')+'</p>':'';
+    const header='<header class="record-header"><p class="record-meta"><span>'+kind+'</span><span>'+html(n.year)+' 年'+yearLabel+
+        '</span></p><h3>'+html(title)+'</h3>'+secondaryNames(n,title)+byline+'</header>';
+    const debate=n.confidence==='debatable'?'<small class="record-debate">归类有争议</small>':'';
+    const hearing=n.kind==='event'?'':axesInWords(n);
+    const market=n.kind==='album'?'<section class="record-market" aria-label="发行与传播">'+marketSummary(n)+'</section>':'';
+    const workLinks=works.length?'<div class="record-works"><h4>收录作品</h4><div>'+works.map(w=>nodeButton(w)).join(' / ')+'</div></div>':'';
+    const edition=n.kind==='event'?editions.find(e=>e.source===n.source):undefined;
+    const trackLink=edition?'<button type="button" class="record-node" data-edition="'+html(edition.catalog)+'">查看选集的 '+edition.tracks.length+' 首曲目</button>':'';
+    const actions=readerSections(n,relations).map(key=>'<button type="button" data-reader="'+key+'" data-record="'+html(n.id)+
+        '" aria-haspopup="dialog"><span>'+sectionTitles[key]+'</span>'+(key==='relations'?'<small>'+relations.length+'</small>':'')+
+        '<span class="reader-arrow" aria-hidden="true">↗</span></button>').join('');
+    return '<section class="record-file'+(compact?' record-file--compact':'')+'">'+header+
+        '<div class="record-reading">'+(n.kind==='event'?'<h4>发生了什么</h4>':'')+
+        '<p class="record-note">'+html(n.musicology_note)+'</p>'+debate+'</div>'+
+        hearing+workLinks+trackLink+market+'<div class="record-actions">'+actions+'</div></section>';
 }

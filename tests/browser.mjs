@@ -37,6 +37,79 @@ async function typeSearch(selector, term) {
   await send('Input.dispatchKeyEvent',{type:'keyUp',key:'a',code:'KeyA',windowsVirtualKeyCode:65,modifiers:2},session);
   await send('Input.insertText',{text:term},session);
 }
+async function readerLayout() {
+  return js(`(() => {
+    const box = selector => {
+      const target=document.querySelector(selector);
+      if(!target || !target.checkVisibility()) return null;
+      const r=target.getBoundingClientRect();
+      return {left:r.left,top:r.top+scrollY,width:r.width,height:r.height,bottom:r.bottom+scrollY};
+    };
+    return {workspace:box('.workspace'),graph:box('.canvasCard'),overview:box('#detail'),
+      desk:box('#comparisonDesk'),first:box('.compareGrid > article:first-child'),second:box('.compareGrid > article:nth-child(2)'),
+      fitsWidth:document.documentElement.scrollWidth<=document.documentElement.clientWidth+1};
+  })()`);
+}
+function sameGeometry(a,b,reason) {
+  for(const key of ['left','top','width','height']) assert.ok(Math.abs(a[key]-b[key])<=1,reason+' · '+key);
+}
+async function closeReader(selector, useEscape=false) {
+  if(useEscape) {
+    await send('Input.dispatchKeyEvent',{type:'rawKeyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27},session);
+    await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27},session);
+  } else {
+    await clickVisible('#readerClose');
+  }
+  await waitFor("!document.getElementById('recordReader').open && document.activeElement===document.querySelector("+JSON.stringify(selector)+")",'关闭阅读器后应还焦至 '+selector);
+}
+async function checkReaderLayout(width) {
+  await send('Emulation.setDeviceMetricsOverride',{width,height:width===390?844:900,deviceScaleFactor:1,mobile:false},session);
+  await js("location.hash='scope=all&view=quadrant&selected=tatsuro'");
+  await waitFor("document.querySelector('#detail [data-reader=relations][data-record=tatsuro]') && !document.querySelector('.compareGrid > article')",'应载入山下达郎档案并清空比较');
+  const before=await readerLayout();
+  const trigger='#detail [data-reader=relations][data-record=tatsuro]';
+  await clickVisible(trigger);
+  await waitFor("document.querySelector('dialog#recordReader:modal .record-relations li:last-child')",'署名阅读器应独立打开');
+  const after=await readerLayout();
+  sameGeometry(before.graph,after.graph,'打开长署名列表不应移动图表 '+width);
+  sameGeometry(before.overview,after.overview,'署名不能撑长右侧档案 '+width);
+  assert.ok(after.fitsWidth,'阅读器打开时页面横向溢出 '+width);
+  assert.ok(await js(`(() => {
+    const dialog=document.querySelector('#recordReader');
+    const entries=[...dialog.querySelectorAll('.record-relations li')];
+    const evidence=entries.at(-1)?.querySelector('.record-sources a');
+    if(entries.length<25 || !entries.every(row=>/^https?:/.test(row.querySelector('.record-sources a')?.href??'')) || !evidence) return false;
+    evidence.scrollIntoView({block:'center',behavior:'instant'});
+    const r=evidence.getBoundingClientRect(),d=dialog.getBoundingClientRect();
+    return r.top>=Math.max(0,d.top) && r.bottom<=Math.min(innerHeight,d.bottom)
+      && evidence.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+  })()`),'长署名列表应可滚到末条并访问每条出处 '+width);
+  await clickVisible('#recordReader [data-section=sources]');
+  assert.ok(await js("document.querySelector('#recordReader .reader-content h3').textContent.includes('出处') && document.querySelector('#recordReader .reader-content a').checkVisibility()"),'阅读器可直接切换到资料出处 '+width);
+  await closeReader(trigger,true);
+  await clickVisible('#pinCurrent');
+  await typeSearch('#search','林哲司');
+  await clickVisible('#searchMatches [data-hit=hayashi]');
+  await clickVisible('#pinCurrent');
+  const paired=await readerLayout();
+  assert.ok(paired.desk && paired.first && paired.second,'应显示两个固定对象 '+width);
+  assert.ok(paired.desk.top>=paired.workspace.bottom-1 && Math.abs(paired.desk.width-paired.workspace.width)<=2,'比较台应位于图谱下方并使用整行 '+width);
+  assert.ok(Math.abs(before.graph.width-paired.graph.width)<=1 && Math.abs(before.graph.height-paired.graph.height)<=1,'对比不能挤占地图 '+width);
+  assert.ok(paired.fitsWidth,'比较台横向溢出 '+width);
+  if(width===390) {
+    assert.ok(paired.second.top>=paired.first.bottom-1 && paired.first.width>paired.desk.width*.8,'手机应以单栏阅读完整比较档案');
+  } else {
+    assert.ok(paired.second.left>=paired.first.left+paired.first.width-1 && Math.abs(paired.second.top-paired.first.top)<=1,'桌面比较应并排显示两张卡 '+width);
+    assert.ok(paired.overview.bottom-paired.graph.bottom<180,'概要区造成大段未利用的图侧空白 '+width);
+  }
+  const secondReader='#comparisonDesk [data-record=hayashi][data-reader=relations]';
+  await clickVisible(secondReader);
+  await waitFor("document.querySelectorAll('#recordReader:modal .record-relations li').length>=10",'比较表第二人应能读到自己的署名');
+  const pairDialog=await readerLayout();
+  sameGeometry(paired.graph,pairDialog.graph,'展开比较中的第二份档案应保持图表位置 '+width);
+  sameGeometry(paired.desk,pairDialog.desk,'展开署名不应撑高比较台 '+width);
+  await closeReader(secondReader);
+}
 const timeout=setTimeout(()=>cp.kill('SIGKILL'),40000);
 try{
  const {targetId}=await send('Target.createTarget',{url:'about:blank'});({sessionId:session}=await send('Target.attachToTarget',{targetId,flatten:true}));
@@ -110,10 +183,14 @@ try{
  await clickVisible('#missingMarket button[data-node=september-wind]');
  assert.deepEqual(await js("[...document.querySelectorAll('#detail .record-market dd')].map(item=>item.textContent)"),['资料不足','资料不足'],'目录可打开缺测唱片并读到两个指标');
  assert.equal(await js("new URLSearchParams(location.hash.slice(1)).get('selected')"),'september-wind','缺资料目录应打开所点的那张唱片');
- await clickVisible('#detail .record-market summary');
- assert.ok(await js("document.querySelector('#detail .record-market details p').checkVisibility() && document.querySelector('#detail .record-market details p').textContent.trim().length>5"),'缺测原因可从唱片档案展开查看');
+ await clickVisible('#detail [data-reader=market]');
+ await waitFor("!!document.querySelector('dialog#recordReader:modal .reader-content p')",'缺测原因应在阅读器内显示');
+ assert.ok(await js("document.querySelector('#recordReader .reader-content').textContent.includes('资料') && document.querySelector('#recordReader .reader-content p').checkVisibility()"),'阅读器内可以读到缺测说明');
+ await closeReader('#detail [data-reader=market]');
  assert.ok(await js("document.documentElement.scrollWidth<=innerWidth+1"),'展开缺测目录和唱片说明后窄屏溢出');
  await clickVisible('#missingMarket > summary');
+ await send('Emulation.clearDeviceMetricsOverride',{},session);
+ for(const width of [1440,1024,390]) await checkReaderLayout(width);
  await send('Emulation.clearDeviceMetricsOverride',{},session);
  // A pre-redesign hash carries no scope. Restore the original full-dataset view and selected node.
  await js("location.hash='view=graph&selected=tatsuro'");
@@ -167,7 +244,6 @@ try{
  const original=getComputedStyle(document.body).backgroundColor;document.dispatchEvent(new KeyboardEvent('keydown',{key:'t',bubbles:true}));take(getComputedStyle(document.body).backgroundColor!==original,'主题快捷键');
  document.querySelector('#notebook').open=true;input('note','浏览器门禁笔记','input');document.querySelector('#saveNote').click();take(JSON.parse(localStorage.getItem('lineage-atlas-patch')).notes.variety==='浏览器门禁笔记','笔记保存');
  input('certainty','debatable');take(location.hash.includes('certainty=debatable'),'筛选链接');document.querySelector('#clear').click();
- take(!!document.querySelector('.record-relations li .record-sources a'),'逐条出处');
  return true;})()`);
  assert.ok(acts);
  const navigation=await js(`(async()=>{

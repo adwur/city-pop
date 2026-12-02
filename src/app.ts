@@ -1,7 +1,8 @@
 import {directory, trackCount} from './directory';
 import {editions} from './data/listening-index';
 import {marketGroups} from './market';
-import {card} from './detail';
+import {card, originalTitle, readerPage} from './detail';
+import type {ReaderSection} from './detail';
 import {guides, fullReading} from './guide';
 import { svgSnapshot, pngSnapshot } from './snapshot';
 import { bindCamera, home, zoom, directional } from './camera';
@@ -33,8 +34,6 @@ let db = new Map(nodes.map(n => [n.id, n]));
 let index = createIndex(nodes);
 let s = decode(location.hash);
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id)! as T;
-const icons: Record<string, string> = { quadrant: 'M3 12H21M12 3V21 M6 8h1m10 8h1m-11 2h1m8-12h1', matrix: 'M3 3v18h18 M8 15h2v2H8z M14 7h2v2h-2z', timeline: 'M3 6H21M3 12H21M3 18H21M7 4v4m7 2v4m3 2v4', graph: 'M5 16L11 5 19 13 5 16 M11 5l3 14 M4 15h2m4-11h2m6 8h2' };
-
 const descriptions: Record<string, string> = { quadrant: '横轴从欧美音乐根源走向日本本土歌谣，纵轴从夜间都市走向日间海岸。引线连接原始坐标与避让后的节点。金色轨迹为逐年累计的艺人与专辑样本重心。', matrix: '横向取专辑在日本的榜位或有明确时间窗口的销量，纵向按海外再版、收藏记录、评论与重听、整碟致敬等证据类型分行。行的高低没有热度含义。单曲榜、艺人问卷、平台累计听众可在档案中另查。同格内的位置仅用于排版。', timeline: '1970 年代奠基、1978–1986 鼎盛、1987 至 1990 年代分化、2010 年后回流。横轴为入谱年，各条泳道标出分支；线段表示入选的跨分支关联。', graph: '箭头从来源指向作品或风格。选择节点可查看关联署名与风格判断。' };
 const confidence = { verified: '有据可查', consensus: '常见判断', debatable: '归类有争议' };
 let searchActive = false;
@@ -101,7 +100,7 @@ function render() {
     el('yearOut').textContent = String(s.year);
     el('theme').setAttribute('aria-label', s.theme === 'slate' ? '切换纸感日间主题' : '切换低蓝光暮色主题');
     el('views').innerHTML = Object.entries(views).map(([key,name]) =>
-        '<button data-view="'+key+'" aria-pressed="'+(s.view===key)+'"><span class="viewIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="'+icons[key]+'"/></svg></span><span><strong>'+name+'</strong><small>'+guides[key].tabQuestion+'</small></span></button>').join('');
+        '<button type="button" data-view="'+key+'" aria-pressed="'+(s.view===key)+'"><strong>'+name+'</strong></button>').join('');
     const effectiveEdges = s.hub ? hubEdges(edges, s.hub) : edges;
     if (s.hub) {
         const works = new Set(effectiveEdges.filter(e => db.get(e.to)?.kind === 'album').map(e => e.to));
@@ -176,22 +175,34 @@ function render() {
     else
         update({ scope:'all',year: s.year + 1 }); }, 420); render(); };
     const pinned = s.pins.filter(id => db.has(id));
-    el('detail').classList.toggle('comparison', pinned.length === 2);
-    document.querySelector('.workspace')!.classList.toggle('comparing', pinned.length === 2);
-    const showPair = pinned.length===2 && pinned.includes(s.selected);
-    if(showPair) el('detail').innerHTML='';
-    if(chosen) {
-        const pinBar='<div class="pinBar"><button id="pinCurrent">'+(pinned.includes(chosen.id)?'从对比中移除':'加入对比')+'</button><small>'+(pinned.length===1?'已选 1 个，再选一个可并排看':pinned.length===2?'已选 2 个':'可并排看两个档案')+'</small></div>';
-        const header=el('detail').querySelector('.record-header');
-        if(header) header.insertAdjacentHTML('afterend',pinBar);
-        else el('detail').insertAdjacentHTML('afterbegin',pinBar);
+    const desk=el('comparisonDesk');
+    const lastPins=desk.dataset.pins;
+    const savedOpen=desk.querySelector<HTMLDetailsElement>('.savedPair')?.open ?? false;
+    const pathOpen=desk.querySelector<HTMLDetailsElement>('.pathPanel')?.open ?? false;
+    const samePins=lastPins===pinned.join('/');
+    desk.dataset.pins=pinned.join('/');
+    desk.hidden=!pinned.length;
+    if(pinned.length) {
+        const pair=pinned.map(id=>'<article>'+card(db.get(id)!,edges,db,true)+
+            '<button class="compare-remove" data-unpin="'+html(id)+'">移除 '+html(originalTitle(db.get(id)!))+'</button></article>').join('');
+        const opened=samePins?savedOpen:pinned.length===2;
+        desk.innerHTML='<details class="savedPair"'+(opened?' open':'')+'><summary>档案对照 <small>'+pinned.length+
+            ' / 2</small></summary><div class="compareGrid">'+pair+'</div></details>';
+    } else {
+        desk.replaceChildren();
     }
-    if(pinned.length===2 || (pinned.length===1 && pinned[0]!==s.selected)) {
-        const pair=pinned.map(id=>'<article><button data-unpin="'+html(id)+'" aria-label="移除 '+html(db.get(id)!.zh)+'">移除</button>'+card(db.get(id)!,edges,db,true)+'</article>').join('');
-        el('detail').insertAdjacentHTML('beforeend','<details class="savedPair" '+(showPair?'open':'')+'><summary>已加入对比 · '+pinned.length+'</summary><div class="compareGrid">'+pair+'</div></details>');
+    if (chosen) {
+        el('detail').insertAdjacentHTML('beforeend','<div class="record-pin-line"><button id="pinCurrent">'+
+            (pinned.includes(chosen.id)?'移出对照':'加入对照')+'</button>'+
+            (pinned.length?'<button id="jumpCompare">查看对照（'+pinned.length+'）</button>':'')+'</div>');
+        el('pinCurrent').onclick=()=>{
+            const next=pin(s.pins,chosen.id);
+            update({pins:next});
+            if(next.length===2 && !pinned.includes(chosen.id)) focusComparison();
+            else el('pinCurrent').focus({preventScroll:true});
+        };
+        if(pinned.length) el('jumpCompare').onclick=focusComparison;
     }
-    if (chosen)
-        el('pinCurrent').onclick = () => update({ pins: pin(s.pins, chosen.id) });
     if (s.view === 'quadrant') {
         el('chartTools').insertAdjacentHTML('beforeend', '<button id="lassoBtn" aria-pressed="' + lassoOn + '">圈选对比</button>');
         el('lassoBtn').onclick = () => { lassoOn = !lassoOn; lassoIds = []; render(); };
@@ -203,8 +214,8 @@ function render() {
     }
     if (pinned.length === 2) {
         const route = shortest(pinned[0], pinned[1], edges, pathDirected);
-        el('detail').insertAdjacentHTML('beforeend', '<details class="pathPanel"><summary>这两者怎样联系起来？</summary><button id="pathMode" aria-pressed="' + pathDirected + '">' + (pathDirected ? '严格顺向' : '允许反向遍历') + '</button><p class="muted">检索完整知识库，箭头保留史料中的关系方向。</p>' + (route ? '<ol class="pathList">' + route.map(e => '<li>' + html(db.get(e.from)!.zh) + ' → ' + html(db.get(e.to)!.zh) + '<br><small>' + roles[e.role] + ' · ' + e.year + ' · ' + confidence[e.confidence] + '</small></li>').join('') + '</ol>' : '<p>这两个节点之间没有符合方向条件的链路。</p>')+'</details>');
-        el('pathMode').onclick = () => { pathDirected = !pathDirected; render(); };
+        desk.insertAdjacentHTML('beforeend', '<details class="pathPanel"'+(samePins&&pathOpen?' open':'')+'><summary>两份档案的关联路径</summary><button id="pathMode" aria-pressed="' + pathDirected + '">' + (pathDirected ? '严格顺向' : '允许反向遍历') + '</button><p class="muted">检索完整知识库，箭头保留史料中的关系方向。</p>' + (route ? '<ol class="pathList">' + route.map(e => '<li>' + html(db.get(e.from)!.zh) + ' → ' + html(db.get(e.to)!.zh) + '<br><small>' + roles[e.role] + ' · ' + e.year + ' · ' + confidence[e.confidence] + '</small></li>').join('') + '</ol>' : '<p>这两个节点之间没有符合方向条件的链路。</p>')+'</details>');
+        el('pathMode').onclick = () => { pathDirected = !pathDirected; render(); el('pathMode').focus({preventScroll:true}); };
     }
     el('extra').insertAdjacentHTML('beforeend', '<details class="sheet" id="notebook"><summary>研究笔记与数据补丁</summary><p class="muted">记录当前节点，或以 JSON 导入新节点及带出处的关系。数据保存在此浏览器。</p><label>个人笔记 · ' + html(chosen?.zh ?? '未选择') + '<textarea id="note" maxlength="8000">' + html(patch.notes[s.selected] ?? '') + '</textarea></label><div class="tools"><button id="saveNote">保存笔记</button><button id="exportPatch">导出 JSON</button><label>导入 JSON <input id="importPatch" type="file" accept=".json,application/json"></label></div><p role="status" id="noteStatus">' + html(patchMessage) + '</p></details>');
     function persist(value: unknown) { const accepted = applyPatch(baseNodes, baseEdges, value); localStorage.setItem('lineage-atlas-patch', JSON.stringify(accepted.patch)); patch = accepted.patch; nodes = accepted.nodes; edges = accepted.edges; db = new Map(nodes.map(n => [n.id, n])); index = createIndex(nodes); updateStats(); }
@@ -274,6 +285,63 @@ function render() {
     el('detail').insertAdjacentHTML('beforeend','<button id="backToMap" class="backToMap">回到图上</button>');
     el('backToMap').onclick=focusExplorer;
 }
+function focusComparison() {
+    const pair=el('comparisonDesk').querySelector<HTMLDetailsElement>('.savedPair');
+    if(!pair) return;
+    pair.open=true;
+    pair.querySelector('summary')?.focus({preventScroll:true});
+    pair.scrollIntoView({block:'start'});
+}
+
+const reader=el<HTMLDialogElement>('recordReader');
+let readerRecord:AtlasNode|undefined;
+let readerTrigger:HTMLButtonElement|undefined;
+let triggerRegion='detail';
+
+function displayReaderSection(section:ReaderSection) {
+    if(!readerRecord) return;
+    const page=readerPage(readerRecord,edges,db,section);
+    el('readerNav').innerHTML=page.nav;
+    el('readerContent').innerHTML=page.content;
+    reader.scrollTop=0;
+    el('readerContent').scrollTop=0;
+    reader.querySelector('.reader-layout')!.scrollTop=0;
+    return page.section;
+}
+
+function openReader(trigger:HTMLButtonElement) {
+    const record=db.get(trigger.dataset.record??'');
+    if(!record) return;
+    stopPlay();
+    readerRecord=record;
+    readerTrigger=trigger;
+    triggerRegion=trigger.closest('#comparisonDesk')?'comparisonDesk':'detail';
+    el('readerTitle').textContent=originalTitle(record);
+    el('readerMeta').textContent=record.year+' · '+record.branch;
+    displayReaderSection(trigger.dataset.reader as ReaderSection);
+    reader.showModal();
+    el('readerTitle').focus({preventScroll:true});
+}
+
+function closeReader(restore=true) {
+    if(!reader.open) return;
+    reader.close();
+    if(restore && readerTrigger) {
+        const section=readerTrigger.dataset.reader!, record=readerTrigger.dataset.record!;
+        const matching=el(triggerRegion).querySelector<HTMLButtonElement>('[data-reader="'+CSS.escape(section)+'"][data-record="'+CSS.escape(record)+'"]');
+        (readerTrigger.isConnected?readerTrigger:matching??el('detail')).focus({preventScroll:true});
+    }
+    readerRecord=undefined;
+    readerTrigger=undefined;
+}
+el('readerClose').onclick=()=>closeReader();
+reader.addEventListener('cancel',e=>{e.preventDefault();closeReader();});
+reader.addEventListener('click',e=>{
+    if(e.target!==reader) return;
+    const bounds=reader.getBoundingClientRect();
+    if(e.clientX<bounds.left||e.clientX>bounds.right||e.clientY<bounds.top||e.clientY>bounds.bottom) closeReader();
+});
+
 el('branch').innerHTML = '<option value="">全部分支</option>' + branches.map(b => '<option>' + b + '</option>').join('');
 function showTracks() {
     const result = directory(nodes,el<HTMLInputElement>('trackSearch').value);
@@ -316,7 +384,24 @@ el('kind').onchange = e => { const kind=(e.target as HTMLSelectElement).value; u
 el('branch').onchange = e => update({ scope:'all',branch: (e.target as HTMLSelectElement).value });
 el('year').oninput = e => update({ scope:'all',year: Number((e.target as HTMLInputElement).value) });
 document.addEventListener('click', e => {
-    const edition=(e.target as Element).closest<HTMLElement>('[data-edition]');
+    const target=e.target as Element;
+    const entry=target.closest<HTMLButtonElement>('[data-reader]');
+    if(entry) {openReader(entry);return;}
+    const chapter=target.closest<HTMLButtonElement>('#recordReader [data-section]');
+    if(chapter) {
+        const active=displayReaderSection(chapter.dataset.section as ReaderSection);
+        el('readerNav').querySelector<HTMLButtonElement>('[data-section="'+active+'"]')?.focus({preventScroll:true});
+        return;
+    }
+    const linked=target.closest<HTMLButtonElement>('#recordReader [data-node]');
+    if(linked) {
+        closeReader(false);
+        selectNode(linked.dataset.node!);
+        el('detail').focus({preventScroll:true});
+        el('detail').scrollIntoView({block:'nearest'});
+        return;
+    }
+    const edition=target.closest<HTMLElement>('[data-edition]');
     if(edition?.dataset.edition) {openDirectory(edition.dataset.edition);return;}
     const hit=(e.target as Element).closest<HTMLElement>('[data-hit]');
     if(hit?.dataset.hit){searchActive=false;selectNode(hit.dataset.hit,true);if(!matchMedia('(max-width: 780px)').matches)focusExplorer();return;}
@@ -330,16 +415,24 @@ document.addEventListener('click', e => {
     if (picked)
         update({ pins: pin(s.pins, picked.dataset.pin!) });
     const unpin = (e.target as Element).closest<HTMLElement>('[data-unpin]');
-    if (unpin)
+    if (unpin) {
         update({ pins: s.pins.filter(id => id !== unpin.dataset.unpin) });
+        const anchor=el('comparisonDesk').querySelector<HTMLElement>('summary')??document.getElementById('pinCurrent');
+        anchor?.focus();
+        return;
+    }
     const depth = (e.target as Element).closest<HTMLElement>('[data-depth]');
     if (depth)
         update({ depth: Number(depth.dataset.depth) });
     const t = (e.target as Element).closest<HTMLElement>('[data-node],[data-view]');
     if (t?.dataset.node) {
         const fromList=!!t.closest('#guideChoices');
+        const fromComparison=!!t.closest('#comparisonDesk');
         selectNode(t.dataset.node,!!t.closest('#canvas,#guideChoices,.mobileIndex,#missingMarket,#researchDirectory'));
-        if(t.closest('#researchDirectory') && !matchMedia('(max-width: 780px)').matches) {el('detail').focus({preventScroll:true});el('detail').scrollIntoView({block:'start'});}
+        if(fromComparison || (t.closest('#researchDirectory') && !matchMedia('(max-width: 780px)').matches)) {
+            el('detail').focus({preventScroll:true});
+            el('detail').scrollIntoView({block:'start'});
+        }
         if(fromList && e.detail===0 && !matchMedia('(max-width: 780px)').matches) {
             el('guideChoices').querySelector<HTMLButtonElement>('[data-node="'+CSS.escape(t.dataset.node)+'"]')?.focus({preventScroll:true});
         }
@@ -351,7 +444,7 @@ document.addEventListener('click', e => {
         document.querySelector<HTMLButtonElement>('[data-view="' + view + '"]')?.focus({ preventScroll: true });
     }
 });
-document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test((e.target as Element).tagName))
+document.addEventListener('keydown', e => { if (reader.open || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test((e.target as Element).tagName))
     return; if (e.key === 't')
     el('theme').click(); if (e.key === '/') {
     e.preventDefault();
@@ -366,5 +459,5 @@ document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altK
     }
 } });
 matchMedia('(max-width: 580px)').addEventListener('change',()=>render());
-window.addEventListener('hashchange', () => { s = decode(location.hash); render(); });
+window.addEventListener('hashchange', () => { closeReader(false); s = decode(location.hash); render(); });
 render();

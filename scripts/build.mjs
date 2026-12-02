@@ -6,7 +6,15 @@ const boot=`const registry=new Map(), instances=new Map();
 function define(id,deps,fn){registry.set(id,{deps,fn});}
 function load(id){if(instances.has(id))return instances.get(id);const module=registry.get(id), exports={};instances.set(id,exports);module.fn(...module.deps.map(dep=>dep==='require'?load:dep==='exports'?exports:load(dep)));return exports;}
 `;
-const styles=['style','plot','detail'].map(name=>fs.readFileSync('ui/'+name+'.css','utf8')).join('\n');
+const fontDir = 'ui/fonts/';
+const fontCss = fs.readFileSync(fontDir + 'title-fonts.css', 'utf8')
+  .replace(/__FONT_([a-z-]+)__/g, (_, name) =>
+    'data:font/woff2;base64,' + fs.readFileSync(fontDir + name + '.woff2').toString('base64'));
+const fontNotices = ['baskervville-OFL.txt', 'noto-serif-cjk-OFL.txt']
+  .map(file => '/*\n' + fs.readFileSync(fontDir + file, 'utf8') + '\n*/')
+  .join('\n');
+const styles = [fontCss, ...['style', 'plot', 'detail'].map(name =>
+  fs.readFileSync('ui/' + name + '.css', 'utf8')), fontNotices].join('\n');
 const cover='data:image/jpeg;base64,'+fs.readFileSync('ui/koshigoe-coast.jpg').toString('base64');
 const html=fs.readFileSync('ui/index.html','utf8')
   .replace('HARBOR_IMAGE',()=>cover)

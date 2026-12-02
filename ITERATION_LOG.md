@@ -1,5 +1,11 @@
 # City Pop & AOR Lineage Atlas · 迭代日志
 
+## 2026-12-03 阅读版式
+
+右栏保留作品简介，署名、发行与传播、听感坐标和出处各自打开同一份宽版档案内页。可用 Esc 关闭并回到原入口。两份档案的对照移至图下整行，手机依次显示。在 1440px 宽的 Chromium 窗口里，对照山下达郎与林哲司并打开长署名时，旧版图下曾多出 6388px 空白。新版开启内页前后地图位置和尺寸一致。桌面、平板和手机分别测了最后一条出处的可达性、返回焦点和对照布局。
+
+封面、唱片标题与年份的层次参考实体唱片目录。史料集与单篇说明的分工参考 Smithsonian Folkways 的曲目表和随碟解说。内页依据 W3C 的模态对话框交互处理打开、关闭及键盘操作。[Smithsonian Folkways 唱片页](https://folkways.si.edu/classic-folk-music-from-folkways-recordings/american-folk/music/album/smithsonian) · [W3C 对话框交互规范](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
+
 ## 2026-12-03 史料复核与扩展
 
 本次的收录口径和具体更正详见[史料核查记录](RESEARCH_AUDIT.md)。下文是各次交付当时的工程记录。早期版本曾把单曲传播、艺人问卷或 Last.fm 累计听众用于专辑回流估档，现行版本已撤销这三种推断。
