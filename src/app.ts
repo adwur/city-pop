@@ -1,3 +1,6 @@
+import {directory, trackCount} from './directory';
+import {editions} from './data/listening-index';
+import {marketGroups} from './market';
 import {card} from './detail';
 import {guides, fullReading} from './guide';
 import { svgSnapshot, pngSnapshot } from './snapshot';
@@ -32,7 +35,7 @@ let s = decode(location.hash);
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id)! as T;
 const icons: Record<string, string> = { quadrant: 'M3 12H21M12 3V21 M6 8h1m10 8h1m-11 2h1m8-12h1', matrix: 'M3 3v18h18 M8 15h2v2H8z M14 7h2v2h-2z', timeline: 'M3 6H21M3 12H21M3 18H21M7 4v4m7 2v4m3 2v4', graph: 'M5 16L11 5 19 13 5 16 M11 5l3 14 M4 15h2m4-11h2m6 8h2' };
 
-const descriptions: Record<string, string> = { quadrant: '横轴从欧美音乐根源走向日本本土歌谣，纵轴从夜间都市走向日间海岸。引线连接原始坐标与避让后的节点。金色轨迹为逐年累计的艺人与专辑样本重心。', matrix: '横向为发行期日本商绩，纵向为复兴关注度代理。资料包括榜位、问卷、单曲传播与 Last.fm 累计听众，各卡片注明年份和口径。资料不足单列；同格排列仅为避让，细微位置没有额外含义。', timeline: '1970 年代奠基、1978–1986 鼎盛、1987 至 1990 年代分化、2010 年后回流。横轴为入谱年，七条泳道标出分支；线段表示入选的跨分支关联。', graph: '箭头从来源指向作品或风格。选择节点可查看关联署名与风格判断。' };
+const descriptions: Record<string, string> = { quadrant: '横轴从欧美音乐根源走向日本本土歌谣，纵轴从夜间都市走向日间海岸。引线连接原始坐标与避让后的节点。金色轨迹为逐年累计的艺人与专辑样本重心。', matrix: '横向取专辑在日本的榜位或有明确时间窗口的销量，纵向按海外再版、收藏记录、评论与重听、整碟致敬等证据类型分行。行的高低没有热度含义。单曲榜、艺人问卷、平台累计听众可在档案中另查。同格内的位置仅用于排版。', timeline: '1970 年代奠基、1978–1986 鼎盛、1987 至 1990 年代分化、2010 年后回流。横轴为入谱年，各条泳道标出分支；线段表示入选的跨分支关联。', graph: '箭头从来源指向作品或风格。选择节点可查看关联署名与风格判断。' };
 const confidence = { verified: '有据可查', consensus: '常见判断', debatable: '归类有争议' };
 let searchActive = false;
 let visibleIds = new Set<string>();
@@ -64,8 +67,10 @@ function openGuide(view:string) {
 }
 function selectNode(id:string, fromMap=false) {
     if(!db.has(id)) return;
-    if(!visibleIds.has(id)) {
-        update({selected:id,scope:'all',view:s.view==='matrix'&&db.get(id)!.kind!=='album'?'quadrant':s.view,kind:'',branch:'',year:2025,certainty:'',query:'',hub:''});
+    const kind = db.get(id)!.kind;
+    const view = kind === 'event' && (s.view === 'quadrant' || s.view === 'matrix') ? 'timeline' : s.view === 'matrix' && kind !== 'album' ? 'quadrant' : s.view;
+    if(!visibleIds.has(id) || s.view !== view) {
+        update({selected:id,scope:'all',view,kind:'',branch:'',year:2025,certainty:'',query:'',hub:''});
     } else {
         update({selected:id});
     }
@@ -105,13 +110,14 @@ function render() {
     const eligible = s.hub ? new Set([s.hub, ...effectiveEdges.flatMap(e => [e.from, e.to])]) : undefined;
     const guide=guides[s.view];
     const inGuide=s.scope==='guide';
-    const matches=query(index,s).filter(n=>(!eligible||eligible.has(n.id))&&(s.view!=='matrix'||n.kind==='album'));
+    const candidates = query(index,s).filter(n=>!eligible || eligible.has(n.id));
+    const matches = candidates.filter(n => (s.view !== 'matrix' || n.kind === 'album') && (s.view !== 'quadrant' || n.kind !== 'event'));
     const filtered=inGuide?guide.ids.flatMap(id=>matches.filter(n=>n.id===id)):matches;
     visibleIds=new Set(filtered.map(n=>n.id));
     if(!visibleIds.has(s.selected)) s.selected=filtered[0]?.id??'';
     el('scopeGuide').setAttribute('aria-pressed',String(inGuide));
     el('scopeAll').setAttribute('aria-pressed',String(!inGuide));
-    el('scopeAll').setAttribute('aria-label','探索完整图谱，共 '+nodes.length+' 个节点');
+    el('scopeAll').setAttribute('aria-label','探索全部档案，共 '+nodes.length+' 个节点');
     el('explorer').classList.toggle('guided',inGuide);
     el('explorer').dataset.chart=s.view;
     el('viewTitle').textContent=inGuide?guide.title:views[s.view]+' · 全部资料';
@@ -121,16 +127,25 @@ function render() {
     el('filterTotal').textContent=filters?String(filters):'';
     el('legend').innerHTML=inGuide&&s.view==='quadrant'?'':s.view==='matrix'?
         '<span><b class="diamond"></b>一张专辑</span>':
-        '<span><b class="dot"></b>艺人 / 幕后</span><span><b class="diamond"></b>专辑</span><span><b class="square"></b>音乐流派</span>';
+        '<span><b class="dot"></b>艺人 / 幕后</span><span><b class="diamond"></b>专辑</span><span><b class="square"></b>音乐流派</span>'+((s.view==='graph'||s.view==='timeline')&&!inGuide?'<span><b class="eventTriangle"></b>传播事件</span>':'');
     el('choiceBox').hidden=!inGuide;
     el('choiceTitle').textContent=filtered.every(n=>n.kind==='album')?'点选唱片':'点选图中人物或作品';
     el('guideChoices').innerHTML=inGuide?displayChoices(filtered):'';
-    const hints=searchActive&&s.query.trim()?matches.slice(0,7):[];
+    const hints=searchActive&&s.query.trim()?candidates.slice(0,7):[];
     const box=el('searchMatches');
     box.hidden=!searchActive||!s.query.trim();
     box.innerHTML=hints.length?hints.map(n=>'<button data-hit="'+html(n.id)+'"><strong>'+html(n.zh)+'</strong><small>'+html(n.en)+' · '+n.year+'</small></button>').join(''):
        '<p>当前条件没有匹配项，可换个名称试试。</p>';
     el('search').setAttribute('aria-expanded',String(!box.hidden));
+    const unplotted = s.view === 'matrix' ? marketGroups(filtered).unplotted : [];
+    const missing = el<HTMLDetailsElement>('missingMarket');
+    missing.hidden = !unplotted.length;
+    if (unplotted.length) {
+        const allUnknown = unplotted.every(n => n.commercial === 'unknown' && (!n.revival_basis || n.revival_basis === 'unknown'));
+        missing.querySelector('summary')!.textContent = (allUnknown ? '两项均缺专辑资料' : '图外唱片目录') + ' · ' + unplotted.length + ' 张';
+        missing.querySelector('.chips')!.innerHTML = unplotted.map(choiceButton).join('');
+        el('count').textContent = (filtered.length - unplotted.length) + ' 张在图中 · ' + unplotted.length + ' 张在目录';
+    }
     el('caption').textContent = descriptions[s.view];
     el('canvas').innerHTML = filtered.length ? chart(filtered, effectiveEdges, s, db).svg : '<div class="empty">没有符合条件的节点。可调整年份、分支或搜索词。</div>';
     const chosen = db.get(s.selected);
@@ -260,7 +275,28 @@ function render() {
     el('backToMap').onclick=focusExplorer;
 }
 el('branch').innerHTML = '<option value="">全部分支</option>' + branches.map(b => '<option>' + b + '</option>').join('');
+function showTracks() {
+    const result = directory(nodes,el<HTMLInputElement>('trackSearch').value);
+    el('editionList').innerHTML = result.markup;
+    el('trackStatus').textContent = result.matches ? '显示 ' + result.matches + ' / ' + trackCount + ' 条曲目' : '没有匹配的曲目，请试试其他艺名或歌名。';
+}
+el('trackSearch').oninput=showTracks;
+function openDirectory(term:string) {
+    el<HTMLInputElement>('trackSearch').value=term;
+    showTracks();
+    el<HTMLDetailsElement>('researchDirectory').open=true;
+    el('researchDirectory').scrollIntoView({block:'start'});
+    el('trackSearch').focus({preventScroll:true});
+}
+el('directoryJump').onclick=()=>openDirectory('');
 function updateStats() {
+    const albums = nodes.filter(n=>n.kind==='album');
+    const counts = (kind:AtlasNode['kind'])=>nodes.filter(n=>n.kind===kind).length;
+    el('researchCoverage').textContent = '现有 '+albums.length+' 张专辑、'+counts('artist')+' 位艺人或团体、'+counts('genre')+
+        ' 个流派参照、'+counts('event')+' 项传播事件。'+albums.filter(n=>n.commercial!=='unknown').length+
+        ' 张专辑有日本发行期商绩依据，'+albums.filter(n=>n.revival_basis && n.revival_basis!=='unknown').length+' 张有可归类的整碟再发现记录。';
+    el('editionTotal').textContent = editions.length+' 张选集 · '+trackCount+' 条曲目';
+    showTracks();
     el('stats').textContent=nodes.filter(n=>n.kind==='album').length+' 张唱片 · '+nodes.length+' 个节点 · '+edges.length+' 条关系';
 }
 updateStats();
@@ -276,10 +312,12 @@ el('search').addEventListener('keydown',e=>{
     if(e.key==='ArrowDown'&&searchActive){const hit=el('searchMatches').querySelector<HTMLButtonElement>('[data-hit]');if(hit){e.preventDefault();hit.focus();}}
 });
 document.addEventListener('focusin',e=>{if(searchActive&&!(e.target as Element).closest('.searchWrap')){searchActive=false;el('searchMatches').hidden=true;el('search').setAttribute('aria-expanded','false');}});
-el('kind').onchange = e => update({ scope:'all',kind: (e.target as HTMLSelectElement).value });
+el('kind').onchange = e => { const kind=(e.target as HTMLSelectElement).value; update({ scope:'all',kind,view:kind==='event'&&(s.view==='quadrant'||s.view==='matrix')?'timeline':s.view }); };
 el('branch').onchange = e => update({ scope:'all',branch: (e.target as HTMLSelectElement).value });
 el('year').oninput = e => update({ scope:'all',year: Number((e.target as HTMLInputElement).value) });
 document.addEventListener('click', e => {
+    const edition=(e.target as Element).closest<HTMLElement>('[data-edition]');
+    if(edition?.dataset.edition) {openDirectory(edition.dataset.edition);return;}
     const hit=(e.target as Element).closest<HTMLElement>('[data-hit]');
     if(hit?.dataset.hit){searchActive=false;selectNode(hit.dataset.hit,true);if(!matchMedia('(max-width: 780px)').matches)focusExplorer();return;}
     const zb = (e.target as Element).closest<HTMLElement>('[data-zoom]');
@@ -300,7 +338,8 @@ document.addEventListener('click', e => {
     const t = (e.target as Element).closest<HTMLElement>('[data-node],[data-view]');
     if (t?.dataset.node) {
         const fromList=!!t.closest('#guideChoices');
-        selectNode(t.dataset.node,!!t.closest('#canvas,#guideChoices,.mobileIndex'));
+        selectNode(t.dataset.node,!!t.closest('#canvas,#guideChoices,.mobileIndex,#missingMarket,#researchDirectory'));
+        if(t.closest('#researchDirectory') && !matchMedia('(max-width: 780px)').matches) {el('detail').focus({preventScroll:true});el('detail').scrollIntoView({block:'start'});}
         if(fromList && e.detail===0 && !matchMedia('(max-width: 780px)').matches) {
             el('guideChoices').querySelector<HTMLButtonElement>('[data-node="'+CSS.escape(t.dataset.node)+'"]')?.focus({preventScroll:true});
         }

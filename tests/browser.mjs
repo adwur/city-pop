@@ -31,6 +31,12 @@ async function clickVisible(selector) {
   await send('Input.dispatchMouseEvent',{type:'mousePressed',...position,button:'left',buttons:1,clickCount:1},session);
   await send('Input.dispatchMouseEvent',{type:'mouseReleased',...position,button:'left',buttons:0,clickCount:1},session);
 }
+async function typeSearch(selector, term) {
+  await clickVisible(selector);
+  await send('Input.dispatchKeyEvent',{type:'rawKeyDown',key:'a',code:'KeyA',windowsVirtualKeyCode:65,modifiers:2},session);
+  await send('Input.dispatchKeyEvent',{type:'keyUp',key:'a',code:'KeyA',windowsVirtualKeyCode:65,modifiers:2},session);
+  await send('Input.insertText',{text:term},session);
+}
 const timeout=setTimeout(()=>cp.kill('SIGKILL'),40000);
 try{
  const {targetId}=await send('Target.createTarget',{url:'about:blank'});({sessionId:session}=await send('Target.attachToTarget',{targetId,flatten:true}));
@@ -74,6 +80,40 @@ try{
  await clickVisible('#theme');
  assert.ok(await js("new URLSearchParams(location.hash.slice(1)).get('theme')==='slate'"),'窄屏切换暮色主题');
  await clickVisible('#theme');
+ await clickVisible('#directoryJump');
+ assert.ok(await js("document.getElementById('researchDirectory').open && document.activeElement.id==='trackSearch'"),'首页入口应展开曲目目录并聚焦搜索框');
+ await typeSearch('#trackSearch','Blind Curve');
+ const match=await js(`(() => {
+   const rows=[...document.querySelectorAll('#editionList li')];
+   return rows.map(row=>({
+     title:row.querySelector('strong').textContent,credit:row.querySelector('span').textContent,
+     number:row.value,edition:row.closest('details').querySelector('summary b').textContent,
+     visible:row.checkVisibility()
+   }));
+ })()`);
+ assert.deepEqual(match,[{title:'Blind Curve',credit:'Momoko Kikuchi',number:7,edition:'Pacific Breeze 2',visible:true}],'搜索须保留厂牌原曲序、艺人和版本');
+ assert.ok(await js("document.documentElement.scrollWidth<=innerWidth+1"),'选集搜索结果窄屏溢出');
+ await clickVisible('#editionList li button[data-node]');
+ assert.ok(await js("document.querySelector('#detail h3').textContent.includes('菊池桃子') && document.querySelector('#detail .record-meta').textContent.includes('音乐人') && document.activeElement.id==='detail'"),'Blind Curve 的署名应打开菊池桃子档案');
+ await clickVisible('#researchDirectory > summary');
+
+ await typeSearch('#search','晓霖');
+ await waitFor("!!document.querySelector('#searchMatches button[data-hit]')?.checkVisibility()", '全库搜索应给出晓霖档案');
+ await clickVisible('#searchMatches button[data-hit=xin-ai-2024]');
+ assert.ok(await js("document.querySelector('nav [data-view=timeline]').getAttribute('aria-pressed')==='true' && !!document.querySelector('#plot .mark[data-node=xin-ai-2024]')"),'点传播事件须切入时间河流');
+ assert.ok(await js("document.querySelector('#detail h3').textContent.includes('晓霖') && document.querySelector('#detail .record-meta').textContent.includes('传播事件') && document.querySelector('#detail .record-reading h4').textContent==='发生了什么' && document.querySelector('#detail .record-note').textContent.trim().length>5 && !document.querySelector('#detail .record-axis-words,#detail .record-scale') && !document.querySelector('#detail').textContent.includes('查看双轴数值')"),'事件卡显示发生经过并省去音乐双轴');
+ assert.ok(await js("document.documentElement.scrollWidth<=innerWidth+1"),'事件时间线与档案在窄屏溢出');
+
+ await clickVisible('nav [data-view=matrix]');
+ await clickVisible('#missingMarket > summary');
+ assert.ok(await js("!document.querySelector('#plot .mark[data-node=september-wind]') && document.querySelector('#missingMarket > summary').textContent.includes('两项均缺')"),'两项缺测的专辑应列在图外目录');
+ await clickVisible('#missingMarket button[data-node=september-wind]');
+ assert.deepEqual(await js("[...document.querySelectorAll('#detail .record-market dd')].map(item=>item.textContent)"),['资料不足','资料不足'],'目录可打开缺测唱片并读到两个指标');
+ assert.equal(await js("new URLSearchParams(location.hash.slice(1)).get('selected')"),'september-wind','缺资料目录应打开所点的那张唱片');
+ await clickVisible('#detail .record-market summary');
+ assert.ok(await js("document.querySelector('#detail .record-market details p').checkVisibility() && document.querySelector('#detail .record-market details p').textContent.trim().length>5"),'缺测原因可从唱片档案展开查看');
+ assert.ok(await js("document.documentElement.scrollWidth<=innerWidth+1"),'展开缺测目录和唱片说明后窄屏溢出');
+ await clickVisible('#missingMarket > summary');
  await send('Emulation.clearDeviceMetricsOverride',{},session);
  // A pre-redesign hash carries no scope. Restore the original full-dataset view and selected node.
  await js("location.hash='view=graph&selected=tatsuro'");

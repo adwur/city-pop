@@ -1,5 +1,9 @@
 # City Pop & AOR Lineage Atlas · 迭代日志
 
+## 2026-12-03 史料复核与扩展
+
+本次的收录口径和具体更正详见[史料核查记录](RESEARCH_AUDIT.md)。下文是各次交付当时的工程记录。早期版本曾把单曲传播、艺人问卷或 Last.fm 累计听众用于专辑回流估档，现行版本已撤销这三种推断。
+
 ## 工程选择
 
 默认目标是可双击的单文件 HTML。运行时仅使用原生 DOM、SVG 和本地存储，无 CDN、API、网络字体或包安装。环境有 Node 24、Chromium，未安装 tsc、Vite。开发阶段从 npm 官方发布包取得 TypeScript 5.9.3，并核对 registry SHA-512；仓库携带离线编译器和许可证。运行、测试、类型检查和重建均无需联网；重建需要 Node 24 和 tar。

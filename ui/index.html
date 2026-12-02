@@ -7,13 +7,13 @@
 <body>
 <header class="mast"><div class="mastInner">
   <div class="identity"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="currentColor"/><g fill="none" stroke="var(--surface)" stroke-width="1.2"><path d="M7 22a16 16 0 0 1 17-15M11 23a12 12 0 0 1 12-12M16 24a8 8 0 0 1 7-9M39 24a16 16 0 0 1-16 15M35 24a12 12 0 0 1-12 11"/></g><circle cx="23" cy="23" r="4" fill="var(--surface)"/></svg><div><strong>City Pop <i>&amp;</i> AOR</strong><small>音乐谱系图谱</small></div></div>
-  <div class="mastTools"><div class="searchWrap"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="search" type="search" placeholder="搜唱片、艺人或流派" aria-label="搜索整个图谱" aria-controls="searchMatches"><kbd>/</kbd></label><div id="searchMatches" class="searchMatches" hidden></div></div><button id="theme" class="theme" aria-label="切换明暗主题" title="切换明暗主题（T）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="M12 3.7a8.3 8.3 0 0 1 0 16.6Z" fill="currentColor" stroke="none"/></svg></button></div>
+  <div class="mastTools"><div class="searchWrap"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="search" type="search" placeholder="搜唱片、艺人或事件" aria-label="搜索整个图谱" aria-controls="searchMatches"><kbd>/</kbd></label><div id="searchMatches" class="searchMatches" hidden></div></div><button id="theme" class="theme" aria-label="切换明暗主题" title="切换明暗主题（T）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="M12 3.7a8.3 8.3 0 0 1 0 16.6Z" fill="currentColor" stroke="none"/></svg></button></div>
 </div></header>
 <main>
   <section class="cover" aria-labelledby="coverTitle">
     <div class="coverText"><h1 id="coverTitle">City Pop 更像海岸，<br>还是深夜的城市？</h1>
       <p>从山下达郎的《For You》到寺尾聪的《Reflections》，用六张唱片读懂声音里的风景。</p>
-      <button id="startGuide" class="primary">从六张唱片开始 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5.5 3.5 4.5 4.5-4.5 4.5"/></svg></button>
+      <button id="startGuide" class="primary">从六张唱片开始 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5.5 3.5 4.5 4.5-4.5 4.5"/></svg></button><button class="directoryJump" id="directoryJump">浏览选集曲目 ↘</button>
     </div>
     <figure class="coverImage"><img src="HARBOR_IMAGE" alt="夕阳下，从镰仓腰越海岸望向江之岛。" width="1100" height="443"><figcaption>镰仓 · 腰越海岸，2015</figcaption></figure>
   </section>
@@ -22,15 +22,16 @@
     <div class="workspace">
       <section class="canvasCard" aria-labelledby="viewTitle">
         <div class="chartHead">
-          <div class="scopeRow"><div class="scopeSwitch" role="group" aria-label="选择图谱范围"><button id="scopeGuide">入门精选</button><button id="scopeAll">完整图谱</button></div><span id="count"></span></div>
+          <div class="scopeRow"><div class="scopeSwitch" role="group" aria-label="选择图谱范围"><button id="scopeGuide">入门精选</button><button id="scopeAll">全部档案</button></div><span id="count"></span></div>
           <h2 id="viewTitle" tabindex="-1"></h2><p id="readHelp"></p>
           <div class="disclosures"><details id="filtersPanel"><summary>筛选 <span id="filterTotal"></span></summary><section class="filters" aria-label="图谱筛选">
-            <label>节点类型 <select id="kind"><option value="">全部节点</option><option value="artist">艺人 / 幕后</option><option value="album">专辑</option><option value="genre">流派 / 根源</option></select></label>
+            <label>节点类型 <select id="kind"><option value="">全部节点</option><option value="artist">艺人 / 幕后</option><option value="album">专辑</option><option value="genre">流派 / 根源</option><option value="event">传播事件</option></select></label>
             <label>音乐分支 <select id="branch"></select></label><label class="year">截至 <output id="yearOut"></output><input type="range" id="year" min="1970" max="2025" aria-label="年份上限"></label>
             <div id="filterExtra"></div><button id="clear">清除筛选</button>
           </section></details><details id="toolsPanel"><summary>图表工具</summary><div id="chartTools" class="tools"></div><p id="caption" class="caption"></p></details></div>
         </div>
         <div id="canvas"></div>
+        <details id="missingMarket" class="sheet" hidden><summary></summary><p>点击唱片可查看已找到的资料和缺测原因。</p><div class="chips"></div></details>
         <div id="legend" class="legend" aria-label="图例"></div>
         <div id="choiceBox" class="choiceBox"><span id="choiceTitle"></span><div id="guideChoices" class="guideChoices"></div></div>
       </section>
@@ -38,5 +39,13 @@
     </div>
     <div id="extra"></div>
   </section>
+  <details id="researchDirectory" class="sheet research">
+    <summary>调研范围与选集曲目 <span id="editionTotal"></span></summary>
+    <p id="researchCoverage"></p>
+    <p>图谱追踪日本 City Pop 的前史、录音合作和后来的传播。民谣、融合爵士、涩谷系与海外作品按实际关联纳入。唱片年份按原版，事件按发生年，听感坐标是编者的解释。</p>
+    <p>这里逐曲列出十张选集，从日本的 CITY MUSIC TOKYO 到美国、法国厂牌整理的录音。《Tanamur City》单列印尼本地作品，方便比较不同地方对 City Pop 的用法。年份指选集发行年，序号为原曲序。曲目旁的姓名按钮可打开已收录的艺人档案。</p>
+    <label for="trackSearch">在选集里找歌或艺人</label><input id="trackSearch" type="search" placeholder="例如 Blind Curve、村田有美、Pacific Breeze"><p id="trackStatus" role="status"></p><div id="editionList"></div>
+    <p>关于 City Pop 在不同时期的命名与再评价，可参阅 <a href="https://ir.library.osaka-u.ac.jp/repo/ouka/all/98477/" target="_blank" rel="noreferrer">大阪大学学术库的类型史讨论</a>。</p>
+  </details>
   <footer><span>City Pop &amp; AOR Lineage Atlas</span><span id="stats"></span><span class="photoCredit">封面摄影 <a href="https://commons.wikimedia.org/wiki/File:Kamakura_Enoshima_20151124.jpg" target="_blank" rel="noreferrer">Antilovsky</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>（缩放与裁切）</span></footer>
 </main><!--JS--></body></html>

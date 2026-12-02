@@ -8,3 +8,7 @@
 #plot .sampleName { font: 600 16px system-ui, sans-serif; stroke-width: 3px; }
 #plot .mobileSampleTitle { font: 600 40px Georgia, serif; stroke-width: 3px; }
 #plot.mobileSamplePlot .axisEnd { font-size: 33px; }
+.legend .eventTriangle{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid var(--ink)}
+#missingMarket{margin:0 20px 12px}
+#missingMarket[hidden]{display:none}
+#missingMarket .chips{max-height:16rem;overflow:auto}

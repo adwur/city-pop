@@ -25,7 +25,7 @@ export interface Filters {
 }
 export function norm(value: string) { return value.normalize('NFKC').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[\s・･.'’\-_/]/g, ''); }
 export function createIndex(nodes: AtlasNode[]) {
-    return nodes.map(n => ({ node: n, names: [n.zh, n.ja, n.en, ...n.aliases].map(norm), text: norm([n.zh, n.ja, n.en, ...n.aliases, n.branch, n.y > 20 ? '日间派 昼' : n.y < -20 ? '夜间派 夜' : '', n.x < 0 ? '洋乐' : '邦乐'].join(' ')) }));
+    return nodes.map(n => ({ node: n, names: [n.zh, n.ja, n.en, ...n.aliases].map(norm), text: norm([n.zh, n.ja, n.en, ...n.aliases, n.branch, n.y > 20 ? '日间派 昼' : n.y < -20 ? '夜间派 夜' : '', n.kind === 'event' ? '传播事件' : n.x < 0 ? '洋乐' : '邦乐'].join(' ')) }));
 }
 export function query(index: ReturnType<typeof createIndex>, f: Filters) {
     const q = norm(f.query);

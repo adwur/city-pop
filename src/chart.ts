@@ -8,13 +8,14 @@ import type { AtlasNode, Edge } from './data/model';
 import type { State } from './state';
 
 export const html = (v: unknown) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
-export const colors = { artist: 'var(--blue)', album: 'var(--gold)', genre: 'var(--plum)' };
-export const kindNames = { artist: '艺人 / 幕后', album: '专辑', genre: '流派 / 根源' };
+export const colors = { artist: 'var(--blue)', album: 'var(--gold)', genre: 'var(--plum)', event: 'var(--ink)' };
+export const kindNames = { artist: '艺人 / 幕后', album: '专辑', genre: '流派 / 根源', event: '传播事件' };
 
 export function glyph(n: AtlasNode, r = 5.5) {
     const fill = colors[n.kind];
     if (n.kind === 'album')
         return '<path d="M 0 ' + (-r - 1) + ' L ' + (r + 1) + ' 0 0 ' + (r + 1) + ' ' + (-r - 1) + ' 0 Z" fill="' + fill + '"/>';
+    if (n.kind === 'event') return '<path d="M0 ' + (-r-1) + ' L' + (r+1) + ' ' + r + ' H' + (-r-1) + ' Z" fill="' + fill + '"/>';
     if (n.kind === 'genre')
         return '<rect x="' + (-r) + '" y="' + (-r) + '" width="' + (2 * r) + '" height="' + (2 * r) + '" rx="1" fill="' + fill + '"/>';
     return '<circle r="' + r + '" fill="' + fill + '"/>';
@@ -53,9 +54,10 @@ const relations = {
     credit: { color:'var(--blue)', dash:'', name:'演奏与署名' },
     style: { color:'var(--muted)', dash:'2 4', name:'风格参照' },
     influence: { color:'var(--gold)', dash:'', name:'音乐影响' },
-    revival: { color:'var(--plum)', dash:'7 3', name:'重新流行' }
+    revival: { color:'var(--plum)', dash:'7 3', name:'传播与再发现' }
 } as const;
 function relationKey(role: Edge['role']): keyof typeof relations {
+    if (role === 'curation' || role === 'inclusion' || role === 'adaptation') return 'revival';
     return role === 'style' || role === 'influence' || role === 'revival' ? role : 'credit';
 }
 function legends(view: string) {
@@ -65,7 +67,7 @@ function legends(view: string) {
             return `<path d="M${x} 24h29" fill="none" stroke="${r.color}" stroke-width="2" stroke-dasharray="${r.dash || 'none'}"/><text x="${x+38}" y="29" class="laneLabel">${r.name}</text>`;
         }).join('') + '<text class="laneLabel" text-anchor="end" x="946" y="29">箭头指向关联对象</text>';
     }
-    if (view === 'timeline') return '<text x="170" y="516" class="laneLabel">泳道为音乐分支 · 横向位置为入谱年或发行年</text><text x="934" y="516" text-anchor="end" class="laneLabel">箭头连接跨分支关系</text>';
+    if (view === 'timeline') return '<text x="170" y="516" class="laneLabel">泳道为音乐分支 · 横向位置为入谱、发行或事件年份</text><text x="934" y="516" text-anchor="end" class="laneLabel">箭头连接跨分支关系</text>';
     if (view === 'matrix') return '<text x="929" y="32" text-anchor="end" class="laneLabel">每枚菱形代表一张唱片 · 资料不足单列</text>';
     return '';
 }
@@ -139,7 +141,7 @@ function sampleCaptions(points:Point[], db:Map<string,AtlasNode>, edges:Edge[], 
 }
 
 export function chart(nodes: AtlasNode[], edges: Edge[], s: State, db: Map<string, AtlasNode>) {
-    const pts = s.view === 'matrix' ? matrix(nodes) : s.view === 'timeline' ? timeline(nodes) : layout(nodes, edges, s.view);
+    const pts = s.view === 'matrix' ? matrix(nodes) : s.view === 'timeline' ? timeline(nodes) : layout(s.view === 'quadrant' ? nodes.filter(n => n.kind !== 'event') : nodes, edges, s.view);
     const by = new Map(pts.map(p => [p.id, p]));
     const graph = s.view === 'graph';
     const near = graph && s.depth && by.has(s.selected) ? neighbors(s.selected, edges, s.depth, new Set(by.keys())) : undefined;

@@ -1,7 +1,7 @@
 import type { AtlasNode } from './data/model';
 import { anchored } from './engine';
 export function trajectory(nodes: AtlasNode[], end: number) {
-    const data = nodes.filter(n => n.kind !== 'genre').sort((a, b) => a.year - b.year);
+    const data = nodes.filter(n => n.kind === 'artist' || n.kind === 'album').sort((a, b) => a.year - b.year);
     let i = 0, x = 0, y = 0;
     const out: {
         x: number;

@@ -1,3 +1,12 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {nodes} from '../src/data/catalog.ts';import {createIndex,query} from '../src/engine.ts';import {decode,encode,initial} from '../src/state.ts';test('四视图共享证据与分支筛选并能复建链接',()=>{const f={...initial,certainty:'debatable',year:2025};const result=query(createIndex(nodes),f);assert.ok(result.length>=3&&result.every(n=>n.confidence==='debatable'));for(const view of ['graph','quadrant','matrix','timeline'])assert.equal(decode(encode({...f,view})).certainty,'debatable');});
-import {records,recordEdges} from '../src/data/records.ts';import {evidence} from '../src/data/market-evidence.ts';test('市场缺测补充有日期和代理口径，录音室节奏组交叉署名',()=>{assert.ok(evidence.length>=30);for(const ev of evidence){assert.ok(ev.market_note.includes('2026-12-03')&&ev.market_note.includes('国家或听歌年份'));assert.ok(records.some(n=>n.id===ev.id&&n.revival===ev.revival));}assert.ok(recordEdges.some(e=>e.from==='ito-koki'&&e.to==='variety'&&e.role==='bass'));});
+import {records,recordEdges} from '../src/data/records.ts';import {evidence} from '../src/data/market-evidence.ts';test('Last.fm 累计听众只进入带日期的平台观察字段',()=>{
+ assert.ok(evidence.length>=30);
+ for(const sample of evidence){
+   assert.equal(sample.platform_audience.observed_on,'2026-12-03');
+   assert.match(sample.platform_audience.source,/^https:\/\/www\.last\.fm\/music\//);
+   assert.equal(Object.hasOwn(sample,'revival'),false);
+   assert.deepEqual(records.find(n=>n.id===sample.id)?.platform_audience,sample.platform_audience);
+ }
+ assert.ok(recordEdges.some(e=>e.from==='ito-koki'&&e.to==='variety'&&e.role==='bass'));
+});

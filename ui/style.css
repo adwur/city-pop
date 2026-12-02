@@ -200,3 +200,19 @@ footer {border-top:1px solid var(--line);padding:17px 0 23px;margin-top:22px;dis
 .photoCredit{font-size:12px}
 footer{flex-wrap:wrap}
 @media(max-width:580px){.coverImage figcaption{bottom:5px;right:6px;font-size:11px}}
+.directoryJump{margin:.65rem .3rem;padding:.46rem .7rem;background:transparent;border:0;color:var(--blue);text-decoration:underline;text-underline-offset:.2em}
+.research{margin:1.2rem 0;scroll-margin-top:1rem}
+.research>summary>span,.edition>summary>span{color:var(--muted);font-size:.82rem;margin-left:.55rem}
+.research>p{max-width:68em;line-height:1.7}
+.research>label{display:block;margin:.8rem 0 .4rem;font-weight:650}
+#trackSearch{width:min(100%,32rem);padding:.65rem .85rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:.5rem}
+#trackStatus{color:var(--muted);font-size:.87rem}
+.edition{border-top:1px solid var(--line);padding:.65rem 0}
+.edition summary{cursor:pointer}
+.edition p,.edition li span{color:var(--muted)}
+.edition ol{padding-left:2.2rem}
+.edition li{padding:.4rem 0;break-inside:avoid}
+.edition li div{display:inline}
+.edition li span{margin-left:.6rem}
+.edition li button{margin-left:.5rem;padding:.16rem .45rem;font-size:.78rem;color:var(--blue)}
+.research a{color:var(--blue)}

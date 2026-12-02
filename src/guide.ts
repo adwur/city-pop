@@ -29,17 +29,17 @@ export const guides: Readonly<Record<string, Guide>> = {
         ids: ['kazemachi-roman','for-you','variety','camera-talk','long-season','city-dive','shinbangumi']
     },
     matrix: {
-        title: '当年卖得好，今天也热门吗？',
-        tabQuestion: '为何再次走红？',
-        reading: '越往右，日本发行期的商业影响越大；越往上，当代回流关注越高。点 Reflections 和 Sunshower，对照它们的榜单、问卷或再版资料。',
+        title: '当年卖得怎样，后来又怎样被听见？',
+        tabQuestion: '后来如何被听见？',
+        reading: '点 Reflections 看日本销量，再点 Hosono House 看整张唱片如何被重新演绎。向右读日本商绩，每一行表示后来传播的一种证据。',
         selected: 'reflections',
-        ids: ['reflections','sunshower','variety','pocket-park','for-you','each-time']
+        ids: ['reflections','hosono-house','fantasma','sunshower','pocket-park','for-you']
     }
 };
 
 export const fullReading: Record<string,string> = {
-    quadrant: '上方偏日间，下方偏夜间。左右位置表示音乐根源更接近欧美流行还是日本歌谣。点一个标记查看判断依据。',
+    quadrant: '上方偏日间，下方偏夜间。左右位置表示音乐根源更接近欧美流行还是日本歌谣。位置是编者的听感判断。点标记可读具体依据。',
     graph: '箭头从来源指向作品或艺人。点一个标记，再用图表工具切换直接合作和更远的关联。',
     timeline: '从左向右读年代，同一横行属于同一分支。点一个标记查看该艺人或唱片的入谱理由。',
-    matrix: '向右读发行期商绩，向上读当代传播。没有可核查资料的唱片放在「资料不足」一栏。'
+    matrix: '向右读日本发行期商绩，纵向看专辑再发现留下了哪种记录。两项都缺资料的唱片可在图下按名称点选。'
 };

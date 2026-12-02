@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import {nodes,edges} from '../src/data/catalog.ts';
 import {layout,labels,width,height} from '../src/engine.ts';
+import {marketGroups} from '../src/market.ts';
 import {chart} from '../src/chart.ts';import {views,initial} from '../src/state.ts';
 const db=new Map(nodes.map(n=>[n.id,n]));
 let elapsed=0,render=0,overlaps=0,clipped=0,labelCount=0;
 for(const view of Object.keys(views)){
  const start=performance.now(),s={...initial,view};
  const {points,svg}=chart(nodes,edges,s,db);const t=performance.now()-start;render=Math.max(render,t);
- assert.equal(points.length,view==='matrix'?nodes.filter(n=>n.kind==='album').length:nodes.length);assert.ok(svg.includes('data-node'));
+ assert.equal(points.length,view==='matrix'?nodes.filter(n=>n.kind==='album').length-marketGroups(nodes).unplotted.length:view==='quadrant'?nodes.filter(n=>n.kind!=='event').length:nodes.length);assert.ok(svg.includes('data-node'));
  const second=chart(nodes,edges,s,db);assert.deepEqual(second.points,points);
  for(let i=0;i<points.length;i++)for(let j=0;j<i;j++)if(Math.hypot(points[i].x-points[j].x,points[i].y-points[j].y)<14)overlaps++;
  const ls=labels(points,db,s.selected);labelCount+=ls.length;
