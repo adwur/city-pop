@@ -36,5 +36,24 @@
       "frames": 6,
       "browser_ms": 66.4
     }
+  },
+  {
+    "id": 2,
+    "title": "幕后角色与枢纽透视",
+    "status": "[KEPT]",
+    "metrics": {
+      "tests": 7,
+      "layout_ms": 21.07,
+      "render_ms": 36.33,
+      "overlaps": 0,
+      "clipped": 0,
+      "labelCount": 44,
+      "p99_ms": 0.0906,
+      "queries": 500,
+      "min_contrast": 5.56,
+      "clipping": 0,
+      "frames": 6,
+      "browser_ms": 48.1
+    }
   }
 ]

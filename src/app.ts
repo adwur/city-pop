@@ -1,3 +1,4 @@
+import {hubEdges,creditRoles} from './network';
 import {nodes,edges} from './data/catalog';
 import {branches,roles} from './data/model';
 import type {AtlasNode} from './data/model';
@@ -30,18 +31,23 @@ function render(){
  el<HTMLInputElement>('year').value=String(s.year);el('yearOut').textContent=String(s.year);
  el('theme').setAttribute('aria-label',s.theme==='slate'?'切换纸感日间主题':'切换低蓝光暮色主题');
  el('views').innerHTML=Object.entries(views).map(([key,name])=>'<button data-view="'+key+'" aria-pressed="'+(s.view===key)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="'+icons[key]+'"/></svg>'+name+'</button>').join('');
- const filtered=query(index,s);
+ const effectiveEdges=s.hub?hubEdges(edges,s.hub):edges;
+ const eligible=s.hub?new Set([s.hub,...effectiveEdges.map(e=>e.to)]):undefined;
+ const filtered=query(index,s).filter(n=>!eligible||eligible.has(n.id));
  el('viewEn').textContent=names[s.view];el('viewTitle').textContent=views[s.view];el('count').textContent=filtered.length+' / '+nodes.length+' 节点';
  el('caption').textContent=descriptions[s.view];
- el('canvas').innerHTML=filtered.length?chart(filtered,edges,s,db).svg:'<div class="empty">没有符合条件的节点。可调整年份、分支或搜索词。</div>';
+ el('canvas').innerHTML=filtered.length?chart(filtered,effectiveEdges,s,db).svg:'<div class="empty">没有符合条件的节点。可调整年份、分支或搜索词。</div>';
  const chosen=db.get(s.selected);el('detail').innerHTML=chosen?card(chosen):'<p>选择图中节点查看研究卡。</p>';
  el('chartTools').innerHTML=s.view==='graph'?[0,1,2].map(d=>'<button data-depth="'+d+'" aria-pressed="'+(s.depth===d)+'">'+(d?d+' 跳邻域':'完整网络')+'</button>').join(''):'';
+ const hubs=nodes.filter(n=>n.kind==='artist'&&edges.some(e=>e.from===n.id&&creditRoles.has(e.role))).sort((a,b)=>a.zh.localeCompare(b.zh,'zh'));
+ el('filterExtra').innerHTML='<label>幕后枢纽 <select id="hub"><option value="">全部关联</option>'+hubs.map(n=>'<option value="'+html(n.id)+'" '+(n.id===s.hub?'selected':'')+'>'+html(n.zh)+'</option>').join('')+'</select></label>';
+ el('hub').onchange=e=>{const hub=(e.target as HTMLSelectElement).value;update({hub,selected:hub||s.selected,view:hub?'graph':s.view});};
  // view controls
 }
 el('branch').innerHTML='<option value="">全部分支</option>'+branches.map(b=>'<option>'+b+'</option>').join('');
 el('stats').innerHTML=[['艺人与幕后',nodes.filter(n=>n.kind==='artist').length],['里程碑唱片',nodes.filter(n=>n.kind==='album').length],['谱系关联',edges.length]].map(([l,v])=>'<div><strong>'+v+'</strong><small>'+l+'</small></div>').join('');
 el('theme').onclick=()=>update({theme:s.theme==='slate'?'paper':'slate'});
-el('clear').onclick=()=>update({kind:'',branch:'',query:'',year:2025});
+el('clear').onclick=()=>update({kind:'',branch:'',query:'',year:2025,hub:''});
 el('search').oninput=e=>update({query:(e.target as HTMLInputElement).value});
 el('kind').onchange=e=>update({kind:(e.target as HTMLSelectElement).value});
 el('branch').onchange=e=>update({branch:(e.target as HTMLSelectElement).value});
