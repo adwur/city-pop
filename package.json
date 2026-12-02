@@ -1,0 +1,16 @@
+{
+  "name": "city-pop-lineage-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/build.mjs && node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/gate.mjs",
+    "preview": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "type": "module"
+}

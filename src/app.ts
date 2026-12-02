@@ -1,0 +1,51 @@
+import {nodes,edges} from './data/catalog';
+import {branches,roles} from './data/model';
+import type {AtlasNode} from './data/model';
+import {query,createIndex} from './engine';
+import {chart,html,kindNames} from './chart';
+import {decode,encode,views,initial} from './state';
+import type {State} from './state';
+import {themes} from './theme';
+const db=new Map(nodes.map(n=>[n.id,n]));
+const index=createIndex(nodes);
+let s=decode(location.hash);
+const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id)! as T;
+const icons:Record<string,string>={quadrant:'M3 12H21M12 3V21 M6 8h1m10 8h1m-11 2h1m8-12h1',graph:'M5 16L11 5 19 13 5 16 M11 5l3 14 M4 15h2m4-11h2m6 8h2'};
+const names:Record<string,string>={quadrant:'Quadrant Atlas',graph:'Lineage Graph'};
+const descriptions:Record<string,string>={quadrant:'横轴从欧美音乐根源走向日本本土歌谣，纵轴从夜间都市走向日间海岸。引线连接原始坐标与避让后的节点。',graph:'箭头从来源指向作品或风格。选择节点可查看关联署名与风格判断。'};
+const confidence={verified:'有据可查',consensus:'常见判断',debatable:'归类有争议'};
+function gauge(title:string,v:number){return '<div class="gauge">'+title+'<span>'+(v>0?'+':'')+v+'</span><i><b style="left:'+((v+100)/2)+'%"></b></i></div>';}
+function card(n:AtlasNode){
+ const rel=edges.filter(e=>e.from===n.id||e.to===n.id);
+ const chips=(list:typeof rel)=>list.map(e=>{const id=e.from===n.id?e.to:e.from;return '<button data-node="'+html(id)+'" title="'+html(e.musicology_note)+'">'+html(db.get(id)?.zh)+' · '+roles[e.role]+'</button>';}).join('');
+ const works=rel.filter(e=>e.role==='artist'),credits=rel.filter(e=>['lyrics','composition','arrangement','production','bass','guitar','drums','member'].includes(e.role));
+ return '<p class="kicker">研究卡 · '+kindNames[n.kind]+'</p><h3>'+html(n.zh)+'</h3><p class="en">'+html(n.en)+'</p><p class="meta">'+n.year+' · '+html(n.branch)+' · '+confidence[n.confidence]+'</p><h4 class="sectionTitle">双轴读数</h4>'+gauge('洋乐 ↔ 邦乐',n.x)+gauge('夜间 ↔ 日间',n.y)+'<h4 class="sectionTitle">听感与归类</h4><p>'+html(n.musicology_note)+'</p><a class="source" target="_blank" rel="noreferrer" href="'+html(n.source)+'">查阅资料 ↗</a>'+(works.length?'<h4 class="sectionTitle">作品与主艺人</h4><div class="chips">'+chips(works)+'</div>':'')+(credits.length?'<h4 class="sectionTitle">幕后与团员</h4><div class="chips">'+chips(credits)+'</div>':'');
+}
+function update(part:Partial<State>){s={...s,...part};history.replaceState(null,'',encode(s));render();}
+function render(){
+ const palette=s.theme==='slate'?themes.slate:themes.paper;
+ for(const [k,v] of Object.entries(palette))document.documentElement.style.setProperty('--'+k,v);
+ el<HTMLInputElement>('search').value=s.query;
+ el<HTMLSelectElement>('kind').value=s.kind;el<HTMLSelectElement>('branch').value=s.branch;
+ el<HTMLInputElement>('year').value=String(s.year);el('yearOut').textContent=String(s.year);
+ el('theme').setAttribute('aria-label',s.theme==='slate'?'切换纸感日间主题':'切换低蓝光暮色主题');
+ el('views').innerHTML=Object.entries(views).map(([key,name])=>'<button data-view="'+key+'" aria-pressed="'+(s.view===key)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="'+icons[key]+'"/></svg>'+name+'</button>').join('');
+ const filtered=query(index,s);
+ el('viewEn').textContent=names[s.view];el('viewTitle').textContent=views[s.view];el('count').textContent=filtered.length+' / '+nodes.length+' 节点';
+ el('caption').textContent=descriptions[s.view];
+ el('canvas').innerHTML=filtered.length?chart(filtered,edges,s,db).svg:'<div class="empty">没有符合条件的节点。可调整年份、分支或搜索词。</div>';
+ const chosen=db.get(s.selected);el('detail').innerHTML=chosen?card(chosen):'<p>选择图中节点查看研究卡。</p>';
+ // view controls
+}
+el('branch').innerHTML='<option value="">全部分支</option>'+branches.map(b=>'<option>'+b+'</option>').join('');
+el('stats').innerHTML=[['艺人与幕后',nodes.filter(n=>n.kind==='artist').length],['里程碑唱片',nodes.filter(n=>n.kind==='album').length],['谱系关联',edges.length]].map(([l,v])=>'<div><strong>'+v+'</strong><small>'+l+'</small></div>').join('');
+el('theme').onclick=()=>update({theme:s.theme==='slate'?'paper':'slate'});
+el('clear').onclick=()=>update({kind:'',branch:'',query:'',year:2025});
+el('search').oninput=e=>update({query:(e.target as HTMLInputElement).value});
+el('kind').onchange=e=>update({kind:(e.target as HTMLSelectElement).value});
+el('branch').onchange=e=>update({branch:(e.target as HTMLSelectElement).value});
+el('year').oninput=e=>update({year:Number((e.target as HTMLInputElement).value)});
+document.addEventListener('click',e=>{const t=(e.target as Element).closest<HTMLElement>('[data-node],[data-view]');if(t?.dataset.node)update({selected:t.dataset.node});if(t?.dataset.view)update({view:t.dataset.view});});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test((e.target as Element).tagName))return;if(e.key==='t')el('theme').click();if(e.key==='/'){e.preventDefault();el('search').focus();}if(['Enter',' '].includes(e.key)){const id=(e.target as HTMLElement).dataset?.node;if(id){e.preventDefault();update({selected:id});}}});
+window.addEventListener('hashchange',()=>{s=decode(location.hash);render();});
+render();

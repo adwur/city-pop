@@ -1,0 +1,13 @@
+import type {Filters} from './engine';
+export interface State extends Filters {view:string;selected:string;theme:string}
+export const views:Record<string,string>={quadrant:'双轴象限',graph:'谱系网络'};
+export const initial:State={view:'quadrant',year:2025,kind:'',branch:'',query:'',selected:'tatsuro',theme:'paper'};
+export function decode(hash:string):State {
+  const p=new URLSearchParams(hash.replace(/^#/,'')),s={...initial};
+  for(const key of ['kind','branch','query','selected'] as const)if(p.has(key))s[key]=p.get(key)!;
+  if(p.get('view')! in views)s.view=p.get('view')!;
+  if(p.get('theme')==='slate')s.theme='slate';
+  const y=Number(p.get('year'));if(p.has('year')&&Number.isFinite(y))s.year=Math.max(1970,Math.min(2025,Math.round(y)));
+  return s;
+}
+export function encode(s:State){const p=new URLSearchParams();for(const [k,v] of Object.entries(s))if(v!==initial[k as keyof State])p.set(k,String(v));return '#'+p;}

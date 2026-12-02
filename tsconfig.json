@@ -1,0 +1,1 @@
+{"compilerOptions":{"strict":true,"target":"ES2022","module":"AMD","outFile":"out/atlas.js","lib":["ES2022","DOM","DOM.Iterable"],"noEmitOnError":true,"skipLibCheck":true,"rootDir":"src"},"include":["src/**/*.ts"]}

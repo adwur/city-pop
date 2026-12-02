@@ -1,0 +1,21 @@
+[
+  {
+    "id": 0,
+    "title": "双轴与力图基线",
+    "status": "[BASELINE]",
+    "metrics": {
+      "tests": 5,
+      "layout_ms": 5.28,
+      "render_ms": 34.12,
+      "overlaps": 0,
+      "clipped": 0,
+      "labelCount": 44,
+      "p99_ms": 0.0286,
+      "queries": 500,
+      "min_contrast": 5.56,
+      "clipping": 0,
+      "frames": 6,
+      "browser_ms": 114.7
+    }
+  }
+]
