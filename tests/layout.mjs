@@ -14,6 +14,6 @@ for(const view of Object.keys(views)){
  for(let i=0;i<ls.length;i++){const l=ls[i];if(l.x<0||l.y<0||l.x+l.w>width||l.y+l.h>height)clipped++;
  for(let j=0;j<i;j++){const b=ls[j];assert.ok(!(l.x<b.x+b.w&&l.x+l.w>b.x&&l.y<b.y+b.h&&l.y+l.h>b.y));}}
 }
-const times=[];for(let k=0;k<5;k++){const t=performance.now();layout(nodes,edges,'graph');times.push(performance.now()-t);}times.sort((a,b)=>a-b);elapsed=times[2];
-assert.equal(overlaps,0);assert.equal(clipped,0);assert.ok(labelCount>=20);
-console.log(JSON.stringify({layout_ms:+elapsed.toFixed(2),render_ms:+render.toFixed(2),overlaps,clipped,labelCount}));
+const diagnostic={steps:0,residual:0,settled:false};const times=[];for(let k=0;k<5;k++){const t=performance.now();layout(nodes,edges,'graph',diagnostic);times.push(performance.now()-t);}times.sort((a,b)=>a-b);elapsed=times[2];
+assert.ok(diagnostic.settled&&diagnostic.residual<.12);assert.equal(overlaps,0);assert.equal(clipped,0);assert.ok(labelCount>=20);
+console.log(JSON.stringify({layout_ms:+elapsed.toFixed(2),render_ms:+render.toFixed(2),overlaps,clipped,labelCount,settling_steps:diagnostic.steps,residual_px:+diagnostic.residual.toFixed(4)}));

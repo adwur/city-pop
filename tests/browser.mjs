@@ -18,18 +18,20 @@ try{
  for(let i=0;i<100&&!await js("!!document.querySelector('.mark')");i++)await new Promise(r=>setTimeout(r,30));
  assert.ok(await js("document.querySelectorAll('.mark').length>=100"),'页面未显示完整知识库');
  const outcome=await js(`(async()=>{
-   const durations=[];let clipping=0,frames=0;
+   const durations=[];let clipping=0,frames=0,labelCollisions=0,glyphLabelCollisions=0;
    const views=[...document.querySelectorAll('[data-view]')].map(b=>b.dataset.view);
    for(let i=0;i<3;i++)for(const view of views){
      await new Promise(requestAnimationFrame);const t=performance.now();
      document.querySelector('[data-view='+view+']').click();
      const svg=document.querySelector('#plot');svg.getBoundingClientRect();
-     for(const l of svg.querySelectorAll('.nodeLabel')){const b=l.getBBox();if(b.x<0||b.y<0||b.x+b.width>1000.5||b.y+b.height>532.5)clipping++;}
+     const boxes=[],dots=Array.from(svg.querySelectorAll('.mark'),m=>m.transform.baseVal.getItem(0).matrix);
+     const intersects=(a,b)=>a.x<b.x+b.width&&a.x+a.width>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y;
+     for(const l of svg.querySelectorAll('.nodeLabel')){const b=l.getBBox();for(const other of boxes)if(intersects(b,other))labelCollisions++;boxes.push(b);for(const dot of dots)if(intersects(b,{x:dot.e-6.5,y:dot.f-6.5,width:13,height:13}))glyphLabelCollisions++;if(b.x<0||b.y<0||b.x+b.width>1000.5||b.y+b.height>532.5)clipping++;}
      durations.push(performance.now()-t);await new Promise(requestAnimationFrame);frames++;
    }
-   return {clipping,frames,browser_ms:Number(Math.max(...durations).toFixed(2))};
+   return {clipping,frames,labelCollisions,glyphLabelCollisions,browser_ms:Number(Math.max(...durations).toFixed(2))};
  })()`);
- assert.equal(outcome.clipping,0);
+ assert.equal(outcome.clipping,0);assert.equal(outcome.labelCollisions,0);assert.equal(outcome.glyphLabelCollisions,0);
  assert.ok(await js(`(async()=>{const api=load('snapshot'),svg=document.querySelector('#plot'),p=load('theme').themes.paper,source=api.svgSnapshot(svg,p);
  const doc=new DOMParser().parseFromString(source,'image/svg+xml');if(doc.querySelector('parsererror')||source.includes('var(--'))return false;const bitmap=await createImageBitmap(await api.pngSnapshot(source));return bitmap.width===2000&&bitmap.height===1064;})()`),'PNG/SVG 离线解码');
  for(const width of [390,1440]){await send('Emulation.setDeviceMetricsOverride',{width,height:860,deviceScaleFactor:1,mobile:false},session);assert.ok(await js("document.documentElement.scrollWidth<=innerWidth+1"),'页面溢出 '+width);}
@@ -64,5 +66,20 @@ try{
  assert.ok(await js("document.querySelectorAll('.compareGrid article').length===2&&JSON.parse(localStorage.getItem('lineage-atlas-patch')).notes.variety==='浏览器门禁笔记'"),'重载保留对比和笔记');
 
  // browser assertions
+ // Exercise a real drag with pointer capture, then choose two records from the selection.
+ await js("document.querySelector('[data-view=quadrant]').click();document.querySelector('#lassoBtn').click();");
+ const box=await js("(()=>{const b=document.querySelector('#plot').getBoundingClientRect();return {left:b.left+2,top:b.top+2,right:b.right-2,bottom:Math.min(b.bottom-2,innerHeight-3)};})()");
+ assert.ok(box.bottom>box.top);
+ await send('Input.dispatchMouseEvent',{type:'mousePressed',x:box.left,y:box.top,button:'left',buttons:1,clickCount:1},session);
+ for(const [x,y] of [[box.right,box.top],[box.right,box.bottom],[box.left,box.bottom],[box.left,box.top]])await send('Input.dispatchMouseEvent',{type:'mouseMoved',x,y,buttons:1},session);
+ await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:box.left,y:box.top,button:'left',buttons:0,clickCount:1},session);
+ assert.ok(await js("document.querySelectorAll('[data-pin]').length>=2"),'真实指针圈选');
+ const imported=await js(`(async()=>{
+   const patch=JSON.parse(localStorage.getItem('lineage-atlas-patch'));const original=load('data/catalog').nodes.find(n=>n.id==='reflections');patch.nodes=[{...original,x:23}];patch.notes.reflections='已导入的笔记';
+   const data=new DataTransfer();data.items.add(new File([JSON.stringify(patch)],'valid.json',{type:'application/json'}));
+   const input=document.querySelector('#importPatch');input.files=data.files;input.dispatchEvent(new Event('change'));
+   for(let i=0;i<80&&document.querySelector('#noteStatus').textContent!=='补丁已验证并保存';i++)await new Promise(r=>setTimeout(r,10));
+   return JSON.parse(localStorage.getItem('lineage-atlas-patch')).nodes[0]?.x===23&&document.querySelector('#noteStatus').textContent==='补丁已验证并保存';
+ })()`);assert.ok(imported,'合法补丁导入');
  console.log(JSON.stringify(outcome));
 }finally{fixture.close();clearTimeout(timeout);cp.kill();await new Promise(r=>cp.exitCode!==null||cp.signalCode!==null?r():cp.once('exit',r));fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:40});}
