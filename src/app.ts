@@ -1,3 +1,4 @@
+import {bindLasso} from './lasso';
 import {hubEdges,creditRoles} from './network';
 import {nodes,edges} from './data/catalog';
 import {branches,roles,markets} from './data/model';
@@ -23,6 +24,7 @@ function card(n:AtlasNode){
  return '<p class="kicker">研究卡 · '+kindNames[n.kind]+'</p><h3>'+html(n.zh)+'</h3><p class="en">'+html(n.en)+'</p><p class="meta">'+n.year+' · '+html(n.branch)+' · '+confidence[n.confidence]+'</p><h4 class="sectionTitle">双轴读数</h4>'+gauge('洋乐 ↔ 邦乐',n.x)+gauge('夜间 ↔ 日间',n.y)+'<h4 class="sectionTitle">听感与归类</h4><p>'+html(n.musicology_note)+'</p>'+(n.kind==='album'?'<h4 class="sectionTitle">发行与回流</h4><p class="meta">发行当年 '+markets[n.commercial!]+' · 当代回流 '+markets[n.revival!]+'</p><p>'+html(n.market_note)+'</p>'+(n.market_source?'<a class="source" href="'+html(n.market_source)+'" target="_blank" rel="noreferrer">市场资料 ↗</a>':''):'')+'<a class="source" target="_blank" rel="noreferrer" href="'+html(n.source)+'">查阅资料 ↗</a>'+(works.length?'<h4 class="sectionTitle">作品与主艺人</h4><div class="chips">'+chips(works)+'</div>':'')+(credits.length?'<h4 class="sectionTitle">幕后与团员</h4><div class="chips">'+chips(credits)+'</div>':'');
 }
 function update(part:Partial<State>){s={...s,...part};history.replaceState(null,'',encode(s));render();}
+let lassoOn=false,lassoIds:string[]=[];
 let playTimer:ReturnType<typeof setInterval>|undefined, lastYear=s.year;
 function stopPlay(){if(playTimer!==undefined){clearInterval(playTimer);playTimer=undefined;}}
 function render(){
@@ -58,6 +60,10 @@ function render(){
  if(chosen)el('detail').insertAdjacentHTML('afterbegin','<div class="pinBar"><button id="pinCurrent">'+(pinned.includes(chosen.id)?'取消固定':'固定对比')+' · '+html(chosen.zh)+'</button><small>'+pinned.length+' / 2</small></div>');
  if(pinned.length){el('detail').insertAdjacentHTML('beforeend','<h4 class="sectionTitle">已固定的对比</h4><div class="compareGrid">'+pinned.map(id=>'<article><button data-unpin="'+html(id)+'" aria-label="移除 '+html(db.get(id)!.zh)+'">移除</button>'+card(db.get(id)!)+'</article>').join('')+'</div>');}
  if(chosen)el('pinCurrent').onclick=()=>update({pins:pin(s.pins,chosen.id)});
+ if(s.view==='quadrant'){el('chartTools').insertAdjacentHTML('beforeend','<button id="lassoBtn" aria-pressed="'+lassoOn+'">圈选对比</button>');el('lassoBtn').onclick=()=>{lassoOn=!lassoOn;lassoIds=[];render();};
+   const svg=document.querySelector<SVGSVGElement>('#plot');if(lassoOn&&svg)bindLasso(svg,ids=>{lassoIds=ids;lassoOn=false;render();});
+   if(lassoIds.length)el('extra').insertAdjacentHTML('afterbegin','<section class="sheet"><h4>圈选 '+lassoIds.length+' 项 · 选择节点固定对比</h4><div class="chips">'+lassoIds.filter(id=>db.has(id)).map(id=>'<button data-pin="'+html(id)+'" aria-pressed="'+s.pins.includes(id)+'">'+html(db.get(id)!.zh)+'</button>').join('')+'</div></section>');
+ }
  // view controls
 }
 el('branch').innerHTML='<option value="">全部分支</option>'+branches.map(b=>'<option>'+b+'</option>').join('');
@@ -68,7 +74,8 @@ el('search').oninput=e=>update({query:(e.target as HTMLInputElement).value});
 el('kind').onchange=e=>update({kind:(e.target as HTMLSelectElement).value});
 el('branch').onchange=e=>update({branch:(e.target as HTMLSelectElement).value});
 el('year').oninput=e=>update({year:Number((e.target as HTMLInputElement).value)});
-document.addEventListener('click',e=>{const unpin=(e.target as Element).closest<HTMLElement>('[data-unpin]');if(unpin)update({pins:s.pins.filter(id=>id!==unpin.dataset.unpin)});
+document.addEventListener('click',e=>{const picked=(e.target as Element).closest<HTMLElement>('[data-pin]');if(picked)update({pins:pin(s.pins,picked.dataset.pin!)});
+ const unpin=(e.target as Element).closest<HTMLElement>('[data-unpin]');if(unpin)update({pins:s.pins.filter(id=>id!==unpin.dataset.unpin)});
  const depth=(e.target as Element).closest<HTMLElement>('[data-depth]');if(depth)update({depth:Number(depth.dataset.depth)});
  const t=(e.target as Element).closest<HTMLElement>('[data-node],[data-view]');if(t?.dataset.node)update({selected:t.dataset.node});if(t?.dataset.view)update({view:t.dataset.view});});
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test((e.target as Element).tagName))return;if(e.key==='t')el('theme').click();if(e.key==='/'){e.preventDefault();el('search').focus();}if(['Enter',' '].includes(e.key)){const id=(e.target as HTMLElement).dataset?.node;if(id){e.preventDefault();update({selected:id});}}});

@@ -169,5 +169,24 @@
       "frames": 12,
       "browser_ms": 102.6
     }
+  },
+  {
+    "id": 9,
+    "title": "象限自由圈选",
+    "status": "[KEPT]",
+    "metrics": {
+      "tests": 14,
+      "layout_ms": 18.23,
+      "render_ms": 27.12,
+      "overlaps": 0,
+      "clipped": 0,
+      "labelCount": 88,
+      "p99_ms": 0.1932,
+      "queries": 500,
+      "min_contrast": 5.56,
+      "clipping": 0,
+      "frames": 12,
+      "browser_ms": 112.8
+    }
   }
 ]
