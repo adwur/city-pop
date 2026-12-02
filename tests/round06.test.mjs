@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {norm,oneEdit,query,createIndex} from '../src/engine.ts';import {nodes} from '../src/data/catalog.ts';test('宽窄假名、长音罗马音、单个错字与精确优先级',()=>{assert.equal(norm('カタ'),norm('かた'));assert.equal(norm('Ōtaki'),norm('otaki'));assert.ok(oneEdit('reflection','reflextion'));assert.ok(!oneEdit('abcd','abxy'));const find=q=>query(createIndex(nodes),{year:2025,kind:'',branch:'',query:q});assert.equal(find('Reflectionz')[0]?.id,'reflections');assert.equal(find('Reflections')[0]?.id,'reflections');});

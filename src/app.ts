@@ -42,6 +42,7 @@ function render(){
  const hubs=nodes.filter(n=>n.kind==='artist'&&edges.some(e=>e.from===n.id&&creditRoles.has(e.role))).sort((a,b)=>a.zh.localeCompare(b.zh,'zh'));
  el('filterExtra').innerHTML='<label>幕后枢纽 <select id="hub"><option value="">全部关联</option>'+hubs.map(n=>'<option value="'+html(n.id)+'" '+(n.id===s.hub?'selected':'')+'>'+html(n.zh)+'</option>').join('')+'</select></label>';
  el('hub').onchange=e=>{const hub=(e.target as HTMLSelectElement).value;update({hub,selected:hub||s.selected,view:hub?'graph':s.view});};
+ el('extra').innerHTML=s.query&&filtered.length?'<section class="sheet"><h4>检索结果 · '+filtered.length+'</h4><div class="chips">'+filtered.slice(0,40).map(n=>'<button data-node="'+html(n.id)+'">'+html(n.zh)+' · '+n.year+'</button>').join('')+'</div></section>':'';
  // view controls
 }
 el('branch').innerHTML='<option value="">全部分支</option>'+branches.map(b=>'<option>'+b+'</option>').join('');
