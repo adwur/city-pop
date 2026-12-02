@@ -207,5 +207,24 @@
       "frames": 12,
       "browser_ms": 87.8
     }
+  },
+  {
+    "id": 11,
+    "title": "本地笔记与原子 JSON 补丁",
+    "status": "[KEPT]",
+    "metrics": {
+      "tests": 16,
+      "layout_ms": 5.16,
+      "render_ms": 35.4,
+      "overlaps": 0,
+      "clipped": 0,
+      "labelCount": 88,
+      "p99_ms": 0.1685,
+      "queries": 500,
+      "min_contrast": 5.56,
+      "clipping": 0,
+      "frames": 12,
+      "browser_ms": 79.7
+    }
   }
 ]

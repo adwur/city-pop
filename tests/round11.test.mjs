@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {applyPatch,emptyPatch} from '../src/patch.ts';import {nodes,edges} from '../src/data/catalog.ts';test('补丁整体验证，拒绝危险链接、失效端点和孤立节点',()=>{const p=emptyPatch(),a=nodes[0];assert.equal(applyPatch(nodes,edges,{...p,notes:{[a.id]:'多听一次'}}).nodes.length,nodes.length);for(const raw of [{...p,nodes:[{...a,source:'javascript:alert(1)'}]},{...p,edges:[{...edges[0],from:'absent'}]},{...p,nodes:[{...a,id:'orphan'}]}])assert.throws(()=>applyPatch(nodes,edges,raw));assert.equal(nodes[0],a);});

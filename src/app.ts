@@ -1,6 +1,9 @@
 import {bindLasso} from './lasso';
 import {hubEdges,creditRoles,shortest} from './network';
-import {nodes,edges} from './data/catalog';
+import {nodes as baseNodes,edges as baseEdges} from './data/catalog';
+import {applyPatch,emptyPatch,download} from './patch';
+let patch=emptyPatch(),patchMessage='',nodes=baseNodes,edges=baseEdges;
+try{const raw=localStorage.getItem('lineage-atlas-patch');if(raw){const applied=applyPatch(nodes,edges,JSON.parse(raw));patch=applied.patch;nodes=applied.nodes;edges=applied.edges;}}catch{patchMessage='本地存储不可用或补丁无效，已载入基础知识库。';}
 import {branches,roles,markets} from './data/model';
 import type {AtlasNode} from './data/model';
 import {query,createIndex} from './engine';
@@ -8,8 +11,8 @@ import {chart,html,kindNames} from './chart';
 import {decode,encode,views,initial,pin} from './state';
 import type {State} from './state';
 import {themes} from './theme';
-const db=new Map(nodes.map(n=>[n.id,n]));
-const index=createIndex(nodes);
+let db=new Map(nodes.map(n=>[n.id,n]));
+let index=createIndex(nodes);
 let s=decode(location.hash);
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id)! as T;
 const icons:Record<string,string>={quadrant:'M3 12H21M12 3V21 M6 8h1m10 8h1m-11 2h1m8-12h1',matrix:'M3 3v18h18 M8 15h2v2H8z M14 7h2v2h-2z',timeline:'M3 6H21M3 12H21M3 18H21M7 4v4m7 2v4m3 2v4',graph:'M5 16L11 5 19 13 5 16 M11 5l3 14 M4 15h2m4-11h2m6 8h2'};
@@ -66,6 +69,11 @@ function render(){
    if(lassoIds.length)el('extra').insertAdjacentHTML('afterbegin','<section class="sheet"><h4>圈选 '+lassoIds.length+' 项 · 选择节点固定对比</h4><div class="chips">'+lassoIds.filter(id=>db.has(id)).map(id=>'<button data-pin="'+html(id)+'" aria-pressed="'+s.pins.includes(id)+'">'+html(db.get(id)!.zh)+'</button>').join('')+'</div></section>');
  }
  if(pinned.length===2){const route=shortest(pinned[0],pinned[1],edges,pathDirected);el('detail').insertAdjacentHTML('beforeend','<h4 class="sectionTitle">最短关联链</h4><button id="pathMode" aria-pressed="'+pathDirected+'">'+(pathDirected?'严格顺向':'允许反向遍历')+'</button><p class="muted">检索完整知识库，箭头保留史料中的关系方向。</p>'+(route?'<ol class="pathList">'+route.map(e=>'<li>'+html(db.get(e.from)!.zh)+' → '+html(db.get(e.to)!.zh)+'<br><small>'+roles[e.role]+' · '+e.year+' · '+confidence[e.confidence]+'</small></li>').join('')+'</ol>':'<p>这两个节点之间没有符合方向条件的链路。</p>'));el('pathMode').onclick=()=>{pathDirected=!pathDirected;render();};}
+ el('extra').insertAdjacentHTML('beforeend','<details class="sheet" id="notebook"><summary>研究笔记与数据补丁</summary><p class="muted">记录当前节点，或以 JSON 导入新节点及带出处的关系。数据保存在此浏览器。</p><label>个人笔记 · '+html(chosen?.zh??'未选择')+'<textarea id="note" maxlength="8000">'+html(patch.notes[s.selected]??'')+'</textarea></label><div class="tools"><button id="saveNote">保存笔记</button><button id="exportPatch">导出 JSON</button><label>导入 JSON <input id="importPatch" type="file" accept=".json,application/json"></label></div><p role="status" id="noteStatus">'+html(patchMessage)+'</p></details>');
+ function persist(value:unknown){const accepted=applyPatch(baseNodes,baseEdges,value);localStorage.setItem('lineage-atlas-patch',JSON.stringify(accepted.patch));patch=accepted.patch;nodes=accepted.nodes;edges=accepted.edges;db=new Map(nodes.map(n=>[n.id,n]));index=createIndex(nodes);}
+ el('saveNote').onclick=()=>{try{persist({...patch,notes:{...patch.notes,[s.selected]:el<HTMLTextAreaElement>('note').value}});patchMessage='笔记已保存';}catch(e){patchMessage=String(e);}el('noteStatus').textContent=patchMessage;};
+ el('exportPatch').onclick=()=>download(new Blob([JSON.stringify(patch,null,2)],{type:'application/json'}),'lineage-patch.json');
+ el('importPatch').onchange=async e=>{const file=(e.target as HTMLInputElement).files?.[0];if(!file)return;try{if(file.size>2_000_000)throw Error('文件过大');persist(JSON.parse(await file.text()));patchMessage='补丁已验证并保存';render();el<HTMLDetailsElement>('notebook').open=true;}catch(err){el('noteStatus').textContent=String(err);}};
  // view controls
 }
 el('branch').innerHTML='<option value="">全部分支</option>'+branches.map(b=>'<option>'+b+'</option>').join('');
