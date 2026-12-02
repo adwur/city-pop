@@ -55,5 +55,24 @@
       "frames": 6,
       "browser_ms": 48.1
     }
+  },
+  {
+    "id": 3,
+    "title": "标签避让与节点命中区",
+    "status": "[KEPT]",
+    "metrics": {
+      "tests": 8,
+      "layout_ms": 5.48,
+      "render_ms": 29.63,
+      "overlaps": 0,
+      "clipped": 0,
+      "labelCount": 44,
+      "p99_ms": 0.0379,
+      "queries": 500,
+      "min_contrast": 5.56,
+      "clipping": 0,
+      "frames": 6,
+      "browser_ms": 80
+    }
   }
 ]

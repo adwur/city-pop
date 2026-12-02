@@ -56,6 +56,7 @@ export function labels(points:Point[],db:Map<string,AtlasNode>,selected:string,l
     const w=Array.from(text).reduce((n,c)=>n+(/[^\u0000-\u00ff]/.test(c)?14:8.2),0),h=16;
     for(const [x,y] of [[p.x+9,p.y-9],[p.x-9-w,p.y-9],[p.x-w/2,p.y-25],[p.x-w/2,p.y+9]]){
       if(x<8||x+w>width-8||y<12||y+h>height-12)continue;
+      if(points.some(q=>q.x+7>x&&q.x-7<x+w&&q.y+7>y&&q.y-7<y+h))continue;
       if(output.some(l=>x<l.x+l.w+3&&x+w+3>l.x&&y<l.y+l.h+2&&y+h+2>l.y))continue;
       output.push({id:p.id,text,x,y,w,h});break;
     }
