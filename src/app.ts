@@ -1,5 +1,5 @@
 import {bindLasso} from './lasso';
-import {hubEdges,creditRoles} from './network';
+import {hubEdges,creditRoles,shortest} from './network';
 import {nodes,edges} from './data/catalog';
 import {branches,roles,markets} from './data/model';
 import type {AtlasNode} from './data/model';
@@ -24,6 +24,7 @@ function card(n:AtlasNode){
  return '<p class="kicker">研究卡 · '+kindNames[n.kind]+'</p><h3>'+html(n.zh)+'</h3><p class="en">'+html(n.en)+'</p><p class="meta">'+n.year+' · '+html(n.branch)+' · '+confidence[n.confidence]+'</p><h4 class="sectionTitle">双轴读数</h4>'+gauge('洋乐 ↔ 邦乐',n.x)+gauge('夜间 ↔ 日间',n.y)+'<h4 class="sectionTitle">听感与归类</h4><p>'+html(n.musicology_note)+'</p>'+(n.kind==='album'?'<h4 class="sectionTitle">发行与回流</h4><p class="meta">发行当年 '+markets[n.commercial!]+' · 当代回流 '+markets[n.revival!]+'</p><p>'+html(n.market_note)+'</p>'+(n.market_source?'<a class="source" href="'+html(n.market_source)+'" target="_blank" rel="noreferrer">市场资料 ↗</a>':''):'')+'<a class="source" target="_blank" rel="noreferrer" href="'+html(n.source)+'">查阅资料 ↗</a>'+(works.length?'<h4 class="sectionTitle">作品与主艺人</h4><div class="chips">'+chips(works)+'</div>':'')+(credits.length?'<h4 class="sectionTitle">幕后与团员</h4><div class="chips">'+chips(credits)+'</div>':'');
 }
 function update(part:Partial<State>){s={...s,...part};history.replaceState(null,'',encode(s));render();}
+let pathDirected=false;
 let lassoOn=false,lassoIds:string[]=[];
 let playTimer:ReturnType<typeof setInterval>|undefined, lastYear=s.year;
 function stopPlay(){if(playTimer!==undefined){clearInterval(playTimer);playTimer=undefined;}}
@@ -64,6 +65,7 @@ function render(){
    const svg=document.querySelector<SVGSVGElement>('#plot');if(lassoOn&&svg)bindLasso(svg,ids=>{lassoIds=ids;lassoOn=false;render();});
    if(lassoIds.length)el('extra').insertAdjacentHTML('afterbegin','<section class="sheet"><h4>圈选 '+lassoIds.length+' 项 · 选择节点固定对比</h4><div class="chips">'+lassoIds.filter(id=>db.has(id)).map(id=>'<button data-pin="'+html(id)+'" aria-pressed="'+s.pins.includes(id)+'">'+html(db.get(id)!.zh)+'</button>').join('')+'</div></section>');
  }
+ if(pinned.length===2){const route=shortest(pinned[0],pinned[1],edges,pathDirected);el('detail').insertAdjacentHTML('beforeend','<h4 class="sectionTitle">最短关联链</h4><button id="pathMode" aria-pressed="'+pathDirected+'">'+(pathDirected?'严格顺向':'允许反向遍历')+'</button><p class="muted">检索完整知识库，箭头保留史料中的关系方向。</p>'+(route?'<ol class="pathList">'+route.map(e=>'<li>'+html(db.get(e.from)!.zh)+' → '+html(db.get(e.to)!.zh)+'<br><small>'+roles[e.role]+' · '+e.year+' · '+confidence[e.confidence]+'</small></li>').join('')+'</ol>':'<p>这两个节点之间没有符合方向条件的链路。</p>'));el('pathMode').onclick=()=>{pathDirected=!pathDirected;render();};}
  // view controls
 }
 el('branch').innerHTML='<option value="">全部分支</option>'+branches.map(b=>'<option>'+b+'</option>').join('');

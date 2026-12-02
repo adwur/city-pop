@@ -188,5 +188,24 @@
       "frames": 12,
       "browser_ms": 112.8
     }
+  },
+  {
+    "id": 10,
+    "title": "两节点的最短关联链",
+    "status": "[KEPT]",
+    "metrics": {
+      "tests": 15,
+      "layout_ms": 5.47,
+      "render_ms": 26.12,
+      "overlaps": 0,
+      "clipped": 0,
+      "labelCount": 88,
+      "p99_ms": 0.1691,
+      "queries": 500,
+      "min_contrast": 5.56,
+      "clipping": 0,
+      "frames": 12,
+      "browser_ms": 87.8
+    }
   }
 ]
