@@ -19,14 +19,14 @@ let s=decode(location.hash);
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id)! as T;
 const icons:Record<string,string>={quadrant:'M3 12H21M12 3V21 M6 8h1m10 8h1m-11 2h1m8-12h1',matrix:'M3 3v18h18 M8 15h2v2H8z M14 7h2v2h-2z',timeline:'M3 6H21M3 12H21M3 18H21M7 4v4m7 2v4m3 2v4',graph:'M5 16L11 5 19 13 5 16 M11 5l3 14 M4 15h2m4-11h2m6 8h2'};
 const names:Record<string,string>={quadrant:'Quadrant Atlas',graph:'Lineage Graph',timeline:'Epoch Timeline',matrix:'Canon vs. Commercial'};
-const descriptions:Record<string,string>={quadrant:'横轴从欧美音乐根源走向日本本土歌谣，纵轴从夜间都市走向日间海岸。引线连接原始坐标与避让后的节点。金色轨迹为逐年累计的艺人与专辑样本重心。',matrix:'横向比较发行时的日本商业影响，纵向比较当代海外传播。资料不足单列；同格排列仅为避让，细微位置没有额外含义。',timeline:'1970 年代奠基、1978–1986 鼎盛、1987 至 1990 年代分化、2010 年后回流。横轴为入谱年，七条泳道标出分支；线段表示入选的跨分支关联。',graph:'箭头从来源指向作品或风格。选择节点可查看关联署名与风格判断。'};
+const descriptions:Record<string,string>={quadrant:'横轴从欧美音乐根源走向日本本土歌谣，纵轴从夜间都市走向日间海岸。引线连接原始坐标与避让后的节点。金色轨迹为逐年累计的艺人与专辑样本重心。',matrix:'横向为发行期日本商绩，纵向为复兴关注度代理。资料包括榜位、问卷、单曲传播与 Last.fm 累计听众，各卡片注明年份和口径。资料不足单列；同格排列仅为避让，细微位置没有额外含义。',timeline:'1970 年代奠基、1978–1986 鼎盛、1987 至 1990 年代分化、2010 年后回流。横轴为入谱年，七条泳道标出分支；线段表示入选的跨分支关联。',graph:'箭头从来源指向作品或风格。选择节点可查看关联署名与风格判断。'};
 const confidence={verified:'有据可查',consensus:'常见判断',debatable:'归类有争议'};
 function gauge(title:string,v:number){return '<div class="gauge">'+title+'<span>'+(v>0?'+':'')+v+'</span><i><b style="left:'+((v+100)/2)+'%"></b></i></div>';}
 function card(n:AtlasNode){
  const rel=edges.filter(e=>e.from===n.id||e.to===n.id);
  const chips=(list:typeof rel)=>list.map(e=>{const id=e.from===n.id?e.to:e.from;return '<button data-node="'+html(id)+'" title="'+html(e.musicology_note)+'">'+html(db.get(id)?.zh)+' · '+roles[e.role]+'</button>';}).join('');
  const works=rel.filter(e=>e.role==='artist'),credits=rel.filter(e=>['lyrics','composition','arrangement','production','bass','guitar','drums','member'].includes(e.role));
- return '<p class="kicker">研究卡 · '+kindNames[n.kind]+'</p><h3>'+html(n.zh)+'</h3><p class="en">'+html(n.en)+'</p><p class="meta">'+n.year+' · '+html(n.branch)+' · '+confidence[n.confidence]+'</p><h4 class="sectionTitle">双轴读数</h4>'+gauge('洋乐 ↔ 邦乐',n.x)+gauge('夜间 ↔ 日间',n.y)+'<h4 class="sectionTitle">听感与归类</h4><p>'+html(n.musicology_note)+'</p>'+(n.kind==='album'?'<h4 class="sectionTitle">发行与回流</h4><p class="meta">发行当年 '+markets[n.commercial!]+' · 当代回流 '+markets[n.revival!]+'</p><p>'+html(n.market_note)+'</p>'+(n.market_source?'<a class="source" href="'+html(n.market_source)+'" target="_blank" rel="noreferrer">市场资料 ↗</a>':''):'')+'<a class="source" target="_blank" rel="noreferrer" href="'+html(n.source)+'">查阅资料 ↗</a>'+(works.length?'<h4 class="sectionTitle">作品与主艺人</h4><div class="chips">'+chips(works)+'</div>':'')+(credits.length?'<h4 class="sectionTitle">幕后与团员</h4><div class="chips">'+chips(credits)+'</div>':'');
+ return '<p class="kicker">研究卡 · '+kindNames[n.kind]+'</p><h3>'+html(n.zh)+'</h3><p class="en">'+html(n.en)+'</p><p class="meta">'+n.year+' · '+html(n.branch)+' · '+confidence[n.confidence]+'</p><h4 class="sectionTitle">双轴读数</h4>'+gauge('洋乐 ↔ 邦乐',n.x)+gauge('夜间 ↔ 日间',n.y)+'<h4 class="sectionTitle">听感与归类</h4><p>'+html(n.musicology_note)+'</p>'+(n.kind==='album'?'<h4 class="sectionTitle">发行与回流</h4><p class="meta">发行当年 '+markets[n.commercial!]+' · 当代回流 '+markets[n.revival!]+'</p><p>'+html(n.market_note)+'</p>'+(n.commercial_source?'<a class="source" href="'+html(n.commercial_source)+'" target="_blank" rel="noreferrer">商绩资料 ↗</a> ':'')+(n.market_source?'<a class="source" href="'+html(n.market_source)+'" target="_blank" rel="noreferrer">市场资料 ↗</a>':''):'')+'<a class="source" target="_blank" rel="noreferrer" href="'+html(n.source)+'">查阅资料 ↗</a>'+(works.length?'<h4 class="sectionTitle">作品与主艺人</h4><div class="chips">'+chips(works)+'</div>':'')+(credits.length?'<h4 class="sectionTitle">幕后与团员</h4><div class="chips">'+chips(credits)+'</div>':'');
 }
 function update(part:Partial<State>){s={...s,...part};history.replaceState(null,'',encode(s));render();}
 let camera=home(),cameraView=s.view;
@@ -45,7 +45,8 @@ function render(){
  el('theme').setAttribute('aria-label',s.theme==='slate'?'切换纸感日间主题':'切换低蓝光暮色主题');
  el('views').innerHTML=Object.entries(views).map(([key,name])=>'<button data-view="'+key+'" aria-pressed="'+(s.view===key)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="'+icons[key]+'"/></svg>'+name+'</button>').join('');
  const effectiveEdges=s.hub?hubEdges(edges,s.hub):edges;
- const eligible=s.hub?new Set([s.hub,...effectiveEdges.map(e=>e.to)]):undefined;
+ if(s.hub){const works=new Set(effectiveEdges.filter(e=>db.get(e.to)?.kind==='album').map(e=>e.to));effectiveEdges.push(...edges.filter(e=>e.role==='artist'&&works.has(e.to)));}
+ const eligible=s.hub?new Set([s.hub,...effectiveEdges.flatMap(e=>[e.from,e.to])]):undefined;
  const filtered=query(index,s).filter(n=>(!eligible||eligible.has(n.id))&&(s.view!=='matrix'||n.kind==='album'));
  el('viewEn').textContent=names[s.view];el('viewTitle').textContent=views[s.view];el('count').textContent=filtered.length+' / '+nodes.length+' 节点';
  el('caption').textContent=descriptions[s.view];
@@ -64,6 +65,7 @@ function render(){
  el('play').onclick=()=>{if(playTimer!==undefined){stopPlay();render();return;}if(s.year>=2025)update({year:1970});playTimer=setInterval(()=>{if(s.year>=2025){stopPlay();render();}else update({year:s.year+1});},420);render();};
  const pinned=s.pins.filter(id=>db.has(id));
  el('detail').classList.toggle('comparison',pinned.length===2);document.querySelector('.workspace')!.classList.toggle('comparing',pinned.length===2);
+ if(pinned.length===2)el('detail').innerHTML='';
  if(chosen)el('detail').insertAdjacentHTML('afterbegin','<div class="pinBar"><button id="pinCurrent">'+(pinned.includes(chosen.id)?'取消固定':'固定对比')+' · '+html(chosen.zh)+'</button><small>'+pinned.length+' / 2</small></div>');
  if(pinned.length){el('detail').insertAdjacentHTML('beforeend','<h4 class="sectionTitle">已固定的对比</h4><div class="compareGrid">'+pinned.map(id=>'<article><button data-unpin="'+html(id)+'" aria-label="移除 '+html(db.get(id)!.zh)+'">移除</button>'+card(db.get(id)!)+'</article>').join('')+'</div>');}
  if(chosen)el('pinCurrent').onclick=()=>update({pins:pin(s.pins,chosen.id)});
@@ -73,7 +75,7 @@ function render(){
  }
  if(pinned.length===2){const route=shortest(pinned[0],pinned[1],edges,pathDirected);el('detail').insertAdjacentHTML('beforeend','<h4 class="sectionTitle">最短关联链</h4><button id="pathMode" aria-pressed="'+pathDirected+'">'+(pathDirected?'严格顺向':'允许反向遍历')+'</button><p class="muted">检索完整知识库，箭头保留史料中的关系方向。</p>'+(route?'<ol class="pathList">'+route.map(e=>'<li>'+html(db.get(e.from)!.zh)+' → '+html(db.get(e.to)!.zh)+'<br><small>'+roles[e.role]+' · '+e.year+' · '+confidence[e.confidence]+'</small></li>').join('')+'</ol>':'<p>这两个节点之间没有符合方向条件的链路。</p>'));el('pathMode').onclick=()=>{pathDirected=!pathDirected;render();};}
  el('extra').insertAdjacentHTML('beforeend','<details class="sheet" id="notebook"><summary>研究笔记与数据补丁</summary><p class="muted">记录当前节点，或以 JSON 导入新节点及带出处的关系。数据保存在此浏览器。</p><label>个人笔记 · '+html(chosen?.zh??'未选择')+'<textarea id="note" maxlength="8000">'+html(patch.notes[s.selected]??'')+'</textarea></label><div class="tools"><button id="saveNote">保存笔记</button><button id="exportPatch">导出 JSON</button><label>导入 JSON <input id="importPatch" type="file" accept=".json,application/json"></label></div><p role="status" id="noteStatus">'+html(patchMessage)+'</p></details>');
- function persist(value:unknown){const accepted=applyPatch(baseNodes,baseEdges,value);localStorage.setItem('lineage-atlas-patch',JSON.stringify(accepted.patch));patch=accepted.patch;nodes=accepted.nodes;edges=accepted.edges;db=new Map(nodes.map(n=>[n.id,n]));index=createIndex(nodes);}
+ function persist(value:unknown){const accepted=applyPatch(baseNodes,baseEdges,value);localStorage.setItem('lineage-atlas-patch',JSON.stringify(accepted.patch));patch=accepted.patch;nodes=accepted.nodes;edges=accepted.edges;db=new Map(nodes.map(n=>[n.id,n]));index=createIndex(nodes);updateStats();}
  el('saveNote').onclick=()=>{try{persist({...patch,notes:{...patch.notes,[s.selected]:el<HTMLTextAreaElement>('note').value}});patchMessage='笔记已保存';}catch(e){patchMessage=String(e);}el('noteStatus').textContent=patchMessage;};
  el('exportPatch').onclick=()=>download(new Blob([JSON.stringify(patch,null,2)],{type:'application/json'}),'lineage-patch.json');
  el('importPatch').onchange=async e=>{const file=(e.target as HTMLInputElement).files?.[0];if(!file)return;try{if(file.size>2_000_000)throw Error('文件过大');persist(JSON.parse(await file.text()));patchMessage='补丁已验证并保存';render();el<HTMLDetailsElement>('notebook').open=true;}catch(err){el('noteStatus').textContent=String(err);}};
@@ -92,12 +94,17 @@ function render(){
  el('exportPng').onclick=async()=>{try{const blob=await pngSnapshot(snap());download(blob,name+'.png');el('exportStatus').textContent='PNG 已生成';}catch(err){el('exportStatus').textContent=String(err);}};}
  el('extra').insertAdjacentHTML('beforeend','<details class="sheet mobileIndex"><summary>当前视图的节点索引 · '+filtered.length+'</summary><div class="chips">'+filtered.map(n=>'<button data-node="'+html(n.id)+'">'+html(n.zh)+' · '+n.year+'</button>').join('')+'</div></details>');
  if(chosen&&!filtered.some(n=>n.id===chosen.id))el('detail').insertAdjacentHTML('afterbegin','<p class="muted">当前研究卡位于筛选范围之外。</p>');
+ el('filterExtra').insertAdjacentHTML('beforeend','<label>置信度 <select id="certainty"><option value="">全部证据</option>'+Object.entries(confidence).map(([k,v])=>'<option value="'+k+'" '+(s.certainty===k?'selected':'')+'>'+v+'</option>').join('')+'</select></label>');
+ el('certainty').onchange=e=>update({certainty:(e.target as HTMLSelectElement).value});
+ if(chosen){const related=edges.filter(e=>e.from===chosen.id||e.to===chosen.id);el('detail').insertAdjacentHTML('beforeend','<details class="evidence"><summary>关系与出处 · '+related.length+'</summary>'+related.map(e=>'<article><b>'+html(db.get(e.from)!.zh)+' → '+html(db.get(e.to)!.zh)+'</b><p class="meta">'+e.year+' · '+roles[e.role]+' · 权重 '+e.weight+' · '+confidence[e.confidence]+'</p><p>'+html(e.musicology_note)+'</p><a class="source" href="'+html(e.source)+'" target="_blank" rel="noreferrer">关系出处 ↗</a></article>').join('')+'</details>');}
  // view controls
 }
 el('branch').innerHTML='<option value="">全部分支</option>'+branches.map(b=>'<option>'+b+'</option>').join('');
-el('stats').innerHTML=[['艺人与幕后',nodes.filter(n=>n.kind==='artist').length],['里程碑唱片',nodes.filter(n=>n.kind==='album').length],['谱系关联',edges.length]].map(([l,v])=>'<div><strong>'+v+'</strong><small>'+l+'</small></div>').join('');
+function updateStats(){el('stats').innerHTML=[['艺人与幕后',nodes.filter(n=>n.kind==='artist').length],['里程碑唱片',nodes.filter(n=>n.kind==='album').length],['谱系关联',edges.length]].map(([l,v])=>'<div><strong>'+v+'</strong><small>'+l+'</small></div>').join('');
+}
+updateStats();
 el('theme').onclick=()=>update({theme:s.theme==='slate'?'paper':'slate'});
-el('clear').onclick=()=>update({kind:'',branch:'',query:'',year:2025,hub:''});
+el('clear').onclick=()=>update({kind:'',branch:'',query:'',year:2025,hub:'',certainty:''});
 el('search').oninput=e=>update({query:(e.target as HTMLInputElement).value});
 el('kind').onchange=e=>update({kind:(e.target as HTMLSelectElement).value});
 el('branch').onchange=e=>update({branch:(e.target as HTMLSelectElement).value});

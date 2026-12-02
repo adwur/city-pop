@@ -3,7 +3,7 @@ export const width=1000, height=532;
 export const plot={left:64,right:944,top:52,bottom:477};
 export interface Point {id:string;x:number;y:number;ax:number;ay:number}
 export interface Label {id:string;text:string;x:number;y:number;w:number;h:number}
-export interface Filters {year:number;kind:string;branch:string;query:string}
+export interface Filters {year:number;kind:string;branch:string;query:string;certainty?:string}
 export function norm(value:string){return value.normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\s・･.'’\-_/]/g,'');}
 export function createIndex(nodes:AtlasNode[]){
   return nodes.map(n=>({node:n, names:[n.zh,n.ja,n.en,...n.aliases].map(norm), text:norm([n.zh,n.ja,n.en,...n.aliases,n.branch,n.y>20?'日间派 昼':n.y< -20?'夜间派 夜':'',n.x<0?'洋乐':'邦乐'].join(' '))}));
@@ -11,7 +11,7 @@ export function createIndex(nodes:AtlasNode[]){
 export function query(index:ReturnType<typeof createIndex>, f:Filters){
   const q=norm(f.query);
   const scores:{node:AtlasNode;score:number}[]=[];
-  for(const r of index){const n=r.node;if(n.year>f.year||(f.kind&&n.kind!==f.kind)||(f.branch&&n.branch!==f.branch))continue;
+  for(const r of index){const n=r.node;if(n.year>f.year||(f.certainty&&n.confidence!==f.certainty)||(f.kind&&n.kind!==f.kind)||(f.branch&&n.branch!==f.branch))continue;
     let score=q?0:1;
     if(q){for(const [i,name] of r.names.entries()){
       const weight=name===q?(i<3?100:94):name.startsWith(q)?80:name.includes(q)?64:0;

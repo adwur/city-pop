@@ -1,3 +1,4 @@
+import {evidence} from './market-evidence';
 import type { AtlasNode, Edge, Market } from './model';
 
 // Chinese display names for untranslated works are editorial glosses. The Japanese
@@ -140,7 +141,7 @@ const catalog: AlbumRow[] = [
   ['ladies-in-the-city','night-tempo',2021,'城市中的女士','Ladies In The City','Ladies in the City',R,-40,-70,
     '韩国制作人的现代舞曲切分与跨代日本女声对唱，把线上再发现转换为新录制的都会歌曲。','https://www.universal-music.co.jp/night-tempo/discography/cat/album/',['夜韵','Night Tempo Ladies']],
   ['shinbangumi','ginger-root',2024,'新节目','SHINBANGUMI','Shinbangumi',R,-51,37,
-    '以八十年代虚构电视节目为框，软放克、合成器与当代独立流行重新表演想象中的日本大众文化。','https://ghostly.com/products/shinbangumi',['新番組','No Problems'],undefined,'debatable'],
+    '以八十年代虚构电视节目为框，软放克、合成器与当代独立流行重新表演想象中的日本大众文化。','https://gingerroot.bandcamp.com/album/shinbangumi',['新番組','No Problems'],undefined,'debatable'],
 ];
 
 export const records: AtlasNode[] = catalog.map((row) => {
@@ -151,11 +152,13 @@ export const records: AtlasNode[] = catalog.map((row) => {
     source,
   ];
   return { id, kind: 'album', year, zh, ja, en, branch, x, y, aliases, confidence, musicology_note: note,
-    source, commercial, revival, market_note, market_source };
+    source, commercial, revival, market_note, market_source, ...evidence.find(sample=>sample.id===id) };
 });
 
 type Contribution = [person: string, album: string, role: Edge['role'], note: string, source: string];
 const credits: Contribution[] = [
+  ['ito-koki','variety','bass','伊藤广规在访谈中回顾为《Plastic Love》录制的贝斯声部。','https://bassmagazine.jp/player/interveiw-itokoki202204/'],
+  ['aoyama','variety','drums','《Plastic Love》的架子鼓由青山纯与伊藤广规同录。该边仅指收录曲的节奏组。','https://bassmagazine.jp/player/interveiw-itokoki202204/'],
   ['matsumoto','kazemachi-roman','lyrics','《夏なんです》的东京日常图景由松本隆填词。','https://columbia.jp/matsumototakashi/all_list.pdf'],
   ['hosono','kazemachi-roman','composition','细野晴臣为《夏なんです》作曲；曲调的松弛与歌词的暑气形成呼应。','https://columbia.jp/matsumototakashi/all_list.pdf'],
   ['arai-yumi','hikoki-gumo','composition','标题曲的词曲主创是荒井由实，歌曲经由 Caramel Mama 节奏组进入录音室。','https://sp.universal-music.co.jp/yuming/hikoukigumo/'],

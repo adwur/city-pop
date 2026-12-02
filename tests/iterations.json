@@ -283,5 +283,24 @@
       "frames": 12,
       "browser_ms": 43.8
     }
+  },
+  {
+    "id": 15,
+    "title": "证据抽屉与端到端复核",
+    "status": "[KEPT]",
+    "metrics": {
+      "tests": 21,
+      "layout_ms": 5.56,
+      "render_ms": 39.99,
+      "overlaps": 0,
+      "clipped": 0,
+      "labelCount": 88,
+      "p99_ms": 0.1657,
+      "queries": 500,
+      "min_contrast": 5.56,
+      "clipping": 0,
+      "frames": 12,
+      "browser_ms": 62.8
+    }
   }
 ]

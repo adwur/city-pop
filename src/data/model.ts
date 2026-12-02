@@ -4,7 +4,7 @@ export type Role = 'artist'|'member'|'lyrics'|'composition'|'arrangement'|'produ
 export interface AtlasNode {
   id:string; kind:'artist'|'album'|'genre'; zh:string; ja:string; en:string; aliases:string[];
   year:number; branch:string; x:number; y:number; confidence:Confidence; musicology_note:string; source:string;
-  hub?:boolean; commercial?:Market; revival?:Market; market_note?:string; market_source?:string;
+  hub?:boolean; commercial?:Market; revival?:Market; market_note?:string; market_source?:string; commercial_source?:string;
 }
 export interface Edge {from:string; to:string; role:Role; year:number; weight:number; confidence:Confidence; musicology_note:string; source:string}
 export const branches = ['民谣与新音乐','海岸与度假','都会与律动','融合与器乐','歌谣与主流','涩谷与独立','网络再发现'];
