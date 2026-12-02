@@ -4,7 +4,7 @@ import {branches,roles,markets} from './data/model';
 import type {AtlasNode} from './data/model';
 import {query,createIndex} from './engine';
 import {chart,html,kindNames} from './chart';
-import {decode,encode,views,initial} from './state';
+import {decode,encode,views,initial,pin} from './state';
 import type {State} from './state';
 import {themes} from './theme';
 const db=new Map(nodes.map(n=>[n.id,n]));
@@ -53,6 +53,11 @@ function render(){
  lastYear=s.year;
  el('filterExtra').insertAdjacentHTML('beforeend','<button id="play" aria-pressed="'+(playTimer!==undefined)+'">'+(playTimer===undefined?'▷ 播放年代':'暂停播放')+'</button>');
  el('play').onclick=()=>{if(playTimer!==undefined){stopPlay();render();return;}if(s.year>=2025)update({year:1970});playTimer=setInterval(()=>{if(s.year>=2025){stopPlay();render();}else update({year:s.year+1});},420);render();};
+ const pinned=s.pins.filter(id=>db.has(id));
+ el('detail').classList.toggle('comparison',pinned.length===2);document.querySelector('.workspace')!.classList.toggle('comparing',pinned.length===2);
+ if(chosen)el('detail').insertAdjacentHTML('afterbegin','<div class="pinBar"><button id="pinCurrent">'+(pinned.includes(chosen.id)?'取消固定':'固定对比')+' · '+html(chosen.zh)+'</button><small>'+pinned.length+' / 2</small></div>');
+ if(pinned.length){el('detail').insertAdjacentHTML('beforeend','<h4 class="sectionTitle">已固定的对比</h4><div class="compareGrid">'+pinned.map(id=>'<article><button data-unpin="'+html(id)+'" aria-label="移除 '+html(db.get(id)!.zh)+'">移除</button>'+card(db.get(id)!)+'</article>').join('')+'</div>');}
+ if(chosen)el('pinCurrent').onclick=()=>update({pins:pin(s.pins,chosen.id)});
  // view controls
 }
 el('branch').innerHTML='<option value="">全部分支</option>'+branches.map(b=>'<option>'+b+'</option>').join('');
@@ -63,7 +68,8 @@ el('search').oninput=e=>update({query:(e.target as HTMLInputElement).value});
 el('kind').onchange=e=>update({kind:(e.target as HTMLSelectElement).value});
 el('branch').onchange=e=>update({branch:(e.target as HTMLSelectElement).value});
 el('year').oninput=e=>update({year:Number((e.target as HTMLInputElement).value)});
-document.addEventListener('click',e=>{const depth=(e.target as Element).closest<HTMLElement>('[data-depth]');if(depth)update({depth:Number(depth.dataset.depth)});
+document.addEventListener('click',e=>{const unpin=(e.target as Element).closest<HTMLElement>('[data-unpin]');if(unpin)update({pins:s.pins.filter(id=>id!==unpin.dataset.unpin)});
+ const depth=(e.target as Element).closest<HTMLElement>('[data-depth]');if(depth)update({depth:Number(depth.dataset.depth)});
  const t=(e.target as Element).closest<HTMLElement>('[data-node],[data-view]');if(t?.dataset.node)update({selected:t.dataset.node});if(t?.dataset.view)update({view:t.dataset.view});});
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test((e.target as Element).tagName))return;if(e.key==='t')el('theme').click();if(e.key==='/'){e.preventDefault();el('search').focus();}if(['Enter',' '].includes(e.key)){const id=(e.target as HTMLElement).dataset?.node;if(id){e.preventDefault();update({selected:id});}}});
 window.addEventListener('hashchange',()=>{s=decode(location.hash);render();});

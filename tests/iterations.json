@@ -150,5 +150,24 @@
       "frames": 12,
       "browser_ms": 63
     }
+  },
+  {
+    "id": 8,
+    "title": "双节点固定与并排研究卡",
+    "status": "[KEPT]",
+    "metrics": {
+      "tests": 13,
+      "layout_ms": 5.79,
+      "render_ms": 30,
+      "overlaps": 0,
+      "clipped": 0,
+      "labelCount": 88,
+      "p99_ms": 0.1603,
+      "queries": 500,
+      "min_contrast": 5.56,
+      "clipping": 0,
+      "frames": 12,
+      "browser_ms": 102.6
+    }
   }
 ]
