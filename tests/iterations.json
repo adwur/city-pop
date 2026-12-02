@@ -226,5 +226,24 @@
       "frames": 12,
       "browser_ms": 79.7
     }
+  },
+  {
+    "id": 12,
+    "title": "键盘漫游与惯性缩放平移",
+    "status": "[KEPT]",
+    "metrics": {
+      "tests": 17,
+      "layout_ms": 5.25,
+      "render_ms": 36.96,
+      "overlaps": 0,
+      "clipped": 0,
+      "labelCount": 88,
+      "p99_ms": 0.1598,
+      "queries": 500,
+      "min_contrast": 5.56,
+      "clipping": 0,
+      "frames": 12,
+      "browser_ms": 48.5
+    }
   }
 ]

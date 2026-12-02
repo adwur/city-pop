@@ -1,3 +1,4 @@
+import {bindCamera,home,zoom,directional} from './camera';
 import {bindLasso} from './lasso';
 import {hubEdges,creditRoles,shortest} from './network';
 import {nodes as baseNodes,edges as baseEdges} from './data/catalog';
@@ -27,6 +28,7 @@ function card(n:AtlasNode){
  return '<p class="kicker">研究卡 · '+kindNames[n.kind]+'</p><h3>'+html(n.zh)+'</h3><p class="en">'+html(n.en)+'</p><p class="meta">'+n.year+' · '+html(n.branch)+' · '+confidence[n.confidence]+'</p><h4 class="sectionTitle">双轴读数</h4>'+gauge('洋乐 ↔ 邦乐',n.x)+gauge('夜间 ↔ 日间',n.y)+'<h4 class="sectionTitle">听感与归类</h4><p>'+html(n.musicology_note)+'</p>'+(n.kind==='album'?'<h4 class="sectionTitle">发行与回流</h4><p class="meta">发行当年 '+markets[n.commercial!]+' · 当代回流 '+markets[n.revival!]+'</p><p>'+html(n.market_note)+'</p>'+(n.market_source?'<a class="source" href="'+html(n.market_source)+'" target="_blank" rel="noreferrer">市场资料 ↗</a>':''):'')+'<a class="source" target="_blank" rel="noreferrer" href="'+html(n.source)+'">查阅资料 ↗</a>'+(works.length?'<h4 class="sectionTitle">作品与主艺人</h4><div class="chips">'+chips(works)+'</div>':'')+(credits.length?'<h4 class="sectionTitle">幕后与团员</h4><div class="chips">'+chips(credits)+'</div>':'');
 }
 function update(part:Partial<State>){s={...s,...part};history.replaceState(null,'',encode(s));render();}
+let camera=home(),cameraView=s.view;
 let pathDirected=false;
 let lassoOn=false,lassoIds:string[]=[];
 let playTimer:ReturnType<typeof setInterval>|undefined, lastYear=s.year;
@@ -74,6 +76,15 @@ function render(){
  el('saveNote').onclick=()=>{try{persist({...patch,notes:{...patch.notes,[s.selected]:el<HTMLTextAreaElement>('note').value}});patchMessage='笔记已保存';}catch(e){patchMessage=String(e);}el('noteStatus').textContent=patchMessage;};
  el('exportPatch').onclick=()=>download(new Blob([JSON.stringify(patch,null,2)],{type:'application/json'}),'lineage-patch.json');
  el('importPatch').onchange=async e=>{const file=(e.target as HTMLInputElement).files?.[0];if(!file)return;try{if(file.size>2_000_000)throw Error('文件过大');persist(JSON.parse(await file.text()));patchMessage='补丁已验证并保存';render();el<HTMLDetailsElement>('notebook').open=true;}catch(err){el('noteStatus').textContent=String(err);}};
+ if(cameraView!==s.view){camera=home();cameraView=s.view;}
+ const activeSvg=document.querySelector<SVGSVGElement>('#plot');
+ if(activeSvg){
+   const marks=Array.from(activeSvg.querySelectorAll<SVGGElement>('.mark'));marks.forEach((m,i)=>m.setAttribute('tabindex',m.dataset.node===s.selected||(!marks.some(v=>v.dataset.node===s.selected)&&i===0)?'0':'-1'));
+   bindCamera(activeSvg,camera,lassoOn&&s.view==='quadrant',c=>{camera=c;});
+   activeSvg.addEventListener('keydown',e=>{const d:Record<string,[number,number]>={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};const id=(e.target as SVGElement).dataset.node;if(!id||!d[e.key])return;e.preventDefault();
+     const pos=marks.map(m=>{const v=m.transform.baseVal.getItem(0).matrix;return {id:m.dataset.node!,x:v.e,y:v.f};});const next=directional(pos,id,...d[e.key]);marks.forEach(m=>m.setAttribute('tabindex',m.dataset.node===next?'0':'-1'));marks.find(m=>m.dataset.node===next)?.focus();});
+   el('chartTools').insertAdjacentHTML('beforeend','<button data-zoom="in" aria-label="放大图谱">＋</button><button data-zoom="out" aria-label="缩小图谱">−</button><button data-zoom="home">复位视野</button>');
+ }
  // view controls
 }
 el('branch').innerHTML='<option value="">全部分支</option>'+branches.map(b=>'<option>'+b+'</option>').join('');
@@ -84,10 +95,11 @@ el('search').oninput=e=>update({query:(e.target as HTMLInputElement).value});
 el('kind').onchange=e=>update({kind:(e.target as HTMLSelectElement).value});
 el('branch').onchange=e=>update({branch:(e.target as HTMLSelectElement).value});
 el('year').oninput=e=>update({year:Number((e.target as HTMLInputElement).value)});
-document.addEventListener('click',e=>{const picked=(e.target as Element).closest<HTMLElement>('[data-pin]');if(picked)update({pins:pin(s.pins,picked.dataset.pin!)});
+document.addEventListener('click',e=>{const zb=(e.target as Element).closest<HTMLElement>('[data-zoom]');if(zb){camera=zb.dataset.zoom==='home'?home():zoom(camera,zb.dataset.zoom==='in'?1.25:.8);render();el('chartTools').querySelector<HTMLButtonElement>('[data-zoom="'+zb.dataset.zoom+'"]')?.focus();}
+ const picked=(e.target as Element).closest<HTMLElement>('[data-pin]');if(picked)update({pins:pin(s.pins,picked.dataset.pin!)});
  const unpin=(e.target as Element).closest<HTMLElement>('[data-unpin]');if(unpin)update({pins:s.pins.filter(id=>id!==unpin.dataset.unpin)});
  const depth=(e.target as Element).closest<HTMLElement>('[data-depth]');if(depth)update({depth:Number(depth.dataset.depth)});
  const t=(e.target as Element).closest<HTMLElement>('[data-node],[data-view]');if(t?.dataset.node)update({selected:t.dataset.node});if(t?.dataset.view)update({view:t.dataset.view});});
-document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test((e.target as Element).tagName))return;if(e.key==='t')el('theme').click();if(e.key==='/'){e.preventDefault();el('search').focus();}if(['Enter',' '].includes(e.key)){const id=(e.target as HTMLElement).dataset?.node;if(id){e.preventDefault();update({selected:id});}}});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test((e.target as Element).tagName))return;if(e.key==='t')el('theme').click();if(e.key==='/'){e.preventDefault();el('search').focus();}if(['Enter',' '].includes(e.key)){const id=(e.target as HTMLElement).dataset?.node;if(id){e.preventDefault();update({selected:id});document.querySelector<SVGGElement>('.mark[data-node="'+CSS.escape(id)+'"]')?.focus();}}});
 window.addEventListener('hashchange',()=>{s=decode(location.hash);render();});
 render();

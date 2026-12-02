@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {zoom,home,directional} from '../src/camera.ts';test('缩放保持锚点、限幅；方向键优先相邻同向节点',()=>{const c=zoom(home(),2,300,77);assert.equal(c.x+300*c.scale,300);assert.equal(zoom(c,99).scale,4);assert.equal(zoom(c,.01).scale,.65);const items=[{id:'a',x:0,y:0},{id:'b',x:9,y:0},{id:'c',x:8,y:16}];assert.equal(directional(items,'a',1,0),'b');assert.equal(directional(items,'a',-1,0),'a');});
