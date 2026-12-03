@@ -1,3 +1,4 @@
+import {missingMarketNote} from './model';
 import type {AtlasNode, Confidence, Edge, Role} from './model';
 
 const archive = {
@@ -37,13 +38,13 @@ type ArtistRow = [
 ];
 const artistRows: ArtistRow[] = [
   ['hiroshi-sato','佐藤博','佐藤博','Hiroshi Sato',['Satō Hiroshi','佐藤 博'],1976,city,-65,-25,
-    '从 1976 年个人首作《Super Market》入图。到《Awakening》，佐藤把电钢琴、合成器与可编程鼓组合起来，键盘手也能独自搭建歌曲的节奏。',archive.sato],
+    '1976 年，佐藤发表个人首作《Super Market》。到《Awakening》，佐藤把电钢琴、合成器与可编程鼓组合起来，键盘手也能独自搭建歌曲的节奏。',archive.sato],
   ['kenji-omura','大村宪司','大村憲司','Kenji Ohmura',['Kenji Omura','Ōmura Kenji','大村憲司'],1978,fusion,-71,17,
-    '早年在赤い鳥弹吉他，随后兼做录音室演奏和编曲。以 1978 年个人唱片《Kenji Shock》入图，和他为南佳孝所写的编曲交叉阅读。',archive.ohmura],
+    '早年在赤い鳥弹吉他，随后兼做录音室演奏和编曲。他在 1978 年发表个人唱片《Kenji Shock》，也曾为南佳孝编曲。',archive.ohmura],
   ['naoya-matsuoka','松冈直也','松岡直也','Naoya Matsuoka',['Matsuoka Naoya','松岡直也'],1977,fusion,-74,58,
-    '经纪公司目录可追到 1977 年的《Joyful Feet》。他的钢琴与键盘旋律常由康加鼓和天巴鼓托住，在这里沿拉丁合奏和海边配乐两条线阅读。',archive.matsuoka],
+    '松冈在 1977 年发表《Joyful Feet》。他的作品既有拉丁合奏，也有海边配乐，钢琴与键盘旋律常由康加鼓和天巴鼓托住。',archive.matsuoka],
   ['naoya-matsuoka-wesing','松冈直也与 Wesing','松岡直也＆ウィシング','Naoya Matsuoka & Wesing',['Wesing','Wishing','松岡直也＆ウィシング'],1979,fusion,-77,60,
-    '1979 年以《The Wind Whispers》进入唱片目录。团名保留在《九月の風》的封面署名中，方便沿着松冈的曲子追到不同阶段的合奏。',archive.matsuoka],
+    '松冈直也领衔 Wesing，于 1979 年发表《The Wind Whispers》。1982 年的精选《九月の風》仍以乐队署名，收录的旋律均由松冈创作。',archive.matsuoka],
   ['fujimaru-yoshino','芳野藤丸','芳野藤丸','Fujimaru Yoshino',['Yoshino Fujimal','Yoshino Fujimaru'],1975,city,-63,-12,
     '1975 年以藤丸乐队出道，随后带领 SHŌGUN，再与松下诚等人组成 AB’s。吉他的节奏切分穿过电视配乐、个人 AOR 唱片与双吉他乐队。',archive.fujimaruBio],
   ['shogun','SHŌGUN','SHŌGUN','SHŌGUN',['Shogun','ショーグン','将军乐队'],1979,city,-66,-14,
@@ -55,13 +56,13 @@ const artistRows: ArtistRow[] = [
   ['yoshitaka-minami','南佳孝','南佳孝','Yoshitaka Minami',['Minami Yoshitaka','南 佳孝'],1973,city,-35,-35,
     '1973 年以《摩天楼のヒロイン》出道。沙哑的人声与自己写的旋律是主线，同一批都市题材作品则可请坂本龙一、大村宪司等人分别编曲。',archive.minamiBio],
   ['junichi-inagaki','稻垣润一','稲垣潤一','Junichi Inagaki',["Jun'ichi Inagaki",'稻垣潤一','稲垣潤一'],1982,pop,18,-34,
-    '从驻场打鼓、演唱转入唱片业，1982 年推出《雨のリグレット》。其专辑可逐曲查看词、曲、编人员，适合理解歌手如何塑造他人创作的歌曲。',archive.inagaki],
+    '从驻场打鼓、演唱转入唱片业，1982 年推出《雨のリグレット》。次年的《Shylights》收录他演唱的《ドラマティック・レイン》和《風のアフロディーテ》，两首分别由船山基纪和井上鉴编曲。',archive.inagaki],
   ['akira-inoue','井上鉴','井上鑑','Akira Inoue',['井上鑑','Inoue Akira','井上鉴'],1981,city,-51,-24,
-    '以 1981 年《ルビーの指環》编曲署名入图，随后为稻垣润一写编曲，还在《Seaside Lovers》三人合作企划中拿出自己的器乐作品。',archive.arrangerAward],
+    '1981 年为《ルビーの指環》编曲，随后为稻垣润一写编曲，还在《Seaside Lovers》三人合作企划中拿出自己的器乐作品。',archive.arrangerAward],
   ['keisuke-yamamoto','山本圭右','山本圭右','Keisuke Yamamoto',['山本耕右','Yamamoto Keisuke'],1981,coast,-58,72,
     '从乐队前身 SKUNK 到 PIPER，山本担任吉他手并写曲。他在再版文字中讲述三人阵容如何用节奏机、合唱与夏日题材建立唱片的声音。',archive.piperNotes],
   ['the-square','THE SQUARE','ザ・スクェア','THE SQUARE',['T-SQUARE','Tスクエア','ザ・スクエア'],1978,fusion,-79,29,
-    '依乐队年表从 1978 年首张唱片入图。《Truth》发行时仍叫 THE SQUARE，图中并收今天的名字 T-SQUARE，便于检索吉他与电吹管合奏的脉络。',archive.square],
+    '乐队于 1978 年发行首张唱片。1987 年《Truth》仍以 THE SQUARE 署名，安藤正容的电吉他与伊東たけし的萨克斯风、电吹管共同领奏。乐队后来改名为 T-SQUARE。',archive.square],
   ['sadao-watanabe','渡边贞夫','渡辺貞夫','Sadao Watanabe',['ナベサダ','渡邊貞夫','渡边贞夫','Watanabe Sadao'],1961,fusion,-89,31,
     '以 1961 年第一张领衔专辑为起点。《California Shower》代表他的洛杉矶合作时期，也给海岸流行旁边提供一个萨克斯风领奏的爵士参照。',archive.watanabeBio]
 ];
@@ -77,7 +78,7 @@ const albumRows: AlbumRow[] = [
   ['awakening',['hiroshi-sato'],'Awakening','アウェイクニング','Awakening',1982,city,-76,-34,'consensus',['觉醒','目覚め','Awakening Special Edition'],
     '1982 年原作。《Say Goodbye》让带有呼吸感的电钢琴和声贴着鼓机行进。佐藤在访谈里解释了 Linn LM-1、Prophet-5 与人声编码器的分工，山下达郎在此曲弹吉他。',archive.awakening],
   ['orient',['hiroshi-sato'],'Orient','オリエント','Orient',1979,fusion,-68,18,'debatable',['东方','Orient Hiroshi Sato'],
-    '1979 年 Kitty 原版。从《カリンバナイト》的器乐开场到井上阳水作词的《月の子の名はレオ》，键盘写作和唱段交替。可沿融合乐与都会流行两侧理解这张唱片。',archive.sato],
+    '1979 年 Kitty 原版。从《カリンバナイト》的器乐开场到井上阳水作词的《月の子の名はレオ》，键盘写作和唱段交替。这种交替让唱片兼有融合乐和都会流行的听感。',archive.sato],
   ['kenji-shock',['kenji-omura'],'Kenji Shock','KENJI SHOCK','Kenji Shock',1978,fusion,-80,24,'debatable',['ケンジ・ショック','Kenji Shock!'],
     '1978 年 Alfa 原版。吉他手自己的唱片由《Left-Handed Woman》《Boston Flight》等曲展开，把常在别人的歌曲里做伴奏的电吉他推到前方。',archive.ohmura],
   ['spring-is-nearly-here',['kenji-omura'],'春意渐浓','春がいっぱい','Spring Is Nearly Here',1981,fusion,-60,24,'debatable',['春がいっぱい','Haru ga Ippai'],
@@ -87,7 +88,7 @@ const albumRows: AlbumRow[] = [
   ['lagoon',['suzuki'],'Lagoon','LAGOON','Lagoon',1976,coast,-58,56,'consensus',['ラグーン','潟湖'],
     '日本音乐制作者联盟目录将原版记为 1976 年 12 月 5 日。《Tokyo・ハーバー・ライン》由松本隆填词，《Hawaiian》和《Almería》则以器乐写旅行场景。',archive.lagoon],
   ['september-wind',['naoya-matsuoka-wesing'],'九月的风','九月の風～通り過ぎた夏～','The September Wind',1982,fusion,-77,59,'consensus',['九月の風','The September Wind (You’re Romantic)','Kugatsu no Kaze'],
-    '1982 年原发精选，2003 年再版。把标题曲与《Mistica Latina》《A Memory of Majorca》并置，可以沿松冈的旋律回听 Wesing 的海岸和拉丁两种题材。',archive.matsuoka],
+    '1982 年原发精选，2003 年再版。标题曲与《Mistica Latina》《A Memory of Majorca》并置，松冈的旋律贯穿 Wesing 的海岸和拉丁两种题材。',archive.matsuoka],
   ['farewell-to-the-seashore',['naoya-matsuoka'],'午后的水平线','午後の水平線','A Farewell to the Seashore',1983,fusion,-77,73,'consensus',['午後の水平線','Gogo no Suiheisen'],
     '1983 年发行，2002 年再版。《Sunspot Dance》和《Evening Calm》一动一静。演奏名单列有康加鼓、天巴鼓、钢琴与多台合成器，足以看出海滨题材背后的合奏规模。',archive.matsuoka],
   ['yoshino-fujimal',['fujimaru-yoshino'],'Yoshino Fujimal','YOSHINO FUJIMAL','Yoshino Fujimal',1982,city,-60,-36,'consensus',['芳野藤丸','フジマル','Yoshino Fujimaru'],
@@ -105,7 +106,7 @@ const albumRows: AlbumRow[] = [
   ['246-3am',['junichi-inagaki'],'246:3AM','246:3AM','246:3AM',1982,pop,8,-43,'consensus',['246：3AM','246 3AM','雨のリグレット'],
     '1982 年 7 月东芝 EMI 原版。《ジンで朝まで》和标题曲都由井上鉴编曲，夜间公路与酒吧构成听觉场景；歌手的唱腔把几位作曲人的作品连成一辑。',archive.inagaki],
   ['shylights',['junichi-inagaki'],'Shylights','SHYLIGHTS','Shylights',1983,pop,18,-42,'consensus',['シャイライツ','ドラマティック・レイン'],
-    '1983 年原发。以《ドラマティック・レイン》为入口，可对照船山基纪的编曲与井上鉴处理的《風のアフロディーテ》。歌谣副歌和 AOR 伴奏在这里相遇。',archive.inagaki],
+    '《ドラマティック・レイン》由船山基纪编曲，同碟的《風のアフロディーテ》由井上鉴编曲。歌谣式副歌底下是 AOR 伴奏。',archive.inagaki],
   ['piper-summer-breeze',['piper'],'Summer Breeze','SUMMER BREEZE','Summer Breeze',1983,coast,-67,82,'consensus',['サマー・ブリーズ','Summer Breeze PIPER'],
     'PIPER 1983 年唱片。山本圭右写下同名曲；他的再版回忆说，三人编制以节奏机扩大了录音室的可能。合唱、律动吉他与夏日标题成为这一阶段的线索。',archive.piper],
   ['sunshine-kiz',['piper'],'Sunshine Kiz','SUNSHINE KIZ','Sunshine Kiz',1984,coast,-60,83,'consensus',['SUNSHINE KIDS','サンシャイン・キッズ','Sunshine Kids'],
@@ -119,14 +120,14 @@ const albumRows: AlbumRow[] = [
   ['shogun-debut',['shogun'],'SHŌGUN 同名首作','SHŌGUN','SHŌGUN',1979,city,-67,8,'consensus',['SHOGUN','ショーグン','俺たちは天使だ!'],
     '1979 年原发。芳野藤丸的乐队从电视剧《俺たちは天使だ！》配乐转向同名首张唱片，让电视音乐与录音室乐手主导的流行歌在同一时期相遇。',archive.shogun],
   ['truth',['the-square'],'Truth','TRUTH','Truth',1987,fusion,-81,37,'debatable',['トゥルース','Truth T-SQUARE'],
-    '1987 年以 THE SQUARE 名义发表。伊東たけし的萨克斯风、电吹管和安藤正容的电吉他共同领奏。这张融合乐唱片提供邻近参照，可与同年代人声主导的歌谣对照。',archive.square],
+    '1987 年以 THE SQUARE 名义发表。伊東たけし的萨克斯风、电吹管和安藤正容的电吉他共同领奏这张融合乐唱片。',archive.square],
   ['california-shower',['sadao-watanabe'],'California Shower','カリフォルニア・シャワー','California Shower',1978,fusion,-89,54,'debatable',['California Shower Sadao Watanabe','加州阵雨'],
     '1978 年 3 月在洛杉矶录音，5 月原发。渡边贞夫的萨克斯风与长笛居前，Dave Grusin、Lee Ritenour、Chuck Rainey 和 Harvey Mason 分别负责键盘、吉他、贝斯和鼓。',archive.california]
 ];
 const albums: AtlasNode[] = albumRows.map(([id,,zh,ja,en,year,branch,x,y,confidence,aliases,musicology_note,source]) => ({
   id,kind:'album',zh,ja,en,aliases,year,branch,x,y,confidence,musicology_note,source,
   commercial:'unknown',revival:'unknown',
-  market_note:'该条目有可核对的唱片发行记录，日本首发专辑商业表现与当代再发现规模尚缺可比数据。'
+  market_note:missingMarketNote
 }));
 export const studioNodes: AtlasNode[] = [...artists,...albums];
 
@@ -202,7 +203,7 @@ const styleRows: [genre:string, album:string, year:number, note:string, source:s
   ['g-fusion','california-shower',1978,'洛杉矶的电声节奏组围绕萨克斯风和长笛展开，可由融合爵士的编制读这张唱片。',archive.california],
   ['g-fusion','truth',1987,'萨克斯风、电吹管和电吉他轮流突出主体旋律，提供日本器乐融合乐的听音参照。',archive.square],
   ['g-fusion','farewell-to-the-seashore',1983,'专辑人员表并列拉丁打击乐、电声键盘与弦乐，在融合乐路径上可听海滨意象如何产生。',archive.matsuoka],
-  ['g-fusion','kenji-shock',1978,'《Left-Handed Woman》和《Boston Flight》把电吉他置于曲子前景。从器乐融合乐理解这一张，是本图的听音判断。',archive.ohmura],
+  ['g-fusion','kenji-shock',1978,'《Left-Handed Woman》和《Boston Flight》把电吉他置于曲子前景。这两首的吉他写法带有器乐融合乐的色彩。',archive.ohmura],
   ['g-synth','awakening',1982,'佐藤访谈拆解《Say Goodbye》的鼓机、电钢琴与合成器，提供与合成器流行比较的具体录音线索。',archive.satoInterview],
   ['g-aor','piper-summer-breeze',1983,'厂牌记录三人以鼓机、吉他、贝斯和键盘制作度假流行，可和西海岸 AOR 的柔和人声与精细节拍并听。',archive.piperNotes]
 ];

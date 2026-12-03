@@ -1,3 +1,4 @@
+import {missingMarketNote} from './model';
 import type {AtlasNode, Confidence, Edge, Role} from './model';
 
 // The dates refer to original Japanese albums. English renderings and Chinese
@@ -26,7 +27,6 @@ const archive = {
   shambara: 'https://citypop.onvinyl.jp/item/prot7125/'
 };
 const U = '都会与律动', P = '歌谣与主流', C = '海岸与度假', J = '融合与器乐';
-const noMarket = '尚无范围可比的日本首发商绩和当代海外专辑受众数据，两项暂缺。';
 
 type PersonRow = [
   id: string, zh: string, ja: string, en: string, year: number, branch: string,
@@ -37,13 +37,13 @@ const artists: PersonRow[] = [
   ['yasuha','泰叶','泰葉','Yasuha',1981,P,12,-35,['泰葉','海老名泰葉','Yasuha Ebina'],
     '首作的旋律全部出自本人。《Fly-day Chinatown》的利落切分与歌谣副歌结合，而《Remember Summertime》又把节奏放缓。',archive.transit],
   ['rajie','拉姬','ラジ','Rajie',1977,U,-47,-19,['ラジー','Raji','Rajie'],
-    '以《Heart to Heart》《Love Heart》入图。她轻声唱过波萨风的作品，也和南佳孝对唱；靠后的放克、迪斯科律动让位置略偏夜间。',archive.rajie],
+    '她发表过《Heart to Heart》《Love Heart》，轻声唱过波萨风的作品，也和南佳孝对唱。后来作品里的放克、迪斯科律动更有夜间气息。',archive.rajie],
   ['hitomi-tohyama','当山瞳','当山ひとみ','Hitomi Tohyama',1981,U,-68,-55,['Penny','ペニー','Hitomi Toyama','當山瞳'],
-    '首作以 Penny 的昵称入题，本图以《Next Door》和《Sexy Robot》为重心。短促的节奏与舒展的人声在美国舞曲、灵魂乐和日本流行之间往返。',archive.tohyama],
+    '首作以她的昵称 Penny 入题。《Next Door》和《Sexy Robot》以短促的节奏衬托舒展的人声，兼有美国舞曲、灵魂乐和日本流行的色彩。',archive.tohyama],
   ['tomoko-soryo','惣领智子','惣領智子','Tomoko Soryo',1976,U,-24,-38,['惣領智子','総領智子','Tomoko Sōryō','ソウリョウ トモコ'],
-    '1976 年开启个人唱片活动。早期木吉他的亲近感，在第二作换成电声、铜管和弦乐；坐标取中间位置便于比较两个阶段。',archive.soryo],
+    '1976 年开启个人唱片活动。早期作品里亲切的木吉他声，到了第二张专辑换成电声、铜管和弦乐。',archive.soryo],
   ['minoya-central-station','美乃家中央车站','美乃家セントラル・ステイション','Minoya Central Station',1977,U,-60,-35,['Minoya Central Station','美乃家セントラルステーション','Minoya Central Station Band'],
-    '采用与大桥纯子共同署名《Rainbow》的年份入谱。舞台合奏把灵魂唱腔托在紧凑的节奏上；《沙浪梦》的旅行意象则把气氛推向白天。',archive.ohashi],
+    '乐团与大桥纯子共同署名《Rainbow》。舞台合奏把灵魂唱腔托在紧凑的节奏上；《沙浪梦》的旅行意象则把气氛推向白天。',archive.ohashi],
   ['shambara','香巴拉','シャンバラ','Shambara',1989,J,-60,-25,['SHAMBARA','シャンバラ','Shambala'],
     '秋元薰与国分友里惠的双主唱同原 Casiopea 乐手搭档。唱段间的器乐回应延伸了融合乐的合作网络，整张唱片仍以歌曲为中心。',archive.shambara]
 ];
@@ -64,7 +64,7 @@ const albums: AlbumRow[] = [
   ['monsters-in-town','yoshida-minako',1981,'城里的怪物','MONSTERS IN TOWN','Monsters in Town',U,-77,-71,archive.alfa,['モンスター・イン・タウン','Town','Black Eye Lady','Monster Stomp'],
     '《Monster Stomp》把强拍与铜管推到台前，《Lovin’ You》把声部收回慢板；这里的都会感来自舞池律动与内向段落的并置。'],
   ['lightn-up','yoshida-minako',1982,'亮起来','LIGHT’N UP',"Light'n Up",U,-78,-38,archive.alfa,["LIGHT'N UP",'ライトゥン・アップ','頬に夜の灯','Morning Prayer'],
-    '主打曲以铜管与切分制造推力，《頬に夜の灯》让节奏和声放慢。沿美式灵魂乐一侧入图，昼夜位置取两首代表曲之间。'],
+    '主打曲以铜管与切分制造推力，《頬に夜の灯》让节奏和声放慢。两首都带有美式灵魂乐的色彩，明暗气氛各异。'],
   ['crystal-city','junko-ohashi',1977,'水晶都市','CRYSTAL CITY','Crystal City',U,-53,-43,archive.crystal,['クリスタル・シティー','夜のハイウェイ','Funky Little Queenie'],
     '《Funky Little Queenie》强调乐队的切分推力，《夜のハイウェイ》转入夜车场景；大桥饱满的唱法与合奏一样占据前景。'],
   ['shalom','junko-ohashi',1978,'沙浪梦','沙浪夢 SHALOM','Shalom',C,-53,54,archive.shalom,['沙浪夢','Soul Train まっしぐら','サンバ・デ・カランコ','Spanish Wind'],
@@ -102,7 +102,7 @@ const albums: AlbumRow[] = [
   ['soryo-city-lights','tomoko-soryo',1977,'月下城灯','City Lights by the Moonlight','City Lights by the Moonlight',U,-40,-73,archive.cityLights,['シティ・ライツ・バイ・ザ・ムーンライト','City Lights by the Moonlight','信号機','ウイスキー・ララバイ'],
     '信号灯、夜色与威士忌构成这张唱片的近景。惣领的克制音色在铜管、弦乐与电声之间穿行，把日语情绪放进都会编配。'],
   ['soryo-its-about-time','tomoko-soryo',1981,'时候到了','IT’S ABOUT TIME',"It's About Time",U,-51,-50,archive.aboutTime,["IT'S ABOUT TIME",'Penthouse Cocktail','惣領智子'],
-    '结束 Tinna 阶段后的个人录音，以《Penthouse Cocktail》的室内场景与留白人声入谱。复刻盘附录的同年单曲独立于原版九曲。'],
+    '这是惣领结束 Tinna 阶段后的个人录音。《Penthouse Cocktail》用留有空隙的人声勾勒室内场景。复刻盘附录的同年单曲独立于原版九曲。'],
   ['soryo-momentary','tomoko-soryo',1989,'片刻','モーメンタリー','Momentary',P,16,-12,archive.soryo,['MOMENTARY','モーメンタリー','翼'],
     '惣领重新以个人作者身份主导旋律，日本语歌词也多出自本人。与早期夜景名作并排，重心已从声响布景移向歌者自己的叙事。'],
   ['shambara-debut','shambara',1989,'香巴拉同名作','SHAMBARA','Shambara',J,-61,-28,archive.shambara,['シャンバラ','Solid Dance',"Can't Stop My Love",'恋の瞬間'],
@@ -111,14 +111,14 @@ const albums: AlbumRow[] = [
 
 const people: AtlasNode[] = artists.map(([id,zh,ja,en,year,branch,x,y,aliases,note,source]) =>
   ({id,kind:'artist',zh,ja,en,year,branch,x,y,aliases,confidence:'consensus',musicology_note:note,source}));
-const discs: AtlasNode[] = albums.map(([id,,year,zh,ja,en,branch,x,y,source,aliases,note,confidence='consensus',market=noMarket]) =>
+const discs: AtlasNode[] = albums.map(([id,,year,zh,ja,en,branch,x,y,source,aliases,note,confidence='consensus',market=missingMarketNote]) =>
   ({id,kind:'album',zh,ja,en,year,branch,x,y,aliases,confidence,musicology_note:note,source,
     commercial:'unknown',revival:'unknown',market_note:market}));
 export const womenNodes: AtlasNode[] = [...people, ...discs];
 
 const primaries: Edge[] = albums.map(([id,artist,year,zh,,,,,,source]) =>
   ({from:artist,to:id,role:'artist',year,weight:1,confidence:'verified',source,
-    musicology_note:'原版专辑《'+zh+'》的主艺人署名；年份取初版发行年。'}));
+    musicology_note:'原版专辑《'+zh+'》的主艺人署名。'}));
 
 type LinkRow = [from:string,to:string,role:Role,year:number,weight:number,note:string,source:string];
 const links: LinkRow[] = [
@@ -150,7 +150,7 @@ const links: LinkRow[] = [
   ['takahashi','rajie-quatre','drums',1979,.94,'第三作再版明确列出高桥幸宏的鼓演奏。',archive.rajie],
   ['sakamoto','rajie-quatre','production',1979,.95,'坂本龙一的署名为声音制作，与高桥幸宏的制作角色并列。',archive.rajie],
   ['tomoko-soryo','soryo-momentary','composition',1989,.95,'STEPS 的回顾记惣领智子为本盘九首曲目作曲。',archive.soryo],
-  ['tomoko-soryo','soryo-momentary','lyrics',1989,.93,'除英文词曲外的歌词由惣领智子创作；此边记录日语作词部分。',archive.soryo],
+  ['tomoko-soryo','soryo-momentary','lyrics',1989,.93,'惣领智子为这张唱片的日语歌曲作词。',archive.soryo],
   ['kaoru-akimoto','shambara','member',1989,.98,'秋元薰与国分友里惠作为该团双主唱录制首作。',archive.shambara],
   ['yuri-kokubu','shambara','member',1989,.98,'国分友里惠与秋元薰为 1989 年发行团体首作的两位歌手。',archive.shambara],
   ['sakurai','shambara','member',1989,.98,'樱井哲夫与神保彰组团，将 Casiopea 的乐手协作延伸到双主唱歌曲。',archive.shambara]

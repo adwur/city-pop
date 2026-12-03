@@ -22,28 +22,23 @@
         <span class="sleeve-caption"><span class="sleeve-record" lang="en">Reflections</span><span class="sleeve-credit">寺尾聪 <time>1981</time></span><span class="sleeve-arrow" aria-hidden="true">↗</span></span>
       </button>
     </div>
-    <div class="coverFoot">
-      <p>《Sparkle》的切分吉他与《ルビーの指環》的贝斯线，是这张听感地图的两个起点。</p>
-      <div class="coverActions"><button id="startGuide" class="primary">进入听感地图 <span aria-hidden="true">↓</span></button><button class="directoryJump" id="directoryJump">浏览选集曲目 <span aria-hidden="true">↘</span></button></div>
-    </div>
   </section>
-  <nav id="views" aria-label="图谱视图"></nav>
+  <div class="atlasNav"><nav id="views" aria-label="图谱视图"></nav><button class="directoryJump" id="directoryJump">选集曲目<span aria-hidden="true"> ↘</span></button></div>
   <section id="explorer" aria-label="音乐研究图谱">
     <div class="workspace">
       <section class="canvasCard" aria-labelledby="viewTitle">
         <div class="chartHead">
           <div class="scopeRow"><h2 id="viewTitle" tabindex="-1"></h2><div class="scopeSwitch" role="group" aria-label="选择图谱范围"><button id="scopeGuide">入门精选</button><button id="scopeAll">全部档案</button></div><span id="count"></span></div>
-          <p id="readHelp"></p>
           <div class="disclosures"><details id="filtersPanel"><summary>筛选 <span id="filterTotal"></span></summary><section class="filters" aria-label="图谱筛选">
-            <label>节点类型 <select id="kind"><option value="">全部节点</option><option value="artist">艺人 / 幕后</option><option value="album">专辑</option><option value="genre">流派 / 根源</option><option value="event">传播事件</option></select></label>
+            <label>档案类型 <select id="kind"><option value="">全部类型</option><option value="artist">艺人 / 幕后</option><option value="album">专辑</option><option value="genre">流派 / 根源</option><option value="event">传播事件</option></select></label>
             <label>音乐分支 <select id="branch"></select></label><label class="year">截至 <output id="yearOut"></output><input type="range" id="year" min="1970" max="2025" aria-label="年份上限"></label>
             <div id="filterExtra"></div><button id="clear">清除筛选</button>
           </section></details><details id="toolsPanel"><summary>图表工具</summary><div id="chartTools" class="tools"></div><p id="caption" class="caption"></p></details></div>
         </div>
         <div id="canvas"></div>
-        <details id="missingMarket" class="sheet" hidden><summary></summary><p>点击唱片可查看已找到的资料和缺测原因。</p><div class="chips"></div></details>
+        <details id="missingMarket" class="sheet" hidden><summary></summary><div class="chips"></div></details>
         <div id="legend" class="legend" aria-label="图例"></div>
-        <div id="choiceBox" class="choiceBox"><span id="choiceTitle"></span><div id="guideChoices" class="guideChoices"></div></div>
+        <div id="choiceBox" class="choiceBox"><div id="guideChoices" class="guideChoices"></div></div>
       </section>
       <aside id="detail" aria-label="所选音乐档案" tabindex="-1"></aside>
     </div>
@@ -51,12 +46,13 @@
     <div id="extra"></div>
   </section>
   <details id="researchDirectory" class="sheet research">
-    <summary>研究范围与选集曲目 <span id="editionTotal"></span></summary>
+    <summary>选集曲目 <span id="editionTotal"></span></summary>
+    <label class="visually-hidden" for="trackSearch">搜索选集、歌名或艺人</label><input id="trackSearch" type="search" placeholder="搜索选集、歌名或艺人"><p id="trackStatus" role="status"></p><div id="editionList"></div>
+  </details>
+  <details class="sheet research coverage"><summary>收录范围</summary>
     <p id="researchCoverage"></p>
-    <p>唱片标注原版发行年，事件标注发生年。民谣、融合爵士、涩谷系与海外作品按历史关联收录。听感坐标是编者对音乐的解读。</p>
-    <p>选集按原曲序排列，年份标注选集发行年。可以查日本的 CITY MUSIC TOKYO，也可以查美国与法国厂牌的选编。《Tanamur City》收录印尼本地作品。点曲目旁的姓名可查艺人档案。</p>
-    <label for="trackSearch">在选集里找歌或艺人</label><input id="trackSearch" type="search" placeholder="例如 Blind Curve、村田有美、Pacific Breeze"><p id="trackStatus" role="status"></p><div id="editionList"></div>
-    <p>关于 City Pop 在不同时期的命名与再评价，可参阅 <a href="https://ir.library.osaka-u.ac.jp/repo/ouka/all/98477/" target="_blank" rel="noreferrer">大阪大学学术库的类型史讨论</a>。</p>
+    <p>民谣、融合爵士、涩谷系与海外作品按历史关联收录。《Tanamur City》收录印尼本地作品。选集按原曲序排列，年份为选集发行年。</p>
+    <p><a href="https://ir.library.osaka-u.ac.jp/repo/ouka/all/98477/" target="_blank" rel="noreferrer">City Pop 的命名与再评价（大阪大学学术库） ↗</a></p>
   </details>
   <footer><span>City Pop &amp; AOR Lineage Atlas</span><span id="stats"></span><span class="photoCredit">腰越海岸摄影 <a href="https://commons.wikimedia.org/wiki/File:Kamakura_Enoshima_20151124.jpg" target="_blank" rel="noreferrer">Antilovsky</a> · 日本桥昭和通摄影 <a href="https://commons.wikimedia.org/wiki/File:Traffic_in_Nihonbashi_at_Night.jpg" target="_blank" rel="noreferrer">Insightwm</a> · 两图均经裁切与缩放，采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> 许可</span></footer>
 </main>

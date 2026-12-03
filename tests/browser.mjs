@@ -98,16 +98,18 @@ async function checkReaderLayout(width) {
       && evidence.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
   })()`),'长署名列表应可滚到末条并访问每条出处 '+width);
   await clickVisible('#recordReader [data-section=sources]');
-  assert.ok(await js("document.querySelector('#recordReader .reader-content h3').textContent.includes('出处') && document.querySelector('#recordReader .reader-content a').checkVisibility()"),'阅读器可直接切换到资料出处 '+width);
+  assert.ok(await js("document.querySelector('#recordReader [data-section=sources]').getAttribute('aria-pressed')==='true' && document.querySelector('#recordReader .reader-content a').checkVisibility()"),'阅读器可直接切换到资料出处 '+width);
   await closeReader(trigger,true);
   await clickVisible('#pinCurrent');
+  sameGeometry(before.graph,(await readerLayout()).graph,'固定第一项不应挤占地图 '+width);
   await typeSearch('#search','林哲司');
   await clickVisible('#searchMatches [data-hit=hayashi]');
+  const beforeSecondPin=await readerLayout();
   await clickVisible('#pinCurrent');
   const paired=await readerLayout();
   assert.ok(paired.desk && paired.first && paired.second,'应显示两个固定对象 '+width);
   assert.ok(paired.desk.top>=paired.workspace.bottom-1 && Math.abs(paired.desk.width-paired.workspace.width)<=2,'比较台应位于图谱下方并使用整行 '+width);
-  assert.ok(Math.abs(before.graph.width-paired.graph.width)<=1 && Math.abs(before.graph.height-paired.graph.height)<=1,'对比不能挤占地图 '+width);
+  sameGeometry(beforeSecondPin.graph,paired.graph,'固定第二项不应挤占地图 '+width);
   assert.ok(paired.fitsWidth,'比较台横向溢出 '+width);
   if(width===390) {
     assert.ok(paired.second.top>=paired.first.bottom-1 && paired.first.width>paired.desk.width*.8,'手机应以单栏阅读完整比较档案');
@@ -142,12 +144,27 @@ try{
  for(const width of [1440,1024,390,320]) {
    await send('Emulation.setDeviceMetricsOverride',{width,height:width>=1024?900:844,deviceScaleFactor:1,mobile:false},session);
    assert.ok(await js('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1'),'双封面横向溢出 '+width);
+   if(width===320) {
+     const navFits=await js(`(() => {
+       const buttons=[...document.querySelectorAll('#views [data-view]'),document.getElementById('directoryJump')];
+       const boxes=buttons.map(b=>b.getBoundingClientRect());
+       return boxes.length===5 && buttons.every(b=>b.checkVisibility()) &&
+         Math.max(...boxes.map(b=>b.top)) < Math.min(...boxes.map(b=>b.bottom)) &&
+         boxes.every((b,i)=>b.left>=0 && b.right<=innerWidth && (!i||b.left>=boxes[i-1].right-1));
+     })()`);
+     assert.ok(navFits,'320px 的四个视图与选集入口须在一行内完整显示');
+   }
    await checkCoverLinks();
  }
  await send('Emulation.clearDeviceMetricsOverride',{},session);
- await clickVisible('#startGuide');
- const openGuideQuestion=await js("document.querySelector('#viewTitle').textContent.trim()");
- assert.ok(openGuideQuestion.length>3);
+ await clickVisible('#scopeAll');
+ await clickVisible('nav [data-view=graph]');
+ await clickVisible('nav [data-view=quadrant]');
+ assert.ok(await js("document.querySelector('nav [data-view=quadrant]')===document.activeElement && document.activeElement.getAttribute('aria-pressed')==='true'"),'视图导航支持聚焦并选中听感地图');
+ await clickVisible('#scopeGuide');
+ assert.ok(await js("document.activeElement.id==='scopeGuide' && document.querySelector('#scopeGuide').getAttribute('aria-pressed')==='true' && document.querySelectorAll('#plot .mark').length===6 && /for you/i.test(document.querySelector('#detail .record-header h3').textContent)"),'从全库回到精选应加载六张唱片并选中 For You');
+ const guideHeading=await js("document.querySelector('#viewTitle').textContent.trim()");
+ assert.ok(guideHeading,'精选图谱有可读标题');
  const altId=await js("Array.from(document.querySelectorAll('.guideChoices [data-node]')).find(b=>b.dataset.node!=='for-you').dataset.node");
  await clickVisible('.guideChoices [data-node="'+altId+'"]');
  assert.equal(await js("new URLSearchParams(location.hash.slice(1)).get('selected')"),altId,'点名字与点图形对应同一档案');
@@ -158,16 +175,18 @@ try{
  assert.ok(await js("document.querySelector('#exportSvg').checkVisibility()"),'展开图表工具可导出');
  await clickVisible('#toolsPanel > summary');
  const guidedViews=await js(`(()=>{
-   const questions=[];
+   const headings=[];
    for (const id of ['graph','timeline','matrix','quadrant']) {
      document.querySelector('nav [data-view="'+id+'"]').click();
+     const oldHelp=document.getElementById('readHelp');
+     if(oldHelp?.checkVisibility() && oldHelp.textContent.trim()) throw Error('精选视图仍重复显示读图说明 '+id);
      const count=document.querySelectorAll('.mark').length;
      if(count<2||count>=100)throw Error('精选样本规模异常 '+id);
-     questions.push(document.querySelector('#viewTitle').textContent.trim());
+     headings.push(document.querySelector('#viewTitle').textContent.trim());
    }
-   return new Set(questions).size;
+   return new Set(headings).size;
  })()`);
- assert.equal(guidedViews,4,'四种视图分别给出具体读图问题');
+ assert.equal(guidedViews,4,'四个精选视图各有可区分的标题');
  await js("document.querySelector('#search').value='Terao';document.querySelector('#search').dispatchEvent(new Event('input',{bubbles:true}))");
  assert.ok(await js("new URLSearchParams(location.hash.slice(1)).get('scope')==='all'&&document.querySelectorAll('.mark').length>0"),'检索可进入全库');
  await js("document.querySelector('#clear').click()");
@@ -197,7 +216,11 @@ try{
  assert.ok(await js("document.querySelector('#editionList .edition').open && !document.querySelector('#editionList .edition-preview').checkVisibility() && document.querySelector('#editionList .edition li:first-child strong').checkVisibility() && document.querySelector('#editionList .edition li:first-child strong').textContent==='I Say Who'"),'展开 Pacific Breeze 后应显示原曲目，并隐藏重复的首曲预览');
  await clickVisible(firstEdition+' > summary');
  assert.ok(await js("document.querySelector('#editionList .edition-preview').checkVisibility() && !document.querySelector('#editionList .edition').open"),'收起选集后应恢复首曲预览');
+ assert.equal(await js("document.getElementById('trackStatus').textContent.trim()"),'','未输入筛选条件时无需重复显示曲目总数');
+ await typeSearch('#trackSearch','not-a-listed-track-qa');
+ assert.ok(await js("!document.querySelector('#editionList li') && document.getElementById('trackStatus').textContent.trim()"),'没有匹配曲目时应给出可读反馈');
  await typeSearch('#trackSearch','Blind Curve');
+ assert.ok(await js("/(?:^|[^0-9])1(?:[^0-9]|$)/.test(document.getElementById('trackStatus').textContent)"),'有结果时选集搜索显示匹配曲数');
  const match=await js(`(() => {
    const rows=[...document.querySelectorAll('#editionList li')];
    return rows.map(row=>({
@@ -216,18 +239,28 @@ try{
  await waitFor("!!document.querySelector('#searchMatches button[data-hit]')?.checkVisibility()", '全库搜索应给出晓霖档案');
  await clickVisible('#searchMatches button[data-hit=xin-ai-2024]');
  assert.ok(await js("document.querySelector('nav [data-view=timeline]').getAttribute('aria-pressed')==='true' && !!document.querySelector('#plot .mark[data-node=xin-ai-2024]')"),'点传播事件须切入时间河流');
- assert.ok(await js("document.querySelector('#detail h3').textContent.includes('晓霖') && document.querySelector('#detail .record-meta').textContent.includes('传播事件') && document.querySelector('#detail .record-reading h4').textContent==='发生了什么' && document.querySelector('#detail .record-note').textContent.trim().length>5 && !document.querySelector('#detail .record-axis-words,#detail .record-scale') && !document.querySelector('#detail').textContent.includes('查看双轴数值')"),'事件卡显示发生经过并省去音乐双轴');
+ assert.ok(await js("document.querySelector('#detail h3').textContent.includes('晓霖') && document.querySelector('#detail .record-meta').textContent.includes('传播事件') && document.querySelector('#detail .record-meta').textContent.includes('2024') && document.querySelector('#detail .record-note').textContent.trim() && !document.querySelector('#detail [data-reader=axes],#detail .record-axis-words,#detail .record-scale')"),'事件卡显示发生经过并省去音乐双轴');
  assert.ok(await js("document.documentElement.scrollWidth<=innerWidth+1"),'事件时间线与档案在窄屏溢出');
 
  await clickVisible('nav [data-view=matrix]');
+ await clickVisible('#plot .mark[data-node=reflections]');
+ await clickVisible('#detail [data-reader=market]');
+ assert.ok(await js(`(() => {
+   const n=load('data/catalog').nodes.find(n=>n.id==='reflections');
+   const content=document.querySelector('#recordReader:modal .reader-content');
+   return !!n.market_note && content?.innerText.includes(n.market_note) &&
+     [...content.querySelectorAll('a')].some(a=>a.href===n.commercial_source && a.checkVisibility());
+ })()`),'具有发行期商绩资料的唱片应保留说明与对应来源');
+ await closeReader('#detail [data-reader=market]');
  await clickVisible('#missingMarket > summary');
- assert.ok(await js("!document.querySelector('#plot .mark[data-node=september-wind]') && document.querySelector('#missingMarket > summary').textContent.includes('两项均缺')"),'两项缺测的专辑应列在图外目录');
+ assert.ok(await js("!document.querySelector('#plot .mark[data-node=september-wind]') && document.querySelector('#missingMarket [data-node=september-wind]').checkVisibility()"),'两项缺测的专辑应列在图外目录');
  await clickVisible('#missingMarket button[data-node=september-wind]');
  assert.deepEqual(await js("[...document.querySelectorAll('#detail .record-market dd')].map(item=>item.textContent)"),['资料不足','资料不足'],'目录可打开缺测唱片并读到两个指标');
  assert.equal(await js("new URLSearchParams(location.hash.slice(1)).get('selected')"),'september-wind','缺资料目录应打开所点的那张唱片');
  await clickVisible('#detail [data-reader=market]');
- await waitFor("!!document.querySelector('dialog#recordReader:modal .reader-content p')",'缺测原因应在阅读器内显示');
- assert.ok(await js("document.querySelector('#recordReader .reader-content').textContent.includes('资料') && document.querySelector('#recordReader .reader-content p').checkVisibility()"),'阅读器内可以读到缺测说明');
+ await waitFor("document.querySelector('#recordReader:modal [data-section=market]')?.getAttribute('aria-pressed')==='true'",'缺测唱片应能打开发行与传播栏目');
+ assert.deepEqual(await js("[...document.querySelectorAll('#recordReader .reader-content dd')].map(item=>item.textContent)"),['资料不足','资料不足'],'内页保留发行期与后世传播的缺测标记');
+ assert.ok(await js("Array.from(document.querySelectorAll('#recordReader .reader-content a'),a=>a.checkVisibility() && /^https?:/.test(a.href)).some(Boolean)"),'缺测唱片也应提供可核对的唱片来源');
  await closeReader('#detail [data-reader=market]');
  assert.ok(await js("document.documentElement.scrollWidth<=innerWidth+1"),'展开缺测目录和唱片说明后窄屏溢出');
  await clickVisible('#missingMarket > summary');
@@ -248,6 +281,8 @@ try{
    for(let i=0;i<3;i++)for(const view of views){
      await new Promise(requestAnimationFrame);const t=performance.now();
      document.querySelector('[data-view='+view+']').click();
+     const oldHelp=document.getElementById('readHelp');
+     if(oldHelp?.checkVisibility() && oldHelp.textContent.trim()) throw Error('全库视图仍重复显示读图说明 '+view);
      const svg=document.querySelector('#plot');svg.getBoundingClientRect();
      const boxes=[],dots=Array.from(svg.querySelectorAll('.mark'),m=>m.transform.baseVal.getItem(0).matrix);
      const intersects=(a,b)=>a.x<b.x+b.width&&a.x+a.width>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y;

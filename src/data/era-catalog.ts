@@ -1,3 +1,4 @@
+import {missingMarketNote} from './model';
 import type { AtlasNode, Confidence, Edge, Role } from './model';
 
 const folk = '民谣与新音乐';
@@ -61,11 +62,11 @@ const albums: AlbumRow[] = [
   ['bread-late-late-summer', 'bread-and-butter', 'Late Late Summer', 'Late Late Summer', 'Late Late Summer', 1979, coast, -34, 80, 'consensus',
     '以《あの頃のまま》开场。《渚に行こう》和《サマー・ブルー》把海滨与夏日写入歌名，是听这组兄弟和声与湘南海岸形象的入口。', bread],
   ['bread-monday-morning', 'bread-and-butter', 'Monday Morning', 'MONDAY MORNING', 'Monday Morning', 1980, coast, -30, 54, 'consensus',
-    '收有同名曲和《クルージング・オン》。把这一张和前作《Late Late Summer》并排听，可以从沙滩意象转向巡游的节奏。', bread],
+    '收有同名曲和《クルージング・オン》。前作《Late Late Summer》的沙滩意象，在这张唱片里转成巡游的节奏。', bread],
   ['onuki-romantique', 'onuki', 'Romantique', 'ロマンティーク', 'Romantique', 1980, pop, 9, -21, 'debatable',
-    '《雨の夜明け》由坂本龙一编曲，使用 Rhodes 电钢琴和 Prophet 合成器。《ふたり》则由加藤和彦编曲，这张唱片可以循两套编曲班底来听。', romantique],
+    '《雨の夜明け》由坂本龙一编曲，使用 Rhodes 电钢琴和 Prophet 合成器。《ふたり》则由加藤和彦编曲。', romantique],
   ['onuki-cliche', 'onuki', 'Cliché', 'クリシェ', 'Cliché', 1982, groove, -21, -29, 'debatable',
-    '《色彩都市》由坂本龙一编曲并演奏键盘与鼓。专辑前四首由坂本编曲，后六首转交 Jean Musy，曲序让两种声音可以直接对听。', cliche],
+    '《色彩都市》由坂本龙一编曲并演奏键盘与鼓。专辑前四首由坂本编曲，后六首转交 Jean Musy。', cliche],
   ['yuming-love-wars', 'arai-yumi', 'Love Wars', 'LOVE WARS', 'Love Wars', 1989, pop, 31, -6, 'debatable',
     '松任谷由实以婚后姓名发表的专辑，收有《WANDERERS》，以《ANNIVERSARY》作结。从七十年代新音乐延伸到八十年代末主流唱片，这是跨时期的对照。', 'https://yuming.co.jp/discography/album/original21/'],
   ['original-love-love-love', 'original-love', 'LOVE! LOVE! & LOVE!', 'LOVE! LOVE! & LOVE!', 'Love! Love! & Love!', 1991, indie, -41, -22, 'debatable',
@@ -75,7 +76,7 @@ const albums: AlbumRow[] = [
   ['kirinji-4745', 'kirinji', '47′45″', '47’45”', '47’45”', 1999, indie, -18, -12, 'debatable',
     '《牡牛座ラプソディ》收在 1999 年的第二张专辑。后来版本另附器乐版，两版可对听歌声与伴奏各自承担的旋律。', 'https://www.kirinji-official.com/musics/10325'],
   ['kirinji-three', 'kirinji', '3', '3', '3', 2000, indie, -19, -40, 'debatable',
-    '《エイリアンズ》和《アルカディア》都收入这张第三作。可从前者的夜间叙事，比较九十年代末这支组合与早期都市题材歌曲的写法。', 'https://www.kirinji-official.com/musics/10326'],
+    '《エイリアンズ》和《アルカディア》都收入这张第三作。《エイリアンズ》把都市题材写成夜间叙事。', 'https://www.kirinji-official.com/musics/10326'],
   ['ryusenkei-city-music', 'ryusenkei', 'City Music', 'シティ・ミュージック', 'City Music', 2003, groove, -35, -18, 'consensus',
     '流线形以泷口、押塚岳大和林有三三人阵容发行的迷你专辑，客席歌手为佐野智美。官网把这一时期和 2006 年开始的泷口个人企划分开记载。', ryusenkei],
   ['lamp-for-lovers', 'lamp', '致恋人', '恋人へ', 'For Lovers', 2004, indie, -22, -12, 'debatable',
@@ -124,7 +125,7 @@ const people: AtlasNode[] = artistRows.map(([id, zh, ja, en, year, branch, x, y,
 
 const releases: AtlasNode[] = albums.map(([id, , zh, ja, en, year, branch, x, y, confidence, note, source]) => ({
   id, kind: 'album', zh, ja, en, aliases: searchNames[id] ?? [], year, branch, x, y, confidence, musicology_note: note, source,
-  commercial: 'unknown', revival: 'unknown', market_note: '现有发行资料可核对版本与署名，缺少可比的首发市场与后世传播数据。',
+  commercial: 'unknown', revival: 'unknown', market_note: missingMarketNote,
 }));
 
 export const eraNodes: AtlasNode[] = [...people, ...releases];

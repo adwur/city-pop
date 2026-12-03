@@ -19,7 +19,7 @@ for (const entry of selections) {
     const name=edition.name;
     domesticEvents.push({id:entry.id,kind:'event',zh:name,ja:name,en:name,year:edition.year,
         aliases:['日本选集','日本','クニモンド瀧口',entry.catalog],branch:'网络再发现',x:0,y:0,confidence:'verified',
-        source:edition.source,musicology_note:entry.note+' 这份发行目录包含 '+edition.tracks.length+' 首曲目。'});
+        source:edition.source,musicology_note:entry.note});
     domesticEdges.push({from:'cunimondo',to:entry.id,role:'curation',year:edition.year,
         weight:1,confidence:'verified',source:edition.source,musicology_note:entry.id==='cmt-first-suspicion'?
         'Victor 将这辑的企划、监修和解说署名给库尼蒙多泷口。':'厂牌将这辑选集的企划或选曲署名给库尼蒙多泷口。'});

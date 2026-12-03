@@ -3,7 +3,7 @@ import {editions} from './data/listening-index';
 import {marketGroups} from './market';
 import {card, originalTitle, readerPage} from './detail';
 import type {ReaderSection} from './detail';
-import {guides, fullReading} from './guide';
+import {guides} from './guide';
 import { svgSnapshot, pngSnapshot } from './snapshot';
 import { bindCamera, home, zoom, directional } from './camera';
 import { bindLasso } from './lasso';
@@ -21,7 +21,7 @@ try {
     }
 }
 catch {
-    patchMessage = '本地存储不可用或补丁无效，已载入基础知识库。';
+    patchMessage = '本地笔记或补充资料未能载入。';
 }
 import { branches, roles } from './data/model';
 import type {AtlasNode} from './data/model';
@@ -34,7 +34,12 @@ let db = new Map(nodes.map(n => [n.id, n]));
 let index = createIndex(nodes);
 let s = decode(location.hash);
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id)! as T;
-const descriptions: Record<string, string> = { quadrant: '横轴从欧美音乐根源走向日本本土歌谣，纵轴从夜间都市走向日间海岸。引线连接原始坐标与避让后的节点。金色轨迹为逐年累计的艺人与专辑样本重心。', matrix: '横向取专辑在日本的榜位或有明确时间窗口的销量，纵向按海外再版、收藏记录、评论与重听、整碟致敬等证据类型分行。行的高低没有热度含义。单曲榜、艺人问卷、平台累计听众可在档案中另查。同格内的位置仅用于排版。', timeline: '1970 年代奠基、1978–1986 鼎盛、1987 至 1990 年代分化、2010 年后回流。横轴为入谱年，各条泳道标出分支；线段表示入选的跨分支关联。', graph: '箭头从来源指向作品或风格。选择节点可查看关联署名与风格判断。' };
+const chartNotes: Record<string, string> = {
+    quadrant:'听感坐标由编者判断。标记挪开时，细线连回原坐标。',
+    matrix:'首发成绩取日本专辑榜位或有统计时段的销量。再发现按证据类型分行，同格内的位置只为排版。',
+    timeline:'唱片用原版发行年，事件用发生年，艺人与流派用入谱年。',
+    graph:''
+};
 const confidence = { verified: '有据可查', consensus: '常见判断', debatable: '归类有争议' };
 let searchActive = false;
 let visibleIds = new Set<string>();
@@ -98,7 +103,7 @@ function render() {
     el<HTMLSelectElement>('branch').value = s.branch;
     el<HTMLInputElement>('year').value = String(s.year);
     el('yearOut').textContent = String(s.year);
-    el('theme').setAttribute('aria-label', s.theme === 'slate' ? '切换纸感日间主题' : '切换低蓝光暮色主题');
+    el('theme').setAttribute('aria-label', s.theme === 'slate' ? '切换浅色主题' : '切换深色主题');
     el('views').innerHTML = Object.entries(views).map(([key,name]) =>
         '<button type="button" data-view="'+key+'" aria-pressed="'+(s.view===key)+'"><strong>'+name+'</strong></button>').join('');
     const effectiveEdges = s.hub ? hubEdges(edges, s.hub) : edges;
@@ -116,40 +121,40 @@ function render() {
     if(!visibleIds.has(s.selected)) s.selected=filtered[0]?.id??'';
     el('scopeGuide').setAttribute('aria-pressed',String(inGuide));
     el('scopeAll').setAttribute('aria-pressed',String(!inGuide));
-    el('scopeAll').setAttribute('aria-label','探索全部档案，共 '+nodes.length+' 个节点');
+    el('scopeAll').setAttribute('aria-label','全部档案，共 '+nodes.length+' 份');
     el('explorer').classList.toggle('guided',inGuide);
     el('explorer').dataset.chart=s.view;
-    el('viewTitle').textContent=inGuide?guide.title:views[s.view]+' · 全部资料';
-    el('readHelp').textContent=inGuide?guide.reading:fullReading[s.view];
-    el('count').textContent=inGuide?filtered.length+(filtered.every(n=>n.kind==='album')?' 张唱片':' 个节点'):filtered.length+' / '+nodes.length+' 个节点';
+    el('viewTitle').textContent=inGuide?guide.title:views[s.view];
+    el('count').textContent=filtered.length+(filtered.length>0 && filtered.every(n=>n.kind==='album')?' 张唱片':' 份档案');
     const filters=[s.kind,s.branch,s.query,s.certainty,s.hub,s.year<2025].filter(Boolean).length;
     el('filterTotal').textContent=filters?String(filters):'';
-    el('legend').innerHTML=inGuide&&s.view==='quadrant'?'':s.view==='matrix'?
-        '<span><b class="diamond"></b>一张专辑</span>':
-        '<span><b class="dot"></b>艺人 / 幕后</span><span><b class="diamond"></b>专辑</span><span><b class="square"></b>音乐流派</span>'+((s.view==='graph'||s.view==='timeline')&&!inGuide?'<span><b class="eventTriangle"></b>传播事件</span>':'');
+    const kinds=new Set(filtered.map(n=>n.kind));
+    const symbols={artist:['dot','艺人 / 幕后'],album:['diamond','专辑'],genre:['square','流派'],event:['eventTriangle','传播事件']};
+    el('legend').innerHTML=kinds.size<2?'':Object.entries(symbols).filter(([kind])=>kinds.has(kind as AtlasNode['kind']))
+        .map(([, [shape,label]])=>'<span><b class="'+shape+'"></b>'+label+'</span>').join('');
     el('choiceBox').hidden=!inGuide;
-    el('choiceTitle').textContent=filtered.every(n=>n.kind==='album')?'点选唱片':'点选图中人物或作品';
     el('guideChoices').innerHTML=inGuide?displayChoices(filtered):'';
     const hints=searchActive&&s.query.trim()?candidates.slice(0,7):[];
     const box=el('searchMatches');
     box.hidden=!searchActive||!s.query.trim();
     box.innerHTML=hints.length?hints.map(n=>'<button data-hit="'+html(n.id)+'"><strong>'+html(n.zh)+'</strong><small>'+html(n.en)+' · '+n.year+'</small></button>').join(''):
-       '<p>当前条件没有匹配项，可换个名称试试。</p>';
+       '<p>没有搜索结果</p>';
     el('search').setAttribute('aria-expanded',String(!box.hidden));
     const unplotted = s.view === 'matrix' ? marketGroups(filtered).unplotted : [];
     const missing = el<HTMLDetailsElement>('missingMarket');
     missing.hidden = !unplotted.length;
     if (unplotted.length) {
         const allUnknown = unplotted.every(n => n.commercial === 'unknown' && (!n.revival_basis || n.revival_basis === 'unknown'));
-        missing.querySelector('summary')!.textContent = (allUnknown ? '两项均缺专辑资料' : '图外唱片目录') + ' · ' + unplotted.length + ' 张';
+        missing.querySelector('summary')!.textContent = (allUnknown ? '两项资料均缺的唱片' : '图外唱片') + ' · ' + unplotted.length + ' 张';
         missing.querySelector('.chips')!.innerHTML = unplotted.map(n=>choiceButton(n)).join('');
         el('count').textContent = (filtered.length - unplotted.length) + ' 张在图中 · ' + unplotted.length + ' 张在目录';
     }
-    el('caption').textContent = descriptions[s.view];
-    el('canvas').innerHTML = filtered.length ? chart(filtered, effectiveEdges, s, db).svg : '<div class="empty">没有符合条件的节点。可调整年份、分支或搜索词。</div>';
+    el('caption').textContent = chartNotes[s.view]+(s.view==='quadrant'&&!inGuide?' 金线标出历年累计收录的艺人与专辑的平均位置。':'');
+    el('canvas').innerHTML = filtered.length ? chart(filtered, effectiveEdges, s, db).svg : '<div class="empty">没有符合条件的档案。 <button type="button" data-clear-filters>清除筛选</button></div>';
     const chosen = db.get(s.selected);
-    el('detail').innerHTML = chosen ? card(chosen,edges,db) : '<p>没有可显示的音乐档案。试着清除筛选，或换一个搜索词。</p>';
-    el('chartTools').innerHTML = s.view === 'graph' ? [0, 1, 2].map(d => '<button data-depth="' + d + '" aria-pressed="' + (s.depth === d) + '">' + (d ? d + ' 跳邻域' : '完整网络') + '</button>').join('') : '';
+    el('detail').hidden=!chosen;
+    el('detail').innerHTML = chosen ? card(chosen,edges,db) : '';
+    el('chartTools').innerHTML = s.view === 'graph' ? ['所有关联','一层关联','两层关联'].map((name,d) => '<button data-depth="' + d + '" aria-pressed="' + (s.depth === d) + '">' + name + '</button>').join('') : '';
     const hubs = nodes.filter(n => n.kind === 'artist' && edges.some(e => e.from === n.id && creditRoles.has(e.role))).sort((a, b) => a.zh.localeCompare(b.zh, 'zh'));
     el('filterExtra').innerHTML = '<label>按幕后人物 <select id="hub"><option value="">全部关联</option>' + hubs.map(n => '<option value="' + html(n.id) + '" ' + (n.id === s.hub ? 'selected' : '') + '>' + html(n.zh) + '</option>').join('') + '</select></label>';
     el('hub').onchange = e => { const hub = (e.target as HTMLSelectElement).value; update({ hub, scope:'all', selected: hub || s.selected, view: hub ? 'graph' : s.view }); };
@@ -210,14 +215,14 @@ function render() {
         if (lassoOn && svg)
             bindLasso(svg, ids => { lassoIds = ids; lassoOn = false; render(); });
         if (lassoIds.length)
-            el('extra').insertAdjacentHTML('afterbegin', '<section class="sheet"><h4>圈选 ' + lassoIds.length + ' 项 · 选择节点固定对比</h4><div class="chips">' + lassoIds.filter(id => db.has(id)).map(id => '<button data-pin="' + html(id) + '" aria-pressed="' + s.pins.includes(id) + '">' + html(db.get(id)!.zh) + '</button>').join('') + '</div></section>');
+            el('extra').insertAdjacentHTML('afterbegin', '<section class="sheet"><h4>加入对照 · 已圈选 ' + lassoIds.length + ' 项</h4><div class="chips">' + lassoIds.filter(id => db.has(id)).map(id => '<button data-pin="' + html(id) + '" aria-pressed="' + s.pins.includes(id) + '">' + html(db.get(id)!.zh) + '</button>').join('') + '</div></section>');
     }
     if (pinned.length === 2) {
         const route = shortest(pinned[0], pinned[1], edges, pathDirected);
-        desk.insertAdjacentHTML('beforeend', '<details class="pathPanel"'+(samePins&&pathOpen?' open':'')+'><summary>两份档案的关联路径</summary><button id="pathMode" aria-pressed="' + pathDirected + '">' + (pathDirected ? '严格顺向' : '允许反向遍历') + '</button><p class="muted">检索完整知识库，箭头保留史料中的关系方向。</p>' + (route ? '<ol class="pathList">' + route.map(e => '<li>' + html(db.get(e.from)!.zh) + ' → ' + html(db.get(e.to)!.zh) + '<br><small>' + roles[e.role] + ' · ' + e.year + ' · ' + confidence[e.confidence] + '</small></li>').join('') + '</ol>' : '<p>这两个节点之间没有符合方向条件的链路。</p>')+'</details>');
+        desk.insertAdjacentHTML('beforeend', '<details class="pathPanel"'+(samePins&&pathOpen?' open':'')+'><summary>两份档案的关联</summary><button id="pathMode" aria-pressed="' + pathDirected + '">' + (pathDirected ? '仅顺箭头' : '可逆向查找') + '</button>' + (route ? '<ol class="pathList">' + route.map(e => '<li>' + html(db.get(e.from)!.zh) + ' → ' + html(db.get(e.to)!.zh) + '<br><small>' + roles[e.role] + ' · ' + e.year + ' · ' + confidence[e.confidence] + '</small></li>').join('') + '</ol>' : '<p>未找到这两份档案之间的关联。</p>')+'</details>');
         el('pathMode').onclick = () => { pathDirected = !pathDirected; render(); el('pathMode').focus({preventScroll:true}); };
     }
-    el('extra').insertAdjacentHTML('beforeend', '<details class="sheet" id="notebook"><summary>研究笔记与数据补丁</summary><p class="muted">记录当前节点，或以 JSON 导入新节点及带出处的关系。数据保存在此浏览器。</p><label>个人笔记 · ' + html(chosen?.zh ?? '未选择') + '<textarea id="note" maxlength="8000">' + html(patch.notes[s.selected] ?? '') + '</textarea></label><div class="tools"><button id="saveNote">保存笔记</button><button id="exportPatch">导出 JSON</button><label>导入 JSON <input id="importPatch" type="file" accept=".json,application/json"></label></div><p role="status" id="noteStatus">' + html(patchMessage) + '</p></details>');
+    el('extra').insertAdjacentHTML('beforeend', '<details class="sheet" id="notebook"><summary>笔记与补充资料</summary><p class="muted">笔记和导入的资料保存在当前浏览器。</p><label>个人笔记 · ' + html(chosen?.zh ?? '未选择') + '<textarea id="note" maxlength="8000">' + html(patch.notes[s.selected] ?? '') + '</textarea></label><div class="tools"><button id="saveNote">保存笔记</button><button id="exportPatch">导出 JSON</button><label>导入 JSON <input id="importPatch" type="file" accept=".json,application/json"></label></div><p role="status" id="noteStatus">' + html(patchMessage) + '</p></details>');
     function persist(value: unknown) { const accepted = applyPatch(baseNodes, baseEdges, value); localStorage.setItem('lineage-atlas-patch', JSON.stringify(accepted.patch)); patch = accepted.patch; nodes = accepted.nodes; edges = accepted.edges; db = new Map(nodes.map(n => [n.id, n])); index = createIndex(nodes); updateStats(); }
     el('saveNote').onclick = () => { try {
         persist({ ...patch, notes: { ...patch.notes, [s.selected]: el<HTMLTextAreaElement>('note').value } });
@@ -277,10 +282,10 @@ function render() {
             el('exportStatus').textContent = String(err);
         } };
     }
-    el('extra').insertAdjacentHTML('beforeend', '<details class="sheet mobileIndex"><summary>当前视图的节点索引 · ' + filtered.length + '</summary><div class="chips">' + filtered.map(n => '<button data-node="' + html(n.id) + '">' + html(n.zh) + ' · ' + n.year + '</button>').join('') + '</div></details>');
-    if (chosen && !filtered.some(n => n.id === chosen.id))
-        el('detail').insertAdjacentHTML('afterbegin', '<p class="muted">当前研究卡位于筛选范围之外。</p>');
-    el('filterExtra').insertAdjacentHTML('beforeend', '<label>资料确定程度 <select id="certainty"><option value="">全部证据</option>' + Object.entries(confidence).map(([k, v]) => '<option value="' + k + '" ' + (s.certainty === k ? 'selected' : '') + '>' + v + '</option>').join('') + '</select></label>');
+    if (!inGuide && filtered.length) {
+        el('extra').insertAdjacentHTML('beforeend', '<details class="sheet mobileIndex"><summary>档案索引 · ' + filtered.length + '</summary><div class="chips">' + filtered.map(n => '<button data-node="' + html(n.id) + '">' + html(n.zh) + ' · ' + n.year + '</button>').join('') + '</div></details>');
+    }
+    el('filterExtra').insertAdjacentHTML('beforeend', '<label>资料标注 <select id="certainty"><option value="">全部标注</option>' + Object.entries(confidence).map(([k, v]) => '<option value="' + k + '" ' + (s.certainty === k ? 'selected' : '') + '>' + v + '</option>').join('') + '</select></label>');
     el('certainty').onchange = e => update({ scope:'all', certainty: (e.target as HTMLSelectElement).value });
     el('detail').insertAdjacentHTML('beforeend','<button id="backToMap" class="backToMap">回到图上</button>');
     el('backToMap').onclick=focusExplorer;
@@ -344,9 +349,10 @@ reader.addEventListener('click',e=>{
 
 el('branch').innerHTML = '<option value="">全部分支</option>' + branches.map(b => '<option>' + b + '</option>').join('');
 function showTracks() {
-    const result = directory(nodes,el<HTMLInputElement>('trackSearch').value);
+    const term=el<HTMLInputElement>('trackSearch').value.trim();
+    const result = directory(nodes,term);
     el('editionList').innerHTML = result.markup;
-    el('trackStatus').textContent = result.matches ? '显示 ' + result.matches + ' / ' + trackCount + ' 条曲目' : '没有匹配的曲目，请试试其他艺名或歌名。';
+    el('trackStatus').textContent = term ? (result.matches ? '找到 '+result.matches+' 首' : '没有匹配的曲目') : '';
 }
 el('trackSearch').oninput=showTracks;
 function openDirectory(term:string) {
@@ -360,12 +366,12 @@ el('directoryJump').onclick=()=>openDirectory('');
 function updateStats() {
     const albums = nodes.filter(n=>n.kind==='album');
     const counts = (kind:AtlasNode['kind'])=>nodes.filter(n=>n.kind===kind).length;
-    el('researchCoverage').textContent = '现有 '+albums.length+' 张专辑、'+counts('artist')+' 位艺人或团体、'+counts('genre')+
-        ' 个流派参照、'+counts('event')+' 项传播事件。'+albums.filter(n=>n.commercial!=='unknown').length+
-        ' 张专辑有日本发行期商绩依据，'+albums.filter(n=>n.revival_basis && n.revival_basis!=='unknown').length+' 张有可归类的整碟再发现记录。';
-    el('editionTotal').textContent = editions.length+' 张选集 · '+trackCount+' 条曲目';
+    el('researchCoverage').textContent = '收录 '+albums.length+' 张专辑、'+counts('artist')+' 位艺人或团体、'+counts('genre')+
+        ' 种流派与 '+counts('event')+' 项传播事件。其中 '+albums.filter(n=>n.commercial!=='unknown').length+
+        ' 张专辑有日本首发成绩资料，'+albums.filter(n=>n.revival_basis && n.revival_basis!=='unknown').length+' 张有整张专辑的再发现记录。';
+    el('editionTotal').textContent = editions.length+' 张选集 · '+trackCount+' 首';
     showTracks();
-    el('stats').textContent=nodes.filter(n=>n.kind==='album').length+' 张唱片 · '+nodes.length+' 个节点 · '+edges.length+' 条关系';
+    el('stats').textContent=nodes.length+' 份档案 · '+edges.length+' 条关联';
 }
 updateStats();
 el('theme').onclick = () => update({ theme: s.theme === 'slate' ? 'paper' : 'slate' });
@@ -378,7 +384,6 @@ document.querySelectorAll<HTMLButtonElement>('.cover [data-feature]').forEach(bu
         target.scrollIntoView({block:'start',behavior:'instant'});
     };
 });
-el('startGuide').onclick=()=>{openGuide('quadrant');focusExplorer();};
 el('scopeGuide').onclick=()=>openGuide(s.view);
 el('scopeAll').onclick=()=>{stopPlay();lassoOn=false;lassoIds=[];camera=home();update({scope:'all'});};
 el('search').oninput=e=>{searchActive=true;update({scope:'all',view:s.view==='matrix'?'quadrant':s.view,query:(e.target as HTMLInputElement).value,kind:'',branch:'',hub:'',certainty:'',year:2025});};
@@ -393,6 +398,7 @@ el('branch').onchange = e => update({ scope:'all',branch: (e.target as HTMLSelec
 el('year').oninput = e => update({ scope:'all',year: Number((e.target as HTMLInputElement).value) });
 document.addEventListener('click', e => {
     const target=e.target as Element;
+    if(target.closest('[data-clear-filters]')) {el('clear').click(); focusExplorer(); return;}
     const entry=target.closest<HTMLButtonElement>('[data-reader]');
     if(entry) {openReader(entry);return;}
     const chapter=target.closest<HTMLButtonElement>('#recordReader [data-section]');

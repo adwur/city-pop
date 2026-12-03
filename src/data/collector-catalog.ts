@@ -1,3 +1,4 @@
+import {missingMarketNote} from './model';
 import type { AtlasNode, Confidence, Edge, Role } from './model';
 
 const folk = '民谣与新音乐';
@@ -37,9 +38,9 @@ const artists: Entry[] = [
   ['nanako-sato', '佐藤奈奈子', '佐藤奈々子', 'Nanako Sato', ['nanaco', '佐藤奈々子'], 1977, groove, -19, -16, 'consensus',
     '佐藤奈奈子在 1977 年发表首作《Funny Walkin’》，与佐野元春合写歌曲。她后来加入加藤和彦制作的 SPY，也向 Pizzicato Five 提供《Twiggy Twiggy》。', 'https://columbia.jp/artist-info/satonanako/prof.html'],
   ['motoharu-sano', '佐野元春', '佐野元春', 'Motoharu Sano', ['Sano Motoharu'], 1977, folk, -13, -12, 'debatable',
-    '以 1977 年与佐藤奈奈子的《Funny Walkin’》合作入谱。哥伦比亚记录了两人在佐野个人出道之前已共同写歌，1979 年他又为《Kissing Fish》贡献曲作。', funny],
+    '1977 年，佐野与佐藤奈奈子为《Funny Walkin’》共同写歌，当时佐野尚未以个人名义出道。1979 年，他又为《Kissing Fish》作曲。', funny],
   ['takako-mamiya', '间宫贵子', '間宮貴子', 'Takako Mamiya', ['間宮', 'Mamiya Takako'], 1982, groove, -43, -44, 'consensus',
-    '以 1982 年的个人专辑《Love Trip》入谱。曲序从同名开场曲走到《真夜中のジョーク》，后半还有《渚でダンス》，同一声音在都会与海滨两种场景间切换。', loveTrip],
+    '1982 年，她发表个人专辑《Love Trip》。曲序从同名开场曲走到《真夜中のジョーク》，后半还有《渚でダンス》，同一声音在都会与海滨两种场景间切换。', loveTrip],
 ];
 
 type RecordRow = readonly [artist: string, entry: Entry];
@@ -55,11 +56,11 @@ const albums: RecordRow[] = [
   ['nanako-sato', ['kissing-fish', 'Kissing Fish', 'キッシング・フィッシュ', 'Kissing Fish', ['チャイナ・ドール', '空中ショー', '朝までいっしょに'], 1979, groove, -29, -22, 'consensus',
     '初版 LP 编号 LX-7066，发行于 1979 年 7 月 25 日。井上鉴担任编曲，标题曲和《チャイナ・ドール》均由佐藤奈奈子填词、加藤和彦作曲。', kissing]],
   ['kazuhiko-kato', ['papa-hemingway', 'Papa Hemingway', 'パパ・ヘミングウェイ', 'Papa Hemingway', ['アラウンド・ザ・ワールド', 'Around the World'], 1979, coast, -49, 46, 'debatable',
-    '1979 年发表的个人作品，在巴哈马与迈阿密录音。厂牌用《アラウンド・ザ・ワールド》举例说明雷鬼与电子流行的交会；这条海岸录音线与日本 City Pop 可作对照。', hemingway]],
+    '1979 年发表的个人作品，在巴哈马与迈阿密录音。厂牌用《アラウンド・ザ・ワールド》举例说明雷鬼与电子流行的交会。', hemingway]],
   ['kazuhiko-kato', ['utakata-no-opera', '泡沫的歌剧', 'うたかたのオペラ', 'Utakata no Opera', ['Utakata no Opera', 'ソフィーのプレリュード'], 1980, indie, -32, -30, 'debatable',
     '日本原版发行于 1980 年 9 月 25 日。标题曲由安井かずみ填词、加藤和彦作曲与编曲、坂本龙一编配弦乐及管乐，是沿着编曲人的具体分工来听的邻近作品。', opera]],
   ['takako-mamiya', ['love-trip', 'Love Trip', 'LOVE TRIP', 'Love Trip', ['ラブ・トリップ', '真夜中のジョーク', 'Midnight Joke', 'チャイニーズ・レストラン', 'What a Broken Heart Can Do'], 1982, groove, -45, -48, 'consensus',
-    '间宫贵子于 1982 年发表的个人专辑。爵士萨克斯手泽井原儿担任声音制作，难波弘之、鸣濑喜博与井上鉴等参加录音。《真夜中のジョーク》与《渚でダンス》适合对听。', loveTrip]],
+    '间宫贵子于 1982 年发表的个人专辑。爵士萨克斯手泽井原儿担任声音制作，难波弘之、鸣濑喜博与井上鉴等参加录音。收录曲包括《真夜中のジョーク》与《渚でダンス》。', loveTrip]],
 ];
 
 export const collectorNodes: AtlasNode[] = [
@@ -68,7 +69,7 @@ export const collectorNodes: AtlasNode[] = [
     const album = toNode('album', row);
     const market = album.id === 'love-trip'
       ? { market_note: '美国 Light in the Attic 目录收录 2024 年晴蓝色日本再版 LP。可证海外发行渠道陈列该版本，缺少可比销量与受众规模数据。', market_source: loveTripImport }
-      : { market_note: '现有厂牌和发行档案用于核对版本及人员，初版销量与再发现规模资料不足。' };
+      : { market_note: missingMarketNote };
     return { ...album, commercial: 'unknown', revival: 'unknown', ...market };
   }),
 ];

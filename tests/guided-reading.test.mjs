@@ -6,12 +6,12 @@ import {decode, encode, initial, views} from '../src/state.ts';
 
 const catalog = new Map(nodes.map(node => [node.id, node]));
 
-test('各入门问题都是可读的小样本，案例与资料库同源', () => {
+test('各精选视图有标题，样本与资料库同源', () => {
   assert.equal(guides.quadrant.ids.length, 6);
   assert.ok(guides.quadrant.ids.every(id => catalog.get(id)?.kind === 'album'));
   for (const view of Object.keys(views)) {
     const guide = guides[view];
-    assert.ok(guide.title.trim() && guide.reading.trim());
+    assert.ok(guide.title.trim(), view);
     assert.ok(guide.ids.length >= 2 && guide.ids.length <= 10);
     assert.ok(guide.ids.includes(guide.selected));
     assert.equal(new Set(guide.ids).size, guide.ids.length);

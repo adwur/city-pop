@@ -1,5 +1,6 @@
 export type Confidence = 'verified'|'consensus'|'debatable';
 export type Market = 'unknown'|'limited'|'medium'|'high'|'exceptional';
+export const missingMarketNote = '缺少可核对的日本发行期专辑成绩与整张专辑的再发现记录。';
 export type RevivalBasis = 'unknown'|'reissue'|'collecting'|'reception'|'tribute';
 export const revivalLabels:Record<RevivalBasis,string> = {
     unknown:'资料不足',reissue:'海外整碟再版',collecting:'海外收藏记录',reception:'专辑评论与重听',tribute:'整碟致敬'

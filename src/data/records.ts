@@ -1,4 +1,5 @@
 import {evidence} from './market-evidence';
+import {missingMarketNote} from './model';
 import type { AtlasNode, Edge, Market } from './model';
 
 // Chinese display names for untranslated works are editorial glosses. The Japanese
@@ -63,7 +64,7 @@ const catalog: AlbumRow[] = [
   ['seychelles','takanaka',1976,'塞舌尔','SEYCHELLES','Seychelles',J,-76,92,
     '电吉他用滑音延长主旋律，《蜃気楼の島へ》的度假旅行叙事和器乐段共同指向明亮海岸。',sources.takanaka,['セイシェル','蜃気楼の島へ']],
   ['sunshower','onuki',1977,'太阳雨','SUNSHOWER','Sunshower',U,-55,-33,
-    '《都会》里细野晴臣的贝斯与克里斯·帕克的鼓衬出大贯妙子的冷静人声。我们据这种张力把它放在夜间一侧，明快的开场曲《Summer Connection》则给出另一种读法。',sources.sunshower,['Tokai','都会','Kusuri wo Takusan'],['unknown','unknown','初版销量和首发期榜位未核实。2021 年 Real Sound 具体追溯海外听众寻购这张唱片、国内再评价与黑胶重压；这记载了海外收藏者的活动，全球榜位和播放总量未知。','https://realsound.jp/2021/10/post-872289.html']],
+    '《都会》里，细野晴臣的贝斯和克里斯·帕克的鼓衬着大贯妙子冷静的歌声，带出都市夜色。开场曲《Summer Connection》明快得多，唱片也有明亮的一面。',sources.sunshower,['Tokai','都会','Kusuri wo Takusan'],['unknown','unknown','初版销量和首发期榜位未核实。2021 年 Real Sound 具体追溯海外听众寻购这张唱片、国内再评价与黑胶重压；这记载了海外收藏者的活动，全球榜位和播放总量未知。','https://realsound.jp/2021/10/post-872289.html']],
   ['spacy','tatsuro',1977,'空间感','SPACY','Spacy',U,-76,-58,
     '弦乐、键盘与紧密节奏组交替，《Dancer》的留白与低音凸显室内的深夜氛围。',sources.tatsuro,['Dancer','Spacey']],
   ['insatiable-high','takanaka',1977,'无尽快意','AN INSATIABLE HIGH','An Insatiable High',J,-87,73,
@@ -93,7 +94,7 @@ const catalog: AlbumRow[] = [
   ['casiopea-debut','casiopea',1979,'仙后座同名首作','CASIOPEA','Casiopea',J,-86,25,
     '吉他与键盘的快速齐奏同美式融合爵士接轨；编写工整的长段落把它放在都会流行的器乐边缘。','https://www.110107.com/s/oto/page/CASIOPEA2021',['Time Limit','Black Joke'],undefined,'debatable'],
   ['mint-jams','casiopea',1982,'薄荷即兴','MINT JAMS','Mint Jams',J,-89,54,
-    '音乐厅录音经录音室加工，《Domino Line》以贝斯独奏与鼓组应答取代人声主角。我们据速度感把它同都会舞曲并排。','https://tetsuosakurai.com/discography/mint-jams',['Domino Line','ミント・ジャムス'],undefined,'debatable'],
+    '音乐厅的演奏经过录音室加工。《Domino Line》让贝斯独奏与鼓组相互应答，由乐器担起主角。这段融合爵士与都会舞曲相通的是向前推进的速度感。','https://tetsuosakurai.com/discography/mint-jams',['Domino Line','ミント・ジャムス'],undefined,'debatable'],
   ['solid-state-survivor','ymo',1979,'固态幸存者','ソリッド・ステイト・サヴァイヴァー','Solid State Survivor',J,-50,5,
     '《Rydeen》的明亮音序与《Technopolis》的机械城市感分置日夜两端；电子录音室实验是邻接传统。','https://www.billboard-japan.com/d_news/detail/90516/2',['Rydeen','Technopolis','テクノポリス'],undefined,'debatable'],
   ['aqua-city','omega-tribe',1983,'水之城','AQUA CITY','Aqua City',C,-50,72,
@@ -123,11 +124,11 @@ const catalog: AlbumRow[] = [
   ['kaze-no-uta','original-love',1994,'听风的歌','風の歌を聴け','Kaze no Uta o Kike',I,-52,39,
     '《The Rover》的舞动低音与日语长线旋律一起前进；独立场景的灵魂乐听感也可以进入商业主流。','https://originallove.com/discography/559',['The Rover','Listen to the Song of the Wind'],['high','unknown','环球与艺人年表均记载专辑首周登顶。榜位用于档次估计，缺可比海外复兴数据。','https://www.universal-music.co.jp/original-love/products/tycn-80009/'],'debatable'],
   ['kuchu-camp','fishmans',1996,'空中营地','空中キャンプ','Kūchū Camp',I,-38,-36,
-    '松散的低音与 Dub 混音托住佐藤伸治的日常独白，《Baby Blue》更像午后沉思；图中以全碟疏离感定位。','https://www.fishmans.jp/discography/detail.php?genre=disc&id=9',['Kuchu Camp','Kuchuu Camp','Baby Blue'],undefined,'debatable'],
+    '松散的低音和 Dub 混音托着佐藤伸治的日常独白。《Baby Blue》像午后的沉思，整张唱片的疏离感却更近夜色。','https://www.fishmans.jp/discography/detail.php?genre=disc&id=9',['Kuchu Camp','Kuchuu Camp','Baby Blue'],undefined,'debatable'],
   ['long-season','fishmans',1996,'漫长季节','LONG SEASON','Long Season',I,-50,-66,
-    '单轨长篇在循环键盘、环境声与 Dub 空间之间徐徐变形；将它列入谱系是为比较泡沫后分支的时间感。','https://www.fishmans.jp/discography/detail.php?genre=disc&id=10',['ロング・シーズン','Long Season One Track'],['unknown','unknown','Fishmans 的专辑档案称《Long Season》属于乐队在海外评价最高的作品，环球的回顾也特别提及它。高档依据是这张录音的跨国口碑。1996 年日本原版销量和全球听众总量未核实。','https://store.universal-music.co.jp/products/uicz9246'],'debatable'],
+    '整张唱片是一首缓缓变化的长曲。循环的键盘、环境声和 Dub 混音拉长了时间感，让人听到泡沫经济之后城市独立音乐的另一种节奏。','https://www.fishmans.jp/discography/detail.php?genre=disc&id=10',['ロング・シーズン','Long Season One Track'],['unknown','unknown','Fishmans 的专辑档案称《Long Season》属于乐队在海外评价最高的作品，环球的回顾也特别提及它。高档依据是这张录音的跨国口碑。1996 年日本原版销量和全球听众总量未核实。','https://store.universal-music.co.jp/products/uicz9246'],'debatable'],
   ['fantasma','cornelius',1997,'幻象','ファンタズマ','Fantasma',I,-82,16,
-    '冲浪和声、噪音、电玩音色和硬摇滚像镜头般切换；整体意图在剪辑，固定日夜坐标只能代表平均听感。','https://contents.oricon.co.jp/prof/27220/products/206987/1/',['Star Fruits Surf Rider','Fantasma'],['medium','unknown','1997 年日本原版专辑周榜最高第 6，依据 Oricon 产品档案。1998 年已有美国版；2016 年美国再版与同期的专辑评论记录了后来的重听。记录的是美国再版及评论，全球听众量未知。','https://pitchfork.com/reviews/albums/21980-fantasma/','https://contents.oricon.co.jp/prof/27220/products/206987/1/'],'debatable'],
+    '冲浪和声、噪音、电玩音色和硬摇滚像镜头一样切换。剪辑把不同气氛接在一起，单一的昼夜位置只能概括整张唱片的平均听感。','https://contents.oricon.co.jp/prof/27220/products/206987/1/',['Star Fruits Surf Rider','Fantasma'],['medium','unknown','1997 年日本原版专辑周榜最高第 6，依据 Oricon 产品档案。1998 年已有美国版；2016 年美国再版与同期的专辑评论记录了后来的重听。记录的是美国再版及评论，全球听众量未知。','https://pitchfork.com/reviews/albums/21980-fantasma/','https://contents.oricon.co.jp/prof/27220/products/206987/1/'],'debatable'],
   ['uchu-nippon-setagaya','fishmans',1997,'宇宙 日本 世田谷','宇宙 日本 世田谷','Uchū Nippon Setagaya',I,-39,-72,
     '空间由宇宙一路缩放至街区。本作的《Weather Report》和《Daydream》用缓慢的循环、宽阔的混音把日常景象推向夜色。',sources.fishmans,['Uchu Nippon Setagaya','Weather Report'],undefined,'debatable'],
   ['tokyo-sniper','ryusenkei',2006,'东京狙击手','TOKYO SNIPER','Tokyo Sniper',R,-37,-38,
@@ -153,7 +154,7 @@ export const records: AtlasNode[] = catalog.map((row) => {
   const [id, , year, zh, ja, en, branch, x, y, note, source, aliases = [], market, confidence = 'consensus'] = row;
   const [commercial, revival, market_note, market_source, commercial_source] = market ?? [
     'unknown', 'unknown',
-    '缺少可核对的日本首发期商绩与当代跨国回流指标；资料空缺独立保留，不能据此认定冷门。',
+    missingMarketNote,
     source,
   ];
   return { id, kind: 'album', year, zh, ja, en, branch, x, y, aliases, confidence, musicology_note: note,
@@ -206,7 +207,7 @@ const byId = new Map(records.map((record) => [record.id, record]));
 export const recordEdges: Edge[] = [
   ...catalog.map(([id, artist, year, zh, , , , , , , source]): Edge => ({
     from: artist, to: id, role: 'artist', year, weight: 1, confidence: 'verified',
-    musicology_note: (id === 'paraiso' ? '原版署名 Harry Hosono & The Yellow Magic Band。此边指向共同署名的细野晴臣，编制区别于后来的 YMO。' : '原版主艺人署名，关联作品《' + zh + '》。'), source,
+    musicology_note: (id === 'paraiso' ? '原版署名为 Harry Hosono & The Yellow Magic Band，当时的乐队编制与后来的 YMO 不同。' : '原版主艺人署名，关联作品《' + zh + '》。'), source,
   })),
   ...credits.map(([from, to, role, musicology_note, source]): Edge => {
     const record = byId.get(to);

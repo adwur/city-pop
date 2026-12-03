@@ -96,7 +96,7 @@ export const receptionNodes: AtlasNode[] = [
     year: 2016, branch: overseas, x: -49, y: -35, confidence: 'consensus',
     aliases: ['Munir', 'Midnight Runners', '印尼', '印度尼西亚'],
     source: 'https://dopenessgalore.bandcamp.com/album/ritmo-echo',
-    musicology_note: '这位印尼制作人以 2016 年个人作品《Ritmo Echo》入谱。唱片里的鼓机、Boogie 贝斯与吉他呈现舞池取向，构成此处听感坐标的依据。他也为 Cultures of Soul 编选雅加达历史录音。'
+    musicology_note: '这位印尼制作人于 2016 年发表个人作品《Ritmo Echo》。唱片里的鼓机、Boogie 贝斯与吉他构成鲜明的舞池节奏。他也为 Cultures of Soul 编选雅加达历史录音。'
   },
   {
     id: 'dj-notoya', kind: 'artist', zh: 'DJ Notoya', ja: 'DJ NOTOYA', en: 'DJ Notoya',

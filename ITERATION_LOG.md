@@ -1,5 +1,11 @@
 # City Pop & AOR Lineage Atlas · 迭代日志
 
+## 2026-12-03 界面文案
+
+四个视图的精选和全库模式取消了常驻导读。轴端标方向，图例随当前作品和关系变化。坐标判断、年份口径与市场资料限制保留在图表工具、档案内页及导出的 SVG 中。选集入口并入首页导航，展开后直接显示搜索和曲目。
+
+档案删除重复曲数和署名年份说明，艺人介绍以作品、乐器与录音署名为主。106 张专辑的通用缺测说明改为在相应指标下标记“资料不足”。有单独听众统计或作品史料的条目保留原有证据和来源。
+
 ## 2026-12-03 封面与唱片目录
 
 首页两幅摄影各自通往一张唱片。镰仓腰越的夕照对应山下达郎《For You》，东京日本桥昭和通的暮色对应寺尾聪《Reflections》。左右构图参考《POPEYE》第 914 期的双页插画。唱片档案依原名、发行年、署名安排字号与对齐，参考 Art Platform Japan 的田中一光藏品页。选集目录借鉴 Light in the Attic 的《Pacific Breeze》唱片页，合拢时可读首曲与演唱者，打开后按原曲序浏览。[POPEYE](https://popeyemagazine.jp/post-161614/) · [Art Platform Japan](https://artplatform.go.jp/ja/collections/W762914) · [Light in the Attic](https://lightintheattic.net/products/pacific-breeze-japanese-city-pop-aor-boogie-1976-1986)

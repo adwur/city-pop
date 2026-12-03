@@ -6,6 +6,8 @@ import { layout, labels, plot, width, height } from './engine';
 import type { Point } from './engine';
 import type { AtlasNode, Edge } from './data/model';
 import type { State } from './state';
+import { views } from './state';
+import { guides } from './guide';
 
 export const html = (v: unknown) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 export const colors = { artist: 'var(--blue)', album: 'var(--gold)', genre: 'var(--plum)', event: 'var(--ink)' };
@@ -43,9 +45,9 @@ export function axes(mobile = false) {
         layers.push(axisEnd(left, 43, '−100 欧美', 'start'), axisEnd(right, 43, '日本 +100', 'end'),
             axisEnd(mx, 43, '日间海岸 +100'), axisEnd(mx, 517, '夜间都市 −100'));
     } else {
-        layers.push(axisEnd(mx, 29, '＋100　日间 · 海岸度假'), axisEnd(mx, 516, '−100　夜间 · 都市夜色'),
-            axisEnd(32, my - 7, '欧美流行'), axisEnd(32, my + 14, '洋乐 −100'),
-            axisEnd(969, my - 7, '日本歌谣'), axisEnd(969, my + 14, '邦乐 +100'));
+        layers.push(axisEnd(mx, 29, '日间海岸 +100'), axisEnd(mx, 516, '夜间都市 −100'),
+            axisEnd(32, my - 7, '欧美流行'), axisEnd(32, my + 14, '−100'),
+            axisEnd(969, my - 7, '日本歌谣'), axisEnd(969, my + 14, '+100'));
     }
     return layers.join('');
 }
@@ -60,17 +62,22 @@ function relationKey(role: Edge['role']): keyof typeof relations {
     if (role === 'curation' || role === 'inclusion' || role === 'adaptation') return 'revival';
     return role === 'style' || role === 'influence' || role === 'revival' ? role : 'credit';
 }
-function legends(view: string) {
-    if (view === 'graph') {
-        return Object.values(relations).map((r,i) => {
-            const x = 65 + i * 195;
-            return `<path d="M${x} 24h29" fill="none" stroke="${r.color}" stroke-width="2" stroke-dasharray="${r.dash || 'none'}"/><text x="${x+38}" y="29" class="laneLabel">${r.name}</text>`;
-        }).join('') + '<text class="laneLabel" text-anchor="end" x="946" y="29">箭头指向关联对象</text>';
-    }
-    if (view === 'timeline') return '<text x="170" y="516" class="laneLabel">泳道为音乐分支 · 横向位置为入谱、发行或事件年份</text><text x="934" y="516" text-anchor="end" class="laneLabel">箭头连接跨分支关系</text>';
-    if (view === 'matrix') return '<text x="929" y="32" text-anchor="end" class="laneLabel">每枚菱形代表一张唱片 · 资料不足单列</text>';
-    return '';
+function relationLegend(visible: Set<keyof typeof relations>, view: string) {
+    const y = view === 'timeline' ? 512 : 24;
+    const keys = (Object.keys(relations) as (keyof typeof relations)[]).filter(key => visible.has(key));
+    return keys.map((key, i) => {
+        const r = relations[key], x = (view === 'timeline' ? 170 : 65) + i * 195;
+        return `<path d="M${x} ${y}h29" fill="none" stroke="${r.color}" stroke-width="2" stroke-dasharray="${r.dash || 'none'}"/><text x="${x+38}" y="${y+5}" class="laneLabel">${r.name}</text>`;
+    }).join('');
 }
+
+const chartNotes: Record<string, string> = {
+    quadrant: '横轴比较欧美流行与日本歌谣的影响，纵轴比较日间海岸与夜间都市的意象。坐标是编者的听感判断。细引线末端的小点表示避让前的位置。',
+    graph: '箭头从参与者指向所属组合或作品，也从音乐来源指向受其影响的对象。节点间距用于排版。',
+    timeline: '唱片按初版年份、事件按发生年、人物与流派按入谱年排列。1965 年及更早的节点归入前史栏。',
+    matrix: '横向比较日本发行期的专辑商绩。纵向按海外再版、收藏、评论与致敬等证据类型分行，行序不代表热度。资料不足表示缺少可比记录。同格中的位置只用于排版。'
+};
+const shapeNames = { artist: '圆形为艺人或幕后人员', album: '菱形为专辑', genre: '方形为流派', event: '三角形为传播事件' };
 
 interface Box { x: number; y: number; w: number; h: number }
 function intersects(a: Box, b: Box, pad = 0) {
@@ -148,12 +155,14 @@ export function chart(nodes: AtlasNode[], edges: Edge[], s: State, db: Map<strin
     const sample = s.scope==='guide' && pts.length<=12;
     const mobile = sample && s.view==='quadrant' && typeof matchMedia==='function' && matchMedia('(max-width: 580px)').matches;
     const lines: string[] = [];
+    const visibleRelations = new Set<keyof typeof relations>();
     if (graph || s.view === 'timeline') {
         for (const e of edges) {
             const key = relationKey(e.role);
             if (!graph && (key==='credit' || db.get(e.from)?.branch===db.get(e.to)?.branch)) continue;
             const a=by.get(e.from), b=by.get(e.to);
             if (!a || !b) continue;
+            visibleRelations.add(key);
             const r = relations[key];
             const faded = near && (!near.has(e.from) || !near.has(e.to));
             const opacity = faded ? .075 : .22 + .53 * e.weight;
@@ -175,5 +184,14 @@ export function chart(nodes: AtlasNode[], edges: Edge[], s: State, db: Map<strin
         labels(pts,db,s.selected,22,near).filter(l=>inside(l,bounds)).map(l =>
             `<text class="nodeLabel" data-node="${html(l.id)}" x="${l.x+2}" y="${l.y+18}" textLength="${l.w-4}" lengthAdjust="spacingAndGlyphs">${html(l.text)}</text>`).join('');
     const base = s.view==='matrix' ? marketAxes() : s.view==='timeline' ? timeAxes() : graph ? '' : axes(mobile);
-    return { points:pts, svg:`<svg id="plot" class="${mobile ? 'mobileSamplePlot' : ''}" viewBox="0 0 ${width} ${height}" role="group" aria-label="音乐谱系分析图"><defs>${markers}</defs><g id="scene">${base}${legends(s.view)}${lines.join('')}${s.view==='quadrant' && s.scope!=='guide' ? trail(nodes,s.year) : ''}${dots}${captions}</g></svg>` };
+    const centroid = s.view==='quadrant' && s.scope!=='guide' ? trail(nodes,s.year) : '';
+    const kinds = new Set(pts.map(p => db.get(p.id)!.kind));
+    const shapes = Array.from(kinds, kind => shapeNames[kind]).join('，');
+    const outside = s.view==='matrix' ? nodes.filter(n => n.kind==='album').length - pts.length : 0;
+    const notes = [chartNotes[s.view], shapes && shapes+'。',
+        s.view==='timeline' && visibleRelations.size>0 && '箭头连接跨分支的风格、影响或传播关系。',
+        centroid && '金色轨迹连起当年及更早的艺人和专辑样本的平均位置。',
+        outside > 0 && '当前另有 '+outside+' 张专辑列在图外目录。'].filter(Boolean).join('');
+    const title = s.scope==='guide' ? guides[s.view].title : views[s.view];
+    return { points:pts, svg:`<svg id="plot" class="${mobile ? 'mobileSamplePlot' : ''}" viewBox="0 0 ${width} ${height}" role="group" aria-labelledby="plot-title" aria-describedby="plot-description"><title id="plot-title">${html(title)}</title><desc id="plot-description">${html(notes)}</desc><defs>${markers}</defs><g id="scene">${base}${relationLegend(visibleRelations,s.view)}${lines.join('')}${centroid}${dots}${captions}</g></svg>` };
 }

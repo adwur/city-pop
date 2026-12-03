@@ -11,7 +11,7 @@ export interface State extends Filters {
     pins: string[];
     scope: Scope;
 }
-export const views: Record<string,string> = {quadrant:'听感地图',graph:'幕后关系',timeline:'音乐年表',matrix:'流行反差'};
+export const views: Record<string,string> = {quadrant:'听感地图',graph:'幕后关系',timeline:'音乐年表',matrix:'唱片流传'};
 export const initial: State = {
     view:'quadrant',year:2025,kind:'',branch:'',query:'',certainty:'',selected:'for-you',theme:'paper',depth:1,hub:'',pins:[],scope:'guide'
 };
