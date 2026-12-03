@@ -1,5 +1,9 @@
 # City Pop & AOR Lineage Atlas · 迭代日志
 
+## 2026-12-03 海岸日景
+
+首页恢复「海岸」与「夜色」的双幅摄影。左页改用 663highland 在冲绳宫古岛与那霸前滨拍摄的日景，右页沿用 Insightwm 的东京日本桥夜景。手机取景保留沙滩的斜线和远处的白帆船。两张照片的来源、署名和许可列在页脚。[与那霸前滨摄影](https://commons.wikimedia.org/wiki/File:Yonahamaehama_Miyakojima_Okinawa_Japan02bs3s4592.jpg) · [日本桥夜景摄影](https://commons.wikimedia.org/wiki/File:Traffic_in_Nihonbashi_at_Night.jpg)
+
 ## 2026-12-03 原版唱片封面
 
 首页改用两张日本 LP 的正面。《For You》采用 1982 年 Air Records 的 RAL-8801 封套扫描，插画为铃木英人所绘。《Reflections》采用 1981 年 Express 的 ETP-90058 封面，并与带腰封的实物照片核对。两幅图保留完整构图，点击进入对应唱片档案。[《For You》封套档案](https://musicbrainz.org/release/a2f8424d-552b-4d0d-ba5a-aa43fac1fbc7/cover-art) · [《Reflections》封套档案](https://www.suruga-ya.jp/product/detail/252004010) · [《Reflections》实物照片](https://lightnup-records.com/products/lnu0000002241)
