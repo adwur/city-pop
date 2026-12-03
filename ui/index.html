@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#F4F1E9"><title>City Pop &amp; AOR · 音乐图谱</title><!--CSS-->
+  <meta name="theme-color" content="#F7F7F2"><title>City Pop &amp; AOR · 音乐图谱</title><!--CSS-->
 </head>
 <body>
 <header class="mast"><div class="mastInner">
@@ -11,15 +11,21 @@
 </div></header>
 <main>
   <section class="cover" aria-labelledby="coverTitle">
-    <div class="coverText">
-      <h1 id="coverTitle">海岸与夜色</h1>
-      <p>从山下达郎到寺尾聪，听六张日本 City Pop 唱片里的海岸与城市，追溯它们的录音与流传。</p>
-      <div class="coverActions">
-        <button id="startGuide" class="primary">从六张唱片开始 <span aria-hidden="true">↓</span></button>
-        <button class="directoryJump" id="directoryJump">浏览选集曲目 <span aria-hidden="true">↘</span></button>
-      </div>
+    <h1 class="visually-hidden" id="coverTitle">海岸与夜色</h1>
+    <div class="gatefold">
+      <button class="sleeve sleeve-coast" type="button" data-feature="for-you" aria-label="海岸，查看山下达郎的 For You 唱片档案">
+        <span class="sleeve-image"><img src="HARBOR_IMAGE" width="1100" height="443" alt="从镰仓腰越海岸望向江之岛，夕阳倒映在海面上。"><span class="sleeve-title" aria-hidden="true">海岸</span></span>
+        <span class="sleeve-caption"><span class="sleeve-record" lang="en">For You</span><span class="sleeve-credit">山下达郎 <time>1982</time></span><span class="sleeve-arrow" aria-hidden="true">↗</span></span>
+      </button>
+      <button class="sleeve sleeve-city" type="button" data-feature="reflections" aria-label="夜色，查看寺尾聪的 Reflections 唱片档案">
+        <span class="sleeve-image"><img src="TOKYO_IMAGE" width="1400" height="790" alt="暮色中的东京日本桥昭和通，红白车灯在两排楼宇之间拉出长线。"><span class="sleeve-title" aria-hidden="true">夜色</span></span>
+        <span class="sleeve-caption"><span class="sleeve-record" lang="en">Reflections</span><span class="sleeve-credit">寺尾聪 <time>1981</time></span><span class="sleeve-arrow" aria-hidden="true">↗</span></span>
+      </button>
     </div>
-    <figure class="coverImage"><img src="HARBOR_IMAGE" alt="夕阳下，从镰仓腰越海岸望向江之岛。" width="1100" height="443"><figcaption>镰仓 · 腰越海岸，2015</figcaption></figure>
+    <div class="coverFoot">
+      <p>《Sparkle》的切分吉他与《ルビーの指環》的贝斯线，是这张听感地图的两个起点。</p>
+      <div class="coverActions"><button id="startGuide" class="primary">进入听感地图 <span aria-hidden="true">↓</span></button><button class="directoryJump" id="directoryJump">浏览选集曲目 <span aria-hidden="true">↘</span></button></div>
+    </div>
   </section>
   <nav id="views" aria-label="图谱视图"></nav>
   <section id="explorer" aria-label="音乐研究图谱">
@@ -52,7 +58,7 @@
     <label for="trackSearch">在选集里找歌或艺人</label><input id="trackSearch" type="search" placeholder="例如 Blind Curve、村田有美、Pacific Breeze"><p id="trackStatus" role="status"></p><div id="editionList"></div>
     <p>关于 City Pop 在不同时期的命名与再评价，可参阅 <a href="https://ir.library.osaka-u.ac.jp/repo/ouka/all/98477/" target="_blank" rel="noreferrer">大阪大学学术库的类型史讨论</a>。</p>
   </details>
-  <footer><span>City Pop &amp; AOR Lineage Atlas</span><span id="stats"></span><span class="photoCredit">封面摄影 <a href="https://commons.wikimedia.org/wiki/File:Kamakura_Enoshima_20151124.jpg" target="_blank" rel="noreferrer">Antilovsky</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>（缩放与裁切）</span></footer>
+  <footer><span>City Pop &amp; AOR Lineage Atlas</span><span id="stats"></span><span class="photoCredit">腰越海岸摄影 <a href="https://commons.wikimedia.org/wiki/File:Kamakura_Enoshima_20151124.jpg" target="_blank" rel="noreferrer">Antilovsky</a> · 日本桥昭和通摄影 <a href="https://commons.wikimedia.org/wiki/File:Traffic_in_Nihonbashi_at_Night.jpg" target="_blank" rel="noreferrer">Insightwm</a> · 两图均经裁切与缩放，采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> 许可</span></footer>
 </main>
 <dialog id="recordReader" aria-labelledby="readerTitle">
   <div class="reader-top"><div><p id="readerMeta"></p><h2 id="readerTitle" tabindex="-1"></h2></div><button type="button" id="readerClose" aria-label="关闭档案内页">关闭 <span aria-hidden="true">×</span></button></div>

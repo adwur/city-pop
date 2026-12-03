@@ -10,14 +10,17 @@ const fontDir = 'ui/fonts/';
 const fontCss = fs.readFileSync(fontDir + 'title-fonts.css', 'utf8')
   .replace(/__FONT_([a-z-]+)__/g, (_, name) =>
     'data:font/woff2;base64,' + fs.readFileSync(fontDir + name + '.woff2').toString('base64'));
-const fontNotices = ['baskervville-OFL.txt', 'noto-serif-cjk-OFL.txt']
+const fontNotices = ['archivo-black-OFL.txt', 'baskervville-OFL.txt', 'noto-serif-cjk-OFL.txt']
   .map(file => '/*\n' + fs.readFileSync(fontDir + file, 'utf8') + '\n*/')
   .join('\n');
 const styles = [fontCss, ...['style', 'plot', 'detail'].map(name =>
   fs.readFileSync('ui/' + name + '.css', 'utf8')), fontNotices].join('\n');
-const cover='data:image/jpeg;base64,'+fs.readFileSync('ui/koshigoe-coast.jpg').toString('base64');
+function embeddedPhoto(filename) {
+  return 'data:image/jpeg;base64,' + fs.readFileSync('ui/' + filename).toString('base64');
+}
 const html=fs.readFileSync('ui/index.html','utf8')
-  .replace('HARBOR_IMAGE',()=>cover)
+  .replace('HARBOR_IMAGE',()=>embeddedPhoto('koshigoe-coast.jpg'))
+  .replace('TOKYO_IMAGE',()=>embeddedPhoto('tokyo-night.jpg'))
   .replace('<!--CSS-->',()=>'<style>'+styles+'</style>')
   .replace('<!--JS-->',()=>'<script>'+boot+modules.replace(/<\/script/gi,'<\\/script')+"\nload('app');</script>");
 fs.mkdirSync('dist',{recursive:true});

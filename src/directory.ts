@@ -44,7 +44,9 @@ export function directory(nodes:AtlasNode[], term:string) {
             return '<li value="'+(i+1)+'"><div><strong>'+html(title)+'</strong><span>'+html(credit)+'</span></div>'+links+'</li>';
         });
         if (!items.length) return '';
-        return '<details class="edition"'+(query?' open':'')+'><summary><b>'+html(edition.name)+'</b> <span>'+edition.year+' · '+items.length+' 曲</span></summary>'+
+        const first=edition.tracks[0];
+        const preview=query?'':'<small class="edition-preview">首曲　'+html(first[1])+' <span>／ '+html(first[0])+'</span></small>';
+        return '<details class="edition"'+(query?' open':'')+'><summary><b>'+html(edition.name)+'</b><span class="edition-count">'+edition.year+' · '+edition.tracks.length+' 曲</span>'+preview+'</summary>'+
             '<p>'+html(edition.label)+' · '+html(edition.catalog)+'　<a href="'+html(edition.source)+'" target="_blank" rel="noreferrer">'+(edition.trackSource?'厂牌版本信息':'厂牌曲目表')+' ↗</a>' +
             (edition.trackSource?'　<a href="'+html(edition.trackSource)+'" target="_blank" rel="noreferrer">核对 LP 曲序 ↗</a>':'')+'</p><ol>'+items.join('')+'</ol></details>';
     }).join('');

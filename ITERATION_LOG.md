@@ -1,5 +1,11 @@
 # City Pop & AOR Lineage Atlas · 迭代日志
 
+## 2026-12-03 封面与唱片目录
+
+首页两幅摄影各自通往一张唱片。镰仓腰越的夕照对应山下达郎《For You》，东京日本桥昭和通的暮色对应寺尾聪《Reflections》。左右构图参考《POPEYE》第 914 期的双页插画。唱片档案依原名、发行年、署名安排字号与对齐，参考 Art Platform Japan 的田中一光藏品页。选集目录借鉴 Light in the Attic 的《Pacific Breeze》唱片页，合拢时可读首曲与演唱者，打开后按原曲序浏览。[POPEYE](https://popeyemagazine.jp/post-161614/) · [Art Platform Japan](https://artplatform.go.jp/ja/collections/W762914) · [Light in the Attic](https://lightintheattic.net/products/pacific-breeze-japanese-city-pop-aor-boogie-1976-1986)
+
+两幅实景摄影分别拍于 2015 年与 2024 年，用作听感入口。裁切和缩放后的相片随单文件 HTML 分发，摄影者和许可列在网页页脚。[Antilovsky 的腰越海岸摄影](https://commons.wikimedia.org/wiki/File:Kamakura_Enoshima_20151124.jpg) · [Insightwm 的日本桥摄影](https://commons.wikimedia.org/wiki/File:Traffic_in_Nihonbashi_at_Night.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
 ## 2026-12-03 阅读版式
 
 右栏保留作品简介，署名、发行与传播、听感坐标和出处各自打开同一份宽版档案内页。可用 Esc 关闭并回到原入口。两份档案的对照移至图下整行，手机依次显示。在 1440px 宽的 Chromium 窗口里，对照山下达郎与林哲司并打开长署名时，旧版图下曾多出 6388px 空白。新版开启内页前后地图位置和尺寸一致。桌面、平板和手机分别测了最后一条出处的可达性、返回焦点和对照布局。

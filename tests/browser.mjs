@@ -37,6 +37,19 @@ async function typeSearch(selector, term) {
   await send('Input.dispatchKeyEvent',{type:'keyUp',key:'a',code:'KeyA',windowsVirtualKeyCode:65,modifiers:2},session);
   await send('Input.insertText',{text:term},session);
 }
+async function checkCoverLinks() {
+  // Visit the night record first so the return to For You also proves that the first cover changed the selection.
+  for (const [id,title,performer] of [['reflections','Reflections','寺尾聪'],['for-you','For You','山下达郎']]) {
+    await clickVisible('.cover [data-feature="'+id+'"]');
+    const detail=await js(`(() => {
+      const card=document.querySelector('#detail');
+      return {title:card.querySelector('.record-header h3').textContent,
+        artist:card.querySelector('.record-byline [data-node]').textContent,
+        focused:document.activeElement===card,scope:document.querySelector('#scopeGuide').getAttribute('aria-pressed')};
+    })()`);
+    assert.deepEqual(detail,{title,artist:performer,focused:true,scope:'true'},'封面应打开对应唱片的精选档案 '+title);
+  }
+}
 async function readerLayout() {
   return js(`(() => {
     const box = selector => {
@@ -118,6 +131,20 @@ try{
  await waitFor("document.querySelectorAll('.mark').length===6",'初次访问应展示 6 张精选唱片');
  assert.ok(await js("/for you/i.test(document.querySelector('#detail').textContent)"),'初选 For You 研究卡');
  assert.ok(await js("['filtersPanel','toolsPanel'].every(id=>!document.getElementById(id).open)"),'研究工具默认收起');
+ const embeddedCovers=await js(`(async()=>{
+   const images=[...document.querySelectorAll('.cover button[data-feature] img')];
+   await Promise.all(images.map(image=>image.decode()));
+   return images.length===2 && new Set(images.map(image=>image.currentSrc)).size===2 &&
+     images.every(image=>image.currentSrc.startsWith('data:image/') && image.complete &&
+       image.naturalWidth>0 && image.naturalHeight>0 && image.alt.trim().length>0);
+ })()`);
+ assert.ok(embeddedCovers,'离线 HTML 应可解码两张不同的嵌入照片，并各有替代文字');
+ for(const width of [1440,1024,390,320]) {
+   await send('Emulation.setDeviceMetricsOverride',{width,height:width>=1024?900:844,deviceScaleFactor:1,mobile:false},session);
+   assert.ok(await js('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1'),'双封面横向溢出 '+width);
+   await checkCoverLinks();
+ }
+ await send('Emulation.clearDeviceMetricsOverride',{},session);
  await clickVisible('#startGuide');
  const openGuideQuestion=await js("document.querySelector('#viewTitle').textContent.trim()");
  assert.ok(openGuideQuestion.length>3);
@@ -155,6 +182,21 @@ try{
  await clickVisible('#theme');
  await clickVisible('#directoryJump');
  assert.ok(await js("document.getElementById('researchDirectory').open && document.activeElement.id==='trackSearch'"),'首页入口应展开曲目目录并聚焦搜索框');
+ assert.ok(await js(`(() => {
+   const editions=[...document.querySelectorAll('#editionList details.edition')];
+   return editions.length>1 && editions.every(edition=>{
+     const preview=edition.querySelector('summary .edition-preview');
+     const first=edition.querySelector('ol li');
+     return !edition.open && preview?.checkVisibility() &&
+       preview.textContent.includes(first.querySelector('strong').textContent) &&
+       preview.textContent.includes(first.querySelector('span').textContent);
+   });
+ })()`),'每张收起的选集应显示其原版第一曲和艺人');
+ const firstEdition='#editionList .edition:first-child';
+ await clickVisible(firstEdition+' > summary');
+ assert.ok(await js("document.querySelector('#editionList .edition').open && !document.querySelector('#editionList .edition-preview').checkVisibility() && document.querySelector('#editionList .edition li:first-child strong').checkVisibility() && document.querySelector('#editionList .edition li:first-child strong').textContent==='I Say Who'"),'展开 Pacific Breeze 后应显示原曲目，并隐藏重复的首曲预览');
+ await clickVisible(firstEdition+' > summary');
+ assert.ok(await js("document.querySelector('#editionList .edition-preview').checkVisibility() && !document.querySelector('#editionList .edition').open"),'收起选集后应恢复首曲预览');
  await typeSearch('#trackSearch','Blind Curve');
  const match=await js(`(() => {
    const rows=[...document.querySelectorAll('#editionList li')];

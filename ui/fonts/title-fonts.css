@@ -1,4 +1,11 @@
 @font-face {
+  font-family: "Atlas Display";
+  src: url("__FONT_archivo-black-latin__") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
   font-family: "Atlas Baskervville";
   src: url("__FONT_baskervville-latin__") format("woff2");
   font-style: normal;
@@ -20,6 +27,7 @@
   font-display: swap;
 }
 :root {
+  --atlas-display-font: "Atlas Display", "Arial Black", Arial, sans-serif;
   --atlas-title-font: "Atlas Baskervville", "Atlas Noto Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, Georgia, serif;
 }
 #coverTitle, #viewTitle, .mast .identity strong, #researchDirectory > summary {

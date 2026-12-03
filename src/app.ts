@@ -38,14 +38,14 @@ const descriptions: Record<string, string> = { quadrant: '横轴从欧美音乐�
 const confidence = { verified: '有据可查', consensus: '常见判断', debatable: '归类有争议' };
 let searchActive = false;
 let visibleIds = new Set<string>();
-function choiceButton(n: AtlasNode) {
+function choiceButton(n: AtlasNode, showYear=false) {
     const name=n.kind==='album'?n.en:n.zh;
-    return '<button data-node="'+html(n.id)+'" aria-pressed="'+(n.id===s.selected)+'">'+html(name)+'</button>';
+    return '<button data-node="'+html(n.id)+'" aria-pressed="'+(n.id===s.selected)+'">'+html(name)+(showYear?'<time>'+n.year+'</time>':'')+'</button>';
 }
 function displayChoices(list: AtlasNode[]) {
-    if(s.view!=='quadrant') return list.map(choiceButton).join('');
+    if(s.view!=='quadrant') return list.map(n=>choiceButton(n)).join('');
     return [{name:'偏日间海岸',items:list.filter(n=>n.y>=0)},{name:'偏夜间都市',items:list.filter(n=>n.y<0)}]
-        .map(group=>'<div class="choiceGroup"><small>'+group.name+'</small><div>'+group.items.map(choiceButton).join('')+'</div></div>').join('');
+        .map(group=>'<div class="choiceGroup"><small>'+group.name+'</small><div>'+group.items.map(n=>choiceButton(n,true)).join('')+'</div></div>').join('');
 }
 function update(part: Partial<State>) {
     s = {...s, ...part};
@@ -56,13 +56,13 @@ function focusExplorer() {
     el('viewTitle').focus({preventScroll:true});
     el('views').scrollIntoView({block:'start',behavior:'instant'});
 }
-function openGuide(view:string) {
+function openGuide(view:string, selected=guides[view].selected) {
     stopPlay();
     camera=home();
     lassoOn=false;
     lassoIds=[];
     searchActive=false;
-    update({view,scope:'guide',kind:'',branch:'',year:2025,certainty:'',query:'',hub:'',depth:1,selected:guides[view].selected});
+    update({view,scope:'guide',kind:'',branch:'',year:2025,certainty:'',query:'',hub:'',depth:1,selected});
 }
 function selectNode(id:string, fromMap=false) {
     if(!db.has(id)) return;
@@ -142,7 +142,7 @@ function render() {
     if (unplotted.length) {
         const allUnknown = unplotted.every(n => n.commercial === 'unknown' && (!n.revival_basis || n.revival_basis === 'unknown'));
         missing.querySelector('summary')!.textContent = (allUnknown ? '两项均缺专辑资料' : '图外唱片目录') + ' · ' + unplotted.length + ' 张';
-        missing.querySelector('.chips')!.innerHTML = unplotted.map(choiceButton).join('');
+        missing.querySelector('.chips')!.innerHTML = unplotted.map(n=>choiceButton(n)).join('');
         el('count').textContent = (filtered.length - unplotted.length) + ' 张在图中 · ' + unplotted.length + ' 张在目录';
     }
     el('caption').textContent = descriptions[s.view];
@@ -370,6 +370,14 @@ function updateStats() {
 updateStats();
 el('theme').onclick = () => update({ theme: s.theme === 'slate' ? 'paper' : 'slate' });
 el('clear').onclick = () => update({ scope:'all', kind: '', branch: '', query: '', year: 2025, hub: '', certainty: '' });
+document.querySelectorAll<HTMLButtonElement>('.cover [data-feature]').forEach(button=>{
+    button.onclick=()=>{
+        openGuide('quadrant',button.dataset.feature);
+        el('detail').focus({preventScroll:true});
+        const target=matchMedia('(max-width: 780px)').matches?el('detail'):el('explorer');
+        target.scrollIntoView({block:'start',behavior:'instant'});
+    };
+});
 el('startGuide').onclick=()=>{openGuide('quadrant');focusExplorer();};
 el('scopeGuide').onclick=()=>openGuide(s.view);
 el('scopeAll').onclick=()=>{stopPlay();lassoOn=false;lassoIds=[];camera=home();update({scope:'all'});};

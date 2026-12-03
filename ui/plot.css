@@ -1,9 +1,16 @@
-#plot .axisEnd { font-size: 15px; fill: var(--ink); font-weight: 600; }
+#plot .axisEnd { font-size: 15px; fill: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
 #plot .axisEnd[x="32"], #plot .axisEnd[x="969"] { font-size: 13px; }
 #plot .sampleTitle { font: 600 20px Georgia, serif; stroke-width: 3px; }
 #plot .sampleCredit { font: 14px system-ui, sans-serif; fill: var(--muted); stroke-width: 3px; }
 #plot .positionLeader { pointer-events: none; opacity: .72; }
-#plot .selectedRing { stroke: var(--blue); stroke-width: 1.6; }
+#plot .selectedRing {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  pointer-events: none;
+}
+#plot .mark:focus-visible > circle:first-of-type { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 3 2; }
+#plot.mobileSamplePlot .selectedRing { stroke-width: 3.3; }
 #plot .relation { fill: none; }
 #plot .sampleName { font: 600 16px system-ui, sans-serif; stroke-width: 3px; }
 #plot .mobileSampleTitle { font: 600 40px Georgia, serif; stroke-width: 3px; }
