@@ -2,7 +2,7 @@ import {directory, trackCount} from './directory';
 import {editions} from './data/listening-index';
 import {marketGroups} from './market';
 import {card, originalTitle, readerPage} from './detail';
-import type {ReaderSection} from './detail';
+import type {AlbumCover, ReaderSection} from './detail';
 import {guides} from './guide';
 import { svgSnapshot, pngSnapshot } from './snapshot';
 import { bindCamera, home, zoom, directional } from './camera';
@@ -34,6 +34,7 @@ let db = new Map(nodes.map(n => [n.id, n]));
 let index = createIndex(nodes);
 let s = decode(location.hash);
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id)! as T;
+const albumArt = new Map<string,AlbumCover>(Object.entries(JSON.parse(el('albumArt').textContent!)));
 const chartNotes: Record<string, string> = {
     quadrant:'听感坐标由编者判断。标记挪开时，细线连回原坐标。',
     matrix:'首发成绩取日本专辑榜位或有统计时段的销量。再发现按证据类型分行，同格内的位置只为排版。',
@@ -153,7 +154,7 @@ function render() {
     el('canvas').innerHTML = filtered.length ? chart(filtered, effectiveEdges, s, db).svg : '<div class="empty">没有符合条件的档案。 <button type="button" data-clear-filters>清除筛选</button></div>';
     const chosen = db.get(s.selected);
     el('detail').hidden=!chosen;
-    el('detail').innerHTML = chosen ? card(chosen,edges,db) : '';
+    el('detail').innerHTML = chosen ? card(chosen,edges,db,false,albumArt.get(chosen.id)) : '';
     el('chartTools').innerHTML = s.view === 'graph' ? ['所有关联','一层关联','两层关联'].map((name,d) => '<button data-depth="' + d + '" aria-pressed="' + (s.depth === d) + '">' + name + '</button>').join('') : '';
     const hubs = nodes.filter(n => n.kind === 'artist' && edges.some(e => e.from === n.id && creditRoles.has(e.role))).sort((a, b) => a.zh.localeCompare(b.zh, 'zh'));
     el('filterExtra').innerHTML = '<label>按幕后人物 <select id="hub"><option value="">全部关联</option>' + hubs.map(n => '<option value="' + html(n.id) + '" ' + (n.id === s.hub ? 'selected' : '') + '>' + html(n.zh) + '</option>').join('') + '</select></label>';
@@ -188,7 +189,7 @@ function render() {
     desk.dataset.pins=pinned.join('/');
     desk.hidden=!pinned.length;
     if(pinned.length) {
-        const pair=pinned.map(id=>'<article>'+card(db.get(id)!,edges,db,true)+
+        const pair=pinned.map(id=>'<article>'+card(db.get(id)!,edges,db,true,albumArt.get(id))+
             '<button class="compare-remove" data-unpin="'+html(id)+'">移除 '+html(originalTitle(db.get(id)!))+'</button></article>').join('');
         const opened=samePins?savedOpen:pinned.length===2;
         desk.innerHTML='<details class="savedPair"'+(opened?' open':'')+'><summary>档案对照 <small>'+pinned.length+
@@ -305,7 +306,7 @@ let triggerRegion='detail';
 
 function displayReaderSection(section:ReaderSection) {
     if(!readerRecord) return;
-    const page=readerPage(readerRecord,edges,db,section);
+    const page=readerPage(readerRecord,edges,db,section,albumArt.get(readerRecord.id)?.source);
     el('readerNav').innerHTML=page.nav;
     el('readerContent').innerHTML=page.content;
     reader.scrollTop=0;

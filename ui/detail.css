@@ -26,6 +26,15 @@
   text-wrap: pretty;
 }
 .record-header h3 { margin: .63rem 0 .22rem; font-size: clamp(2rem, 3.2vw, 3.25rem); line-height: 1.11; letter-spacing: -.033em; font-weight: 560; }
+.record-identity {
+  display:grid;
+  grid-template-columns:clamp(84px,34%,160px) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(10px,1.3vw,19px);
+  padding-top:.65rem;
+}
+.record-identity h3 { margin-top:0; font-size:clamp(1.65rem,2.55vw,2.7rem); }
+.record-cover { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:contain; }
 .record-meta, .record-byline, .record-works > div, .record-pin-line {
   display: flex;
   flex-wrap: wrap;

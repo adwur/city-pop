@@ -18,9 +18,13 @@ const styles = [fontCss, ...['style', 'plot', 'detail'].map(name =>
 function embeddedPhoto(filename) {
   return 'data:image/jpeg;base64,' + fs.readFileSync('ui/' + filename).toString('base64');
 }
+const coverSources = JSON.parse(fs.readFileSync('ui/album-art/sources.json', 'utf8'));
+const albumArt = Object.fromEntries(Object.entries(coverSources).map(([id, source]) =>
+  [id, {image: embeddedPhoto('album-art/' + id + '.jpg'), source}]));
 const html=fs.readFileSync('ui/index.html','utf8')
   .replace('DAYLIGHT_COAST_IMAGE',()=>embeddedPhoto('daylight-coast.jpg'))
   .replace('TOKYO_IMAGE',()=>embeddedPhoto('tokyo-night.jpg'))
+  .replace('<!--ALBUM_ART-->',()=>JSON.stringify(albumArt).replace(/</g,'\\u003c'))
   .replace('<!--CSS-->',()=>'<style>'+styles+'</style>')
   .replace('<!--JS-->',()=>'<script>'+boot+modules.replace(/<\/script/gi,'<\\/script')+"\nload('app');</script>");
 fs.mkdirSync('dist',{recursive:true});

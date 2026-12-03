@@ -1,5 +1,9 @@
 # City Pop & AOR Lineage Atlas · 迭代日志
 
+## 2026-12-03 唱片档案封面
+
+首页两幅景观下方的唱片图签已移除。图谱中收录的 136 张专辑均配有离线封面，选择唱片后，档案摘要和对照栏会显示对应图片。封面出处可在档案的「资料出处」中查阅。部分图版采用同一张专辑的再版封面，档案年份仍指初次发行。[逐张来源](ui/album-art/sources.json)
+
 ## 2026-12-03 海岸日景
 
 首页恢复「海岸」与「夜色」的双幅摄影。左页改用 663highland 在冲绳宫古岛与那霸前滨拍摄的日景，右页沿用 Insightwm 的东京日本桥夜景。手机取景保留沙滩的斜线和远处的白帆船。两张照片的来源、署名和许可列在页脚。[与那霸前滨摄影](https://commons.wikimedia.org/wiki/File:Yonahamaehama_Miyakojima_Okinawa_Japan02bs3s4592.jpg) · [日本桥夜景摄影](https://commons.wikimedia.org/wiki/File:Traffic_in_Nihonbashi_at_Night.jpg)

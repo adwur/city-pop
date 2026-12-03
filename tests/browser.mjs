@@ -1,4 +1,5 @@
 // Test the shipped HTML on a loopback-only ephemeral fixture server, including real SVG geometry and animation frame scheduling.
+import {createHash} from 'node:crypto';
 import {spawn} from 'node:child_process';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {createServer} from 'node:http';import assert from 'node:assert/strict';
 const fixture=createServer((req,res)=>{if(req.url!=='/'){res.writeHead(404).end();return;}res.writeHead(200,{'content-type':'text/html;charset=utf-8'});res.end(fs.readFileSync('dist/index.html'));});
 await new Promise(resolve=>fixture.listen(0,'127.0.0.1',resolve));
@@ -58,6 +59,54 @@ async function checkSceneAssets() {
     assert.ok(bytes.equals(fs.readFileSync('ui/'+photo)),'唱片入口应使用对应的摄影源文件 '+label);
   }
 }
+async function checkArtworkCatalog() {
+  const result=await js(`(async()=>{
+    const albums=load('data/catalog').nodes.filter(node=>node.kind==='album').map(node=>node.id).sort();
+    const manifest=JSON.parse(document.getElementById('albumArt').textContent);
+    const failures=[],digests={};
+    for(let start=0;start<albums.length;start+=8) {
+      await Promise.all(albums.slice(start,start+8).map(async id=>{
+        const art=manifest[id];
+        if(!art?.image.startsWith('data:image/jpeg;base64,') || !/^https?:/.test(art.source)) {
+          failures.push(id);return;
+        }
+        const img=new Image();img.src=art.image;
+        try {
+          await img.decode();
+          if(!img.naturalWidth || !img.naturalHeight) failures.push(id);
+          const bytes=await (await fetch(art.image)).arrayBuffer();
+          const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+          digests[id]=Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('');
+        }
+        catch { failures.push(id); }
+      }));
+    }
+    return {albums,keys:Object.keys(manifest).sort(),failures,digests,
+      sources:Object.fromEntries(Object.entries(manifest).map(([id,art])=>[id,art.source]))};
+  })()`);
+  assert.deepEqual(result.keys,result.albums,'离线封面目录须覆盖每张正式唱片');
+  assert.deepEqual(result.failures,[],'所有正式唱片须有可离线解码的 JPEG 与可核对的出处');
+  assert.deepEqual(result.sources,JSON.parse(fs.readFileSync('ui/album-art/sources.json','utf8')),'打包后的封面与来源按唱片 ID 对应');
+  for(const id of result.albums) {
+    const bytes=fs.readFileSync('ui/album-art/'+id+'.jpg');
+    assert.equal(result.digests[id],createHash('sha256').update(bytes).digest('hex'),'档案应内嵌它自己的 JPEG '+id);
+  }
+}
+async function checkRecordJacket(id,selector='#detail') {
+  const valid=await js(`(async()=>{
+    const file=document.querySelector(${JSON.stringify(selector)});
+    const images=[...file.querySelectorAll('img.record-cover')];
+    if(images.length!==1 || !images[0].checkVisibility()) return false;
+    const image=images[0], id=${JSON.stringify(id)};
+    const node=load('data/catalog').nodes.find(n=>n.id===id);
+    const manifest=JSON.parse(document.getElementById('albumArt').textContent);
+    await image.decode();
+    const alt=image.alt.normalize('NFKC').toLowerCase();
+    return image.naturalWidth>0 && image.naturalHeight>0 && image.currentSrc===manifest[id].image &&
+      [node.ja,node.en].some(name=>alt.includes(name.normalize('NFKC').toLowerCase()));
+  })()`);
+  assert.ok(valid,'档案应显示对应专辑的可读封面 '+id+' '+selector);
+}
 async function checkSceneLinks(width) {
   const aligned=await js(`(() => {
     const left=document.querySelector('.cover button[data-feature="for-you"]').getBoundingClientRect();
@@ -72,6 +121,21 @@ async function checkSceneLinks(width) {
       const entry=document.querySelector(${JSON.stringify(selector)});
       entry.scrollIntoView({block:'center',behavior:'instant'});
       const image=entry.querySelector('img');
+      const visibleText=[...entry.querySelectorAll('*')].filter(el=>{
+        const r=el.getBoundingClientRect();
+        return !el.children.length && r.width>1 && r.height>1 &&
+          el.checkVisibility({opacityProperty:true,visibilityProperty:true});
+      }).map(el=>el.textContent).join(' ').toLowerCase();
+      const accessibleName=entry.getAttribute('aria-label') ||
+        (entry.getAttribute('aria-labelledby')||'').split(' ').map(id=>document.getElementById(id)?.textContent??'').join(' ');
+      if(!accessibleName.toLowerCase().includes(${JSON.stringify(title.toLowerCase())}) ||
+         visibleText.includes(${JSON.stringify(title.toLowerCase())}) || visibleText.includes(${JSON.stringify(artist)}) ||
+         /198[12]/.test(visibleText)) return false;
+      const arrow=entry.querySelector('.sleeve-arrow,svg[aria-hidden=true]');
+      if(!arrow?.checkVisibility({visibilityProperty:true,opacityProperty:true})) return false;
+      const surface=image.getBoundingClientRect(), icon=arrow.getBoundingClientRect();
+      if(!icon.width || !icon.height || icon.left<surface.left-1 || icon.right>surface.right+1 ||
+         icon.top<surface.top-1 || icon.bottom>surface.bottom+1) return false;
       const heading=[...entry.querySelectorAll('*')].find(el=>!el.children.length && el.textContent.trim()===${JSON.stringify(label)});
       if(!heading?.checkVisibility({visibilityProperty:true,opacityProperty:true})) return false;
       const letters=new Range();letters.selectNodeContents(heading);
@@ -81,7 +145,7 @@ async function checkSceneLinks(width) {
         return text.left>=r.left-1 && text.right<=r.right+1 && text.top>=r.top-1 && text.bottom<=r.bottom+1;
       });
     })()`);
-    assert.ok(readable,'摄影画面内应完整显示场景标题 '+label+' '+width);
+    assert.ok(readable,'摄影入口应显示场景标题和箭头，屏幕阅读名称应包含唱片名 '+label+' '+width);
     await clickVisible(selector);
     const detail=await js(`(() => {
       const card=document.querySelector('#detail');
@@ -90,6 +154,7 @@ async function checkSceneLinks(width) {
         focused:document.activeElement===card,scope:document.querySelector('#scopeGuide').getAttribute('aria-pressed')};
     })()`);
     assert.deepEqual(detail,{title,artist,focused:true,scope:'true'},'景观入口应打开对应唱片的精选档案 '+title);
+    await checkRecordJacket(id);
   }
 }
 async function readerLayout() {
@@ -176,6 +241,8 @@ try{
  assert.ok(await js("/for you/i.test(document.querySelector('#detail').textContent)"),'初选 For You 研究卡');
  assert.ok(await js("['filtersPanel','toolsPanel'].every(id=>!document.getElementById(id).open)"),'研究工具默认收起');
  await checkSceneAssets();
+ await checkArtworkCatalog();
+ await checkRecordJacket('for-you');
  for(const width of [1440,1024,390,320]) {
    await send('Emulation.setDeviceMetricsOverride',{width,height:width>=1024?900:844,deviceScaleFactor:1,mobile:false},session);
    assert.ok(await js('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1'),'景观入口横向溢出 '+width);
@@ -203,6 +270,19 @@ try{
  const altId=await js("Array.from(document.querySelectorAll('.guideChoices [data-node]')).find(b=>b.dataset.node!=='for-you').dataset.node");
  await clickVisible('.guideChoices [data-node="'+altId+'"]');
  assert.equal(await js("new URLSearchParams(location.hash.slice(1)).get('selected')"),altId,'点名字与点图形对应同一档案');
+ await checkRecordJacket(altId);
+ await clickVisible('#plot .mark[data-node=variety]');
+ await checkRecordJacket('variety');
+ await clickVisible('#detail [data-reader=sources]');
+ assert.ok(await js(`(() => {
+   const source=JSON.parse(document.getElementById('albumArt').textContent).variety.source;
+   return [...document.querySelectorAll('#recordReader:modal .reader-content a')].some(link=>
+     link.href===source && link.checkVisibility() && link.textContent.includes('封面'));
+ })()`),'在资料出处中可找到所选专辑的封面来源');
+ await closeReader('#detail [data-reader=sources]');
+ await clickVisible('#detail .record-byline [data-node]');
+ assert.ok(await js("document.querySelector('#detail .record-meta').textContent.includes('音乐人') && !document.querySelector('#detail img.record-cover')"),'切换至艺人不能保留刚才的专辑封面');
+ await clickVisible('#scopeGuide');
  await clickVisible('#filtersPanel > summary');
  assert.ok(await js("document.querySelector('#kind').checkVisibility()"),'筛选器展开可用');
  await clickVisible('#filtersPanel > summary');
@@ -270,11 +350,14 @@ try{
  assert.ok(await js("document.querySelector('#detail h3').textContent.includes('菊池桃子') && document.querySelector('#detail .record-meta').textContent.includes('音乐人') && document.activeElement.id==='detail'"),'Blind Curve 的署名应打开菊池桃子档案');
  await clickVisible('#researchDirectory > summary');
 
+ await clickVisible('.cover [data-feature=reflections]');
+ await checkRecordJacket('reflections');
  await typeSearch('#search','晓霖');
  await waitFor("!!document.querySelector('#searchMatches button[data-hit]')?.checkVisibility()", '全库搜索应给出晓霖档案');
  await clickVisible('#searchMatches button[data-hit=xin-ai-2024]');
  assert.ok(await js("document.querySelector('nav [data-view=timeline]').getAttribute('aria-pressed')==='true' && !!document.querySelector('#plot .mark[data-node=xin-ai-2024]')"),'点传播事件须切入时间河流');
  assert.ok(await js("document.querySelector('#detail h3').textContent.includes('晓霖') && document.querySelector('#detail .record-meta').textContent.includes('传播事件') && document.querySelector('#detail .record-meta').textContent.includes('2024') && document.querySelector('#detail .record-note').textContent.trim() && !document.querySelector('#detail [data-reader=axes],#detail .record-axis-words,#detail .record-scale')"),'事件卡显示发生经过并省去音乐双轴');
+ assert.ok(await js("!document.querySelector('#detail img.record-cover')"),'事件档案不能沿用上一张唱片封面');
  assert.ok(await js("document.documentElement.scrollWidth<=innerWidth+1"),'事件时间线与档案在窄屏溢出');
 
  await clickVisible('nav [data-view=matrix]');
@@ -358,6 +441,8 @@ try{
  input('certainty','debatable');take(location.hash.includes('certainty=debatable'),'筛选链接');document.querySelector('#clear').click();
  return true;})()`);
  assert.ok(acts);
+ await checkRecordJacket('reflections','#comparisonDesk .compareGrid > article:first-child');
+ await checkRecordJacket('variety','#comparisonDesk .compareGrid > article:nth-child(2)');
  const navigation=await js(`(async()=>{
    document.querySelector('[data-view=quadrant]').click();
    document.querySelector('#play').click();await new Promise(r=>setTimeout(r,520));
@@ -399,11 +484,35 @@ try{
  const selectedIds=await js("Array.from(document.querySelectorAll('[data-pin]'),b=>b.dataset.pin)");
  assert.ok(box.expected.every(id=>selectedIds.includes(id)),'真实指针圈选应包含拖动区域内的全部节点');
  const imported=await js(`(async()=>{
-   const patch=JSON.parse(localStorage.getItem('lineage-atlas-patch'));const original=load('data/catalog').nodes.find(n=>n.id==='reflections');patch.nodes=[{...original,x:23}];patch.notes.reflections='已导入的笔记';
+   const patch=JSON.parse(localStorage.getItem('lineage-atlas-patch'));
+   const catalog=load('data/catalog');
+   const original=catalog.nodes.find(n=>n.id==='reflections');
+   const unknown={id:'qa-jacketless-record',kind:'album',zh:'无图唱片样本',ja:'無画像のテスト盤',
+     en:'Jacketless test record',aliases:[],year:1981,branch:original.branch,x:0,y:0,confidence:'verified',
+     musicology_note:'用于检验无图档案仍能显示正文。',source:original.source,commercial:'unknown',revival:'unknown',market_note:'无可比市场记录。'};
+   patch.nodes=[{...original,x:23},unknown];
+   const mainArtist=catalog.edges.find(e=>e.to==='reflections' && e.role==='artist');
+   patch.edges.push({...mainArtist,to:unknown.id});patch.notes.reflections='已导入的笔记';
    const data=new DataTransfer();data.items.add(new File([JSON.stringify(patch)],'valid.json',{type:'application/json'}));
    const input=document.querySelector('#importPatch');input.files=data.files;input.dispatchEvent(new Event('change'));
    for(let i=0;i<80&&document.querySelector('#noteStatus').textContent!=='补丁已验证并保存';i++)await new Promise(r=>setTimeout(r,10));
    return JSON.parse(localStorage.getItem('lineage-atlas-patch')).nodes[0]?.x===23&&document.querySelector('#noteStatus').textContent==='补丁已验证并保存';
  })()`);assert.ok(imported,'合法补丁导入');
+ await typeSearch('#search','无图唱片样本');
+ await clickVisible('#searchMatches [data-hit=qa-jacketless-record]');
+ const fallback=await js(`(()=>{
+   const file=document.querySelector('#detail');
+   return file.querySelector('.record-header h3')?.checkVisibility() &&
+     file.querySelector('.record-note')?.textContent.includes('无图档案') &&
+     !file.querySelector('img') && file.querySelector('#pinCurrent')?.checkVisibility();
+ })()`);
+ assert.ok(fallback,'导入没有封面的唱片应显示正文与对比入口');
+ await clickVisible('#pinCurrent');
+ await checkRecordJacket('variety','#comparisonDesk .compareGrid > article:first-child');
+ assert.ok(await js(`(()=>{
+   const file=document.querySelector('#comparisonDesk .compareGrid > article:nth-child(2)');
+   return file.querySelector('.record-header h3')?.checkVisibility() && !file.querySelector('img') &&
+     file.querySelector('[data-record=qa-jacketless-record][data-reader=sources]')?.checkVisibility();
+ })()`),'无图的导入唱片也可以与正式唱片并排阅读');
  console.log(JSON.stringify(outcome));
 }finally{fixture.close();clearTimeout(timeout);cp.kill();await new Promise(r=>cp.exitCode!==null||cp.signalCode!==null?r():cp.once('exit',r));fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:40});}

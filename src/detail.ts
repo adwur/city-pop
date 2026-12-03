@@ -3,6 +3,8 @@ import { markets, missingMarketNote, roles, revivalLabels } from './data/model';
 import {editions} from './data/listening-index';
 import { html } from './chart';
 
+export interface AlbumCover { image: string; source: string; }
+
 const certainty = {
     verified: '有据可查',
     consensus: '通行判断',
@@ -60,8 +62,8 @@ function safeSource(url: string | undefined, label: string) {
     }
 }
 
-function sourceLinks(node: AtlasNode) {
-    const entries = [[node.source, '档案资料'], [node.commercial_source, '发行期商绩'], [node.market_source, '传播记录'], [node.platform_audience?.source, 'Last.fm 听众']] as const;
+function sourceLinks(node: AtlasNode, coverSource?:string) {
+    const entries = [[node.source, '档案资料'], [node.commercial_source, '发行期商绩'], [node.market_source, '传播记录'], [node.platform_audience?.source, 'Last.fm 听众'], [coverSource,'专辑封面']] as const;
     const unique = new Map<string, string[]>();
     for (const [url, label] of entries) {
         if (url) unique.set(url, [...(unique.get(url) ?? []), label]);
@@ -110,7 +112,7 @@ function relationRows(n:AtlasNode, relations:Edge[], db:Map<string,AtlasNode>) {
     }).join('')+'</ul>';
 }
 
-export function readerPage(n:AtlasNode, allEdges:Edge[], db:Map<string,AtlasNode>, requested:ReaderSection) {
+export function readerPage(n:AtlasNode, allEdges:Edge[], db:Map<string,AtlasNode>, requested:ReaderSection, coverSource?:string) {
     const relations=recordRelations(n,allEdges), sections=readerSections(n,relations);
     const active=sections.includes(requested)?requested:sections[0];
     const nav=sections.map(key=>'<button type="button" data-section="'+key+'" aria-controls="readerContent" aria-pressed="'+
@@ -130,12 +132,12 @@ export function readerPage(n:AtlasNode, allEdges:Edge[], db:Map<string,AtlasNode
         body='<p>'+html(n.musicology_note)+'</p>'+scale('欧美音乐','日本本土歌谣',n.x)+scale('夜间都市','日间海岸',n.y)+
             '<p class="record-scale-caption">听感由编者判定，两轴范围均为 −100 至 +100。</p>';
     } else {
-        body='<p>'+html(certainty[n.confidence])+'</p><div class="record-sources">'+sourceLinks(n)+'</div>';
+        body='<p>'+html(certainty[n.confidence])+'</p><div class="record-sources">'+sourceLinks(n,n.kind==='album'?coverSource:undefined)+'</div>';
     }
     return {nav,section:active,content:'<h3 id="readerSectionTitle" class="visually-hidden">'+sectionTitles[active]+'</h3>'+body};
 }
 
-export function card(n:AtlasNode, allEdges:Edge[], db:Map<string,AtlasNode>, compact=false) {
+export function card(n:AtlasNode, allEdges:Edge[], db:Map<string,AtlasNode>, compact=false, cover?:AlbumCover) {
     const relations=recordRelations(n,allEdges);
     const artists=relations.filter(e=>e.role==='artist'&&e.to===n.id).map(e=>db.get(e.from)).filter((v):v is AtlasNode=>!!v);
     const works=relations.filter(e=>e.role==='artist'&&e.from===n.id).map(e=>db.get(e.to))
@@ -144,8 +146,13 @@ export function card(n:AtlasNode, allEdges:Edge[], db:Map<string,AtlasNode>, com
     const kind={album:'专辑', artist:'音乐人 / 乐队', genre:'流派', event:'传播事件'}[n.kind];
     const yearLabel=n.kind==='album'?'发行':n.kind==='event'?'':'入谱';
     const byline=artists.length?'<p class="record-byline"><span>主艺人</span>'+artists.map(a=>nodeButton(a,a.zh)).join(' / ')+'</p>':'';
+    const names='<h3>'+html(title)+'</h3>'+secondaryNames(n,title)+byline;
+    const identity=n.kind==='album' && cover
+        ? '<div class="record-identity"><img class="record-cover" width="160" height="160" src="'+html(cover.image)+
+            '" alt="《'+html(title)+'》专辑封面"><div>'+names+'</div></div>'
+        : names;
     const header='<header class="record-header"><p class="record-meta"><span>'+kind+'</span><span>'+html(n.year)+' 年'+yearLabel+
-        '</span></p><h3>'+html(title)+'</h3>'+secondaryNames(n,title)+byline+'</header>';
+        '</span></p>'+identity+'</header>';
     const debate=n.confidence==='debatable'?'<small class="record-debate">归类有争议</small>':'';
     const hearing=compact&&n.kind!=='event'?axesInWords(n):'';
     const market=n.kind==='album'?'<section class="record-market" aria-label="发行与传播">'+marketSummary(n)+'</section>':'';
