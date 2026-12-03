@@ -15,12 +15,12 @@ const fontNotices = ['archivo-black-OFL.txt', 'baskervville-OFL.txt', 'noto-seri
   .join('\n');
 const styles = [fontCss, ...['style', 'plot', 'detail'].map(name =>
   fs.readFileSync('ui/' + name + '.css', 'utf8')), fontNotices].join('\n');
-function embeddedPhoto(filename) {
+function embeddedCover(filename) {
   return 'data:image/jpeg;base64,' + fs.readFileSync('ui/' + filename).toString('base64');
 }
 const html=fs.readFileSync('ui/index.html','utf8')
-  .replace('HARBOR_IMAGE',()=>embeddedPhoto('koshigoe-coast.jpg'))
-  .replace('TOKYO_IMAGE',()=>embeddedPhoto('tokyo-night.jpg'))
+  .replace('FOR_YOU_COVER',()=>embeddedCover('for-you-cover.jpg'))
+  .replace('REFLECTIONS_COVER',()=>embeddedCover('reflections-cover.jpg'))
   .replace('<!--CSS-->',()=>'<style>'+styles+'</style>')
   .replace('<!--JS-->',()=>'<script>'+boot+modules.replace(/<\/script/gi,'<\\/script')+"\nload('app');</script>");
 fs.mkdirSync('dist',{recursive:true});

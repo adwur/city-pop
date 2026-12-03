@@ -37,17 +37,58 @@ async function typeSearch(selector, term) {
   await send('Input.dispatchKeyEvent',{type:'keyUp',key:'a',code:'KeyA',windowsVirtualKeyCode:65,modifiers:2},session);
   await send('Input.insertText',{text:term},session);
 }
-async function checkCoverLinks() {
-  // Visit the night record first so the return to For You also proves that the first cover changed the selection.
-  for (const [id,title,performer] of [['reflections','Reflections','寺尾聪'],['for-you','For You','山下达郎']]) {
-    await clickVisible('.cover [data-feature="'+id+'"]');
+// Visit Reflections first so opening For You also proves that its button changed the selection.
+const featureRecords = [
+  {id:'reflections',title:'Reflections',artist:'寺尾聪'},
+  {id:'for-you',title:'For You',artist:'山下达郎'}
+];
+async function checkCoverAssets() {
+  const embedded=await js(`(async()=>{
+    const images=[...document.querySelectorAll('.cover button[data-feature] img')];
+    await Promise.all(images.map(image=>image.decode()));
+    return images.map(image=>({id:image.closest('[data-feature]').dataset.feature,alt:image.alt,
+      src:image.currentSrc,decoded:image.complete && image.naturalWidth>0 && image.naturalHeight>0}));
+  })()`);
+  assert.equal(embedded.length,featureRecords.length,'首页提供两张专辑封面');
+  for(const {id,title} of featureRecords) {
+    const cover=embedded.find(image=>image.id===id);
+    assert.ok(cover?.decoded && cover.alt.normalize('NFKC').toLowerCase().includes(title.toLowerCase()),'图片应可解码且替代文字可识别专辑 '+title);
+    assert.ok(cover.src.startsWith('data:image/jpeg;base64,'),'封面应内嵌以便离线使用 '+title);
+    const bytes=Buffer.from(cover.src.slice(cover.src.indexOf(',')+1),'base64');
+    assert.ok(bytes.equals(fs.readFileSync('ui/'+id+'-cover.jpg')),'唱片入口应使用它自己的封面源文件 '+title);
+  }
+}
+async function checkCoverLinks(width) {
+  for (const {id,title,artist} of featureRecords) {
+    const selector='.cover [data-feature="'+id+'"]';
+    const position=await js(`(() => {
+      const image=document.querySelector(${JSON.stringify(selector)}).querySelector('img');
+      image.scrollIntoView({block:'center',behavior:'instant'});
+      const r=image.getBoundingClientRect();
+      return {x:r.left+r.width/2,y:r.top+r.height/2};
+    })()`);
+    await send('Input.dispatchMouseEvent',{type:'mouseMoved',...position},session);
+    const fits=await js(`(async()=>{
+      const sleeve=document.querySelector(${JSON.stringify(selector)}),image=sleeve.querySelector('img');
+      image.getBoundingClientRect();
+      const transitions=image.getAnimations().filter(animation=>animation instanceof CSSTransition);
+      await Promise.all(transitions.map(animation=>animation.finished));
+      const bounds=image.getBoundingClientRect();
+      const within=parent=>bounds.left>=parent.left-1 && bounds.right<=parent.right+1 &&
+        bounds.top>=parent.top-1 && bounds.bottom<=parent.bottom+1;
+      return getComputedStyle(image).objectFit==='contain' && bounds.width>0 && bounds.height>0 &&
+        within(image.parentElement.getBoundingClientRect()) && within(sleeve.getBoundingClientRect()) &&
+        bounds.left>=0 && bounds.right<=document.documentElement.clientWidth+1;
+    })()`);
+    assert.ok(fits,'封面边缘应在图片框内完整显示 '+title+' '+width);
+    await clickVisible(selector);
     const detail=await js(`(() => {
       const card=document.querySelector('#detail');
       return {title:card.querySelector('.record-header h3').textContent,
         artist:card.querySelector('.record-byline [data-node]').textContent,
         focused:document.activeElement===card,scope:document.querySelector('#scopeGuide').getAttribute('aria-pressed')};
     })()`);
-    assert.deepEqual(detail,{title,artist:performer,focused:true,scope:'true'},'封面应打开对应唱片的精选档案 '+title);
+    assert.deepEqual(detail,{title,artist,focused:true,scope:'true'},'封面应打开对应唱片的精选档案 '+title);
   }
 }
 async function readerLayout() {
@@ -133,14 +174,7 @@ try{
  await waitFor("document.querySelectorAll('.mark').length===6",'初次访问应展示 6 张精选唱片');
  assert.ok(await js("/for you/i.test(document.querySelector('#detail').textContent)"),'初选 For You 研究卡');
  assert.ok(await js("['filtersPanel','toolsPanel'].every(id=>!document.getElementById(id).open)"),'研究工具默认收起');
- const embeddedCovers=await js(`(async()=>{
-   const images=[...document.querySelectorAll('.cover button[data-feature] img')];
-   await Promise.all(images.map(image=>image.decode()));
-   return images.length===2 && new Set(images.map(image=>image.currentSrc)).size===2 &&
-     images.every(image=>image.currentSrc.startsWith('data:image/') && image.complete &&
-       image.naturalWidth>0 && image.naturalHeight>0 && image.alt.trim().length>0);
- })()`);
- assert.ok(embeddedCovers,'离线 HTML 应可解码两张不同的嵌入照片，并各有替代文字');
+ await checkCoverAssets();
  for(const width of [1440,1024,390,320]) {
    await send('Emulation.setDeviceMetricsOverride',{width,height:width>=1024?900:844,deviceScaleFactor:1,mobile:false},session);
    assert.ok(await js('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1'),'双封面横向溢出 '+width);
@@ -154,7 +188,7 @@ try{
      })()`);
      assert.ok(navFits,'320px 的四个视图与选集入口须在一行内完整显示');
    }
-   await checkCoverLinks();
+   await checkCoverLinks(width);
  }
  await send('Emulation.clearDeviceMetricsOverride',{},session);
  await clickVisible('#scopeAll');

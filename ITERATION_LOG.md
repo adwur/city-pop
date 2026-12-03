@@ -1,5 +1,9 @@
 # City Pop & AOR Lineage Atlas · 迭代日志
 
+## 2026-12-03 原版唱片封面
+
+首页改用两张日本 LP 的正面。《For You》采用 1982 年 Air Records 的 RAL-8801 封套扫描，插画为铃木英人所绘。《Reflections》采用 1981 年 Express 的 ETP-90058 封面，并与带腰封的实物照片核对。两幅图保留完整构图，点击进入对应唱片档案。[《For You》封套档案](https://musicbrainz.org/release/a2f8424d-552b-4d0d-ba5a-aa43fac1fbc7/cover-art) · [《Reflections》封套档案](https://www.suruga-ya.jp/product/detail/252004010) · [《Reflections》实物照片](https://lightnup-records.com/products/lnu0000002241)
+
 ## 2026-12-03 界面文案
 
 四个视图的精选和全库模式取消了常驻导读。轴端标方向，图例随当前作品和关系变化。坐标判断、年份口径与市场资料限制保留在图表工具、档案内页及导出的 SVG 中。选集入口并入首页导航，展开后直接显示搜索和曲目。
