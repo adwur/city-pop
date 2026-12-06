@@ -7,7 +7,9 @@
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "test": "node scripts/gate.mjs",
-    "preview": "node scripts/serve.mjs"
+    "preview": "node scripts/serve.mjs",
+    "verify:data": "node research/data/verify.mjs .",
+    "refresh:data": "node research/data/verify.mjs . --refresh"
   },
   "engines": {
     "node": ">=24"

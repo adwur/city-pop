@@ -3,7 +3,7 @@ import {nodes} from '../src/data/catalog.ts';import {createIndex,query} from '..
 import {records,recordEdges} from '../src/data/records.ts';import {evidence} from '../src/data/market-evidence.ts';test('Last.fm 累计听众只进入带日期的平台观察字段',()=>{
  assert.ok(evidence.length>=30);
  for(const sample of evidence){
-   assert.equal(sample.platform_audience.observed_on,'2026-12-03');
+   assert.match(sample.platform_audience.observed_on,/^\d{4}-\d{2}-\d{2}$/);
    assert.match(sample.platform_audience.source,/^https:\/\/www\.last\.fm\/music\//);
    assert.equal(Object.hasOwn(sample,'revival'),false);
    assert.deepEqual(records.find(n=>n.id===sample.id)?.platform_audience,sample.platform_audience);

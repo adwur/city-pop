@@ -1,4 +1,5 @@
 import type {AtlasNode, Edge, RevivalBasis, Role} from './model';
+import {albumTitleFromFields} from '../titles';
 
 const sources = {
   vap: 'https://www.vap.co.jp/momoko_subscription/',
@@ -96,7 +97,7 @@ const credits: Credit[] = [
 
 export const idolEdges: Edge[] = [
   ...albums.map((disc):Edge => ({from:disc.artist, to:disc.id, role:'artist', year:disc.year, weight:1,
-    confidence:'verified', source:disc.source, musicology_note:`《${disc.ja}》的主艺人署名，年份采用日本初版。`})),
+    confidence:'verified', source:disc.source, musicology_note:`《${albumTitleFromFields(disc.ja, disc.en)}》的主艺人署名，年份采用日本初版。`})),
   ...credits.map(([from,to,role,year,note,source]):Edge => ({from,to,role,year,weight:.97,
     confidence:'verified', musicology_note:note, source})),
   {from:'g-city',to:'meiko-nakahara',role:'style',year:1984,weight:.81,confidence:'consensus',source:sources.lotos,

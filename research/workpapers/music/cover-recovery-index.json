@@ -1,0 +1,1054 @@
+{
+  "localized_images": 136,
+  "recovered_source_records": 130,
+  "entries": [
+    {
+      "id": "246-3am",
+      "candidate_type": "image",
+      "url": "https://content-jp.umgi.net/products/up/UPCY-7137_Cqu_extralarge.jpg?12052017120112",
+      "source_record": "atlas-jackets/84/inagakicrisp.src.json（版本页复核）",
+      "delivered_jpeg_sha256": "fdfd9b3bab6291b120081b8384f5faafa912fbf0a2fe09a82ab2ec9d5ed138de",
+      "current_release_page": "https://www.universal-music.co.jp/inagaki-junichi/products/upcy-7137/"
+    },
+    {
+      "id": "after-5-clash",
+      "candidate_type": "image",
+      "url": "https://coverartarchive.org/release/ede40310-eb29-49ff-9244-392a9b2b3f4c/front-500",
+      "source_record": "atlas-jackets/28-last3.json",
+      "delivered_jpeg_sha256": "65ad816bf18ce07ef86a2e8a736f8ac4920a05938e697f728b15cb03b72110e0",
+      "current_release_page": "https://musicbrainz.org/release/ede40310-eb29-49ff-9244-392a9b2b3f4c"
+    },
+    {
+      "id": "another-summer",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/e8/cb/1f/e8cb1fa8-1ef0-c58b-ed95-c2ca3475af70/4988021840064.png/600x600bb.jpg",
+      "source_record": "atlas-jackets/28-api-results.json；按已采用版本 ID 选取",
+      "delivered_jpeg_sha256": "6458ae463807d8acc8a9da77a33db7c37f6992e546994a7b5c51f5817b417d80",
+      "current_release_page": "https://music.apple.com/jp/album/another-summer/678077944"
+    },
+    {
+      "id": "aqua-city",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ac/3b/b9/ac3bb97d-1f38-15da-0e12-481316001e59/4988021840033.png/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "2b0c1d5e1e52cfed4faa6c2e40fb4523184147e7533ae85df9b2fd5ffba9a847",
+      "current_release_page": "https://music.apple.com/jp/album/aqua-city/678037007"
+    },
+    {
+      "id": "awakening",
+      "candidate_type": "image",
+      "url": "https://www.110107.com/images/6/b65/9e29b7e568d00f752c1cf08f2e190/400_400_102400.jpg",
+      "source_record": "atlas-jackets/84/apply.py + awakening.src.json",
+      "delivered_jpeg_sha256": "eab09ebdd777b661792815a2778e231a1a21ca736de8574d32a7a1c3d732fb6e",
+      "current_release_page": "https://www.110107.com/s/oto/discography/MHJ7-3"
+    },
+    {
+      "id": "band-wagon",
+      "candidate_type": "image",
+      "url": "https://kiokunokiroku.work/jkt/002412.jpg",
+      "source_record": "atlas-jackets/84/apply.py + band-wagon.src.json",
+      "delivered_jpeg_sha256": "db928c0932dd4ca4c20bad02d2a7189af732bb3c927bb5b357436159483b8cbe",
+      "current_release_page": "https://www.kiokunokiroku.jp/artist/000179/archive/002412"
+    },
+    {
+      "id": "bossa-nova-2001",
+      "candidate_type": "image",
+      "url": "https://columbia.jp/artist-info/jacket/COCA-10837.jpg",
+      "source_record": "atlas-jackets/28-lbl-batch.json",
+      "delivered_jpeg_sha256": "251d95fdcd2500782f6d999d51bc72d66d97d9e349e281600b6cac110896ee10",
+      "current_release_page": "https://columbia.jp/artist-info/pizzicato/discography/COCA-10837.html"
+    },
+    {
+      "id": "brasilian-skies",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/65/8f/b5/658fb537-464d-a17f-4a3d-c87c180f4ddd/00602498909386.rgb.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "9cba5aef3e3e3ac85749fe23c130666590d2b184226010e0780831e10552ba21",
+      "current_release_page": "https://music.apple.com/jp/album/brasilian-skies/1444076539"
+    },
+    {
+      "id": "bread-barbecue",
+      "candidate_type": "image",
+      "url": "https://bread-n-butter.jp/wp-content/themes/bnb/images/CD-7119-A-120x120.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "b0160777ecbb1ae5abffd91f9884c1b56d30f28c31d0c70c6b44eed955065846",
+      "current_release_page": "https://columbia.jp/artist-info/bread/discography/COCP-38446.html"
+    },
+    {
+      "id": "bread-late-late-summer",
+      "candidate_type": "image",
+      "url": "https://bread-n-butter.jp/wp-content/themes/bnb/images/latelatesummer.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "ff3a2ca08ff621fc389de836737b439185155505e73fe11c460bf6b096bc28d0",
+      "current_release_page": "https://www.110107.com/s/oto/page/recordday2024"
+    },
+    {
+      "id": "bread-monday-morning",
+      "candidate_type": "image",
+      "url": "https://bread-n-butter.jp/wp-content/themes/bnb/images/monday-morning.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "b4e4877837ec935c1d7d825f96893a14ecac2db2b7de2d3da58c44b014d00c36",
+      "current_release_page": "https://www.110107.com/s/oto/page/recordday2024"
+    },
+    {
+      "id": "california-shower",
+      "candidate_type": "image",
+      "url": "http://www.sadao.com/wp-content/uploads/2019/09/037.jpg",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "b84cd40b01779711fb1629dce1f674c1af4327bcf1a0e5f0521ab480be996df1",
+      "current_release_page": "https://www.sadao.com/en/discography/036-california-shower-sadao-watanabe-2/"
+    },
+    {
+      "id": "camera-talk",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/20/24/d0/2024d0d2-b58e-4653-3ce0-d3a92c0dd406/4538182024508_cov.jpg/600x600bb.jpg",
+      "source_record": "atlas-jackets/28-api-results.json；按已采用版本 ID 选取",
+      "delivered_jpeg_sha256": "73a9417f070c1645bba203d6b6f87b0b5fb03b2785523d0df9b4ad164061c0ea",
+      "current_release_page": "https://music.apple.com/jp/album/camera-talk-remastered-2006/290714279"
+    },
+    {
+      "id": "casiopea-debut",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/22/3b/f9/223bf969-6836-e8f1-b1a6-8d785be61a16/4582290414218.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "19302766cc6f8c07ec6c026d5330526f58bc8d335a83a7892c98f969cfde7df6",
+      "current_release_page": "https://music.apple.com/jp/album/casiopea/1535034715"
+    },
+    {
+      "id": "cassa-nova",
+      "candidate_type": "image",
+      "url": "https://f4.bcbits.com/img/a2038608335_2.jpg",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "1ae79133942bb5e469babd4abdd25d3e1d43d5ace6378af38b53cfa2c10f80c4",
+      "current_release_page": "https://sunset-rollercoaster.bandcamp.com/album/cassa-nova"
+    },
+    {
+      "id": "city-dive",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a3/c4/c2/a3c4c2ee-c36b-7c0e-ead0-51ef512c77b2/HBRJ-1004.jpg/600x600bb.jpg",
+      "source_record": "atlas-jackets/28-api-results.json；按已采用版本 ID 选取",
+      "delivered_jpeg_sha256": "ef47b1a6380ed48d968bf88d4d10d5847e531c69e89f0cf7f6f493a3edb7be25",
+      "current_release_page": "https://music.apple.com/jp/album/city-dive/533777231"
+    },
+    {
+      "id": "cobalt-hour",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/98/7c/15/987c1554-b1dd-5e00-c74b-97090c16ce1e/00602567988236.rgb.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "89b00aad4439e759d3cb4260ff67fe37ce820f3b9ebd2376f3141ebcbfbef2c3",
+      "current_release_page": "https://music.apple.com/jp/album/cobalt-hour/1436010473"
+    },
+    {
+      "id": "cologne",
+      "candidate_type": "image",
+      "url": "https://www.jvcmusic.co.jp/img/jackets/VEATP-39048.jpg?_c=1dc2159d6d595de8f6cba6f87f84fe0a",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "3650e959a62e13bd3cfbb0e022e88dbc67dd181a57cb337cb4dacf2eaa172c53",
+      "current_release_page": "https://www.jvcmusic.co.jp/-/Discography/A000886/VEATP-39048.html"
+    },
+    {
+      "id": "crystal-city",
+      "candidate_type": "image",
+      "url": "https://content-jp.umgi.net/products/up/UPCY-9789_cPG_extralarge.jpg?01062018073333",
+      "source_record": "atlas-jackets/28-lbl-batch.json",
+      "delivered_jpeg_sha256": "2ed666a6b7b101cd479d15a6a68404f1a44f8992033d443b6199d1c60c68f1bc",
+      "current_release_page": "https://www.universal-music.co.jp/ohashi-junko/products/upcy-9789/"
+    },
+    {
+      "id": "each-time",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/aa/a3/23/aaa323e7-f5f7-1291-4812-939d2f33f370/4547366675535.jpg/600x600bb.jpg",
+      "source_record": "atlas-jackets/28-api-results.json；按已采用版本 ID 选取",
+      "delivered_jpeg_sha256": "0ae7a5c2366fbd1c1bb3927fb5b34133c3313f20367e268c1748cfe4e85630b5",
+      "current_release_page": "https://music.apple.com/jp/album/each-time/1734731460"
+    },
+    {
+      "id": "epo-down-town",
+      "candidate_type": "image",
+      "url": "https://kiokunokiroku.work/jkt/000719.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "05c946c51799a99954af5e1a62b34a963ed067cfd38ca1545c31d84f7af163ce",
+      "current_release_page": "https://www.kiokunokiroku.jp/artist/000014/archive/000719"
+    },
+    {
+      "id": "epo-goodies",
+      "candidate_type": "image",
+      "url": "https://kiokunokiroku.work/jkt/000720.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "b7c2951d09271df3e70b2e1853d5a87704b96ee4ef44e1efb6029bce1ee27178",
+      "current_release_page": "https://www.kiokunokiroku.jp/artist/000014/archive/000720"
+    },
+    {
+      "id": "fantasma",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/9f/5f/2b/mzi.pkldamug.jpg/600x600bb.jpg",
+      "source_record": "atlas-jackets/28-api-results.json；按已采用版本 ID 选取",
+      "delivered_jpeg_sha256": "b584914d2a72ad8daea840ad32c7816209d69cb4423330fb8ffd8951dc2a78db",
+      "current_release_page": "https://music.apple.com/jp/album/fantasma/401723540"
+    },
+    {
+      "id": "farewell-to-the-seashore",
+      "candidate_type": "image",
+      "url": "https://ant-inc.com/img/a farewell to the seashore-naoya matsuoka.jpg.webp",
+      "source_record": "atlas-jackets/84/apply.py + farewell-to-the-seashore.src.json",
+      "delivered_jpeg_sha256": "3974f267e3fa5cd115f63b382c1a739f436bd9213583a6ce08703e6cef81c5c0",
+      "current_release_page": "https://ant-inc.com/naoyamatsuoka/discography/"
+    },
+    {
+      "id": "first-light",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/55/58/e8/5558e853-5c47-58e3-4dc5-2ee735937e5b/dj.weltzuhl.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "68e14c602c5bf32ac3bd99067e58d9af42f3c3c37c572cfae70d90375577cf58",
+      "current_release_page": "https://music.apple.com/jp/album/first-light/41280051"
+    },
+    {
+      "id": "flapper",
+      "candidate_type": "image",
+      "url": "https://www.110107.com/images/6/105/a7da8cbf49f129c4ef0e13c0c59f1/400_400_102400.jpg",
+      "source_record": "atlas-jackets/28-lbl-batch.json",
+      "delivered_jpeg_sha256": "a1dae2aaf86dcec71db64fa48e3af4bed6d533a5eed87eb49227054f56a4b636",
+      "current_release_page": "https://www.110107.com/s/oto/discography/MHJL-148"
+    },
+    {
+      "id": "for-you",
+      "candidate_type": "image",
+      "url": "https://coverartarchive.org/release/a2f8424d-552b-4d0d-ba5a-aa43fac1fbc7/21523659859.jpg",
+      "source_record": "lineage-for-you-edition/front.json 的 Front 图版",
+      "delivered_jpeg_sha256": "6f6b9265381a3b3ef01c563996657a143be4a1cc9d26272ae9c85f6593eca0eb",
+      "current_release_page": "https://musicbrainz.org/release/a2f8424d-552b-4d0d-ba5a-aa43fac1fbc7/cover-art"
+    },
+    {
+      "id": "funny-walkin",
+      "candidate_type": "image",
+      "url": "https://columbia.jp/artist-info/jacket/COCP-39996.jpg",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "98d34ffe2e03d531fbb7d4922c21b0b42757778c76dac807662afa9cdd834af4",
+      "current_release_page": "https://columbia.jp/artist-info/satonanako/discography/COCP-39996.html"
+    },
+    {
+      "id": "fuyukukan",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/cd/4e/ea/cd4eeac8-b592-e933-6b6b-f928afab15ae/mzi.rjmkypgd.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "4171a7165f4e98a60cc1ad57487d95e7176dfb02fd71f2329ec8efa192cf9860",
+      "current_release_page": "https://music.apple.com/jp/album/%E6%B5%AE%E9%81%8A%E7%A9%BA%E9%96%93/339700770"
+    },
+    {
+      "id": "heaven-beach",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/0f/e5/75/0fe575e6-5e01-968d-8e54-30b8400e17ed/FLCF-5036.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "eef40498eade28aa2eb607b69ba3282813f839800f48612ce8808cdc4f9acc3d",
+      "current_release_page": "https://music.apple.com/jp/album/heaven-beach/834248212"
+    },
+    {
+      "id": "hikoki-gumo",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6b/b7/e6/6bb7e658-a91c-b03a-e7d5-e5aca61773b2/00602567988212.rgb.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "0f2cc233620d670fc0d28e7d5e91888a252c7d07f38f038e2769b65fa048f49e",
+      "current_release_page": "https://music.apple.com/jp/album/vapor-trail-hikouki-gumo/1436009088"
+    },
+    {
+      "id": "hitokakera-no-natsu",
+      "candidate_type": "image",
+      "url": "https://prod-v2-assets.wmg.jp/uploads/wpcl000010382_LLL_74233a7d4a.jpg",
+      "source_record": "atlas-jackets/84/apply.py + hitokakera-no-natsu.src.json",
+      "delivered_jpeg_sha256": "f5fdf71a1f996113d3c416056f6d7ae513efc79bac199c5dde904c702429baf1",
+      "current_release_page": "https://wmg.jp/murata-kazuhito/discography/3758"
+    },
+    {
+      "id": "hosono-house",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/35/2a/45/352a4587-e019-4b73-372b-4af7d0a79268/KICS-1138-1400.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "9f11ae45e5bbbef930361d6dcfe33edf8e441d69c35c52cd736aed1ae3396721",
+      "current_release_page": "https://music.apple.com/jp/album/hosono-house/1403212957"
+    },
+    {
+      "id": "ice-world",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/75/a3/d0/75a3d00f-41a7-877f-6471-c4510ffeaf58/00602567942955.rgb.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "f6e71d80dc7d05625f2df8445b1d5cb89026b8e6b1b48d2cf258b80c6ad527bf",
+      "current_release_page": "https://music.apple.com/jp/album/koorino-sekai-remastered-2018/1434427965"
+    },
+    {
+      "id": "iijima-blanche",
+      "candidate_type": "image",
+      "url": "https://www.jvcmusic.co.jp/img/sns/processed/jackets/VIZL-1649.jpg?_c=init",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "aeb8e86bbb2a7488e028069939141785a9fe98fcdb9bbed5e56edc71dce660de",
+      "current_release_page": "https://www.jvcmusic.co.jp/-/Discography/A000283/VIZL-1649.html"
+    },
+    {
+      "id": "iijima-rose",
+      "candidate_type": "image",
+      "url": "https://www.jvcmusic.co.jp/img/sns/processed/jackets/VIZL-1648.jpg?_c=init",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "c9631bd88b437c5c14ccfaab8874fdfd1fa68776241ebf96efcf39b4054bd098",
+      "current_release_page": "https://www.jvcmusic.co.jp/-/Discography/A000283/VIZL-1648.html"
+    },
+    {
+      "id": "insatiable-high",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/6d/3d/ba/6d3dba4e-88bb-ecf4-872b-8a857073c700/00602498909379.rgb.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "862ee34b6aa502b05f5ddf4747b51191510c6b143dbbe490aaad2ff16e764c84",
+      "current_release_page": "https://music.apple.com/jp/album/an-insatiable-high/1443141169"
+    },
+    {
+      "id": "jolly-jive",
+      "candidate_type": "image",
+      "url": "https://content-jp.umgi.net/products/up/upcy-9052_czw_extralarge.jpg?12052017120114",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "b7356cefcc8f13e623c793e152e1f493bb2bb15cad792d746dc3cb54ec2ff1a8",
+      "current_release_page": "https://www.universal-music.co.jp/takanaka-masayoshi/products/upcy-9052/"
+    },
+    {
+      "id": "kaze-no-uta",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/ef/27/02/ef270251-7a93-199b-71ed-3d59239fbb15/00600406681263.rgb.jpg/600x600bb.jpg",
+      "source_record": "atlas-jackets/28-api-results.json；按已采用版本 ID 选取",
+      "delivered_jpeg_sha256": "704ae06aed624e5d4b98a6f72e8f5570808257afd6b38c70e4382d37aaeb9c6f",
+      "current_release_page": "https://music.apple.com/jp/album/kaze-no-uta-wo-kike/1442454393"
+    },
+    {
+      "id": "kazemachi-roman",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2f/7a/1b/2f7a1bc6-d06c-decd-f87f-fa30f5ccee2b/4547366604283.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "dc0cadc2db87a86923ef40b9cc49c7cb1877618554fd4c59f79d2fd7bdd2e72a",
+      "current_release_page": "https://music.apple.com/jp/album/%E9%A2%A8%E8%A1%97%E3%82%8D%E3%81%BE%E3%82%93/1675259114"
+    },
+    {
+      "id": "kenji-shock",
+      "candidate_type": "image",
+      "url": "https://kiokunokiroku.work/jkt/008368.jpg",
+      "source_record": "atlas-jackets/84/apply.py + kenji-shock.src.json",
+      "delivered_jpeg_sha256": "ca1b8c688abba09a59a750c81727be7ccdd05c26b91da4a56660b6972677ffc5",
+      "current_release_page": "https://www.kiokunokiroku.jp/artist/000492/archive/008368"
+    },
+    {
+      "id": "kikuchi-adventure",
+      "candidate_type": "image",
+      "url": "https://www.vap.co.jp/momoko_subscription/images/nbf9989dl7xpiqwhxke42gbpeo3ekr.jpg",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "02877c79ecf23dc7566941fbe20f8c1f6fdb504efa05d0ffb55e7fa8ad789e50",
+      "current_release_page": "https://www.vap.co.jp/momoko_subscription/"
+    },
+    {
+      "id": "kirinji-4745",
+      "candidate_type": "image",
+      "url": "https://www.kirinji-official.com/s3/skiyaki/uploads/image/file/90707/024745.jpg",
+      "source_record": "atlas-jackets/84/apply.py + kirinji-4745.src.json",
+      "delivered_jpeg_sha256": "2c0ba5198d2ea24396e03cd42cc1bc01930a392af8fc3a28cb8380030fae0a00",
+      "current_release_page": "https://www.kirinji-official.com/musics/10325"
+    },
+    {
+      "id": "kirinji-paper-drivers",
+      "candidate_type": "image",
+      "url": "https://www.kirinji-official.com/s3/skiyaki/uploads/image/file/90705/01paper.jpg",
+      "source_record": "atlas-jackets/84/apply.py + kirinji-paper-drivers.src.json",
+      "delivered_jpeg_sha256": "405c5762c8748e2fa8e5b0471cec56ac0fcea851641b8b5189f6c0fdb6258918",
+      "current_release_page": "https://www.kirinji-official.com/musics/10324"
+    },
+    {
+      "id": "kirinji-three",
+      "candidate_type": "image",
+      "url": "https://www.kirinji-official.com/s3/skiyaki/uploads/image/file/90709/033.jpg",
+      "source_record": "atlas-jackets/84/apply.py + kirinji-three.src.json",
+      "delivered_jpeg_sha256": "e5d997cdd6c0d22fc1d6e93c8fd9f630ed6fdff48be0b21d2fd6f18061b3ec39",
+      "current_release_page": "https://www.kirinji-official.com/musics/10326"
+    },
+    {
+      "id": "kissing-fish",
+      "candidate_type": "image",
+      "url": "https://columbia.jp/artist-info/jacket/COCP-39999.jpg",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "cdaa2deffd5c700ebf6de530fef96feff6ba44201bf7b2c1a501b6d1e5f29527",
+      "current_release_page": "https://columbia.jp/artist-info/satonanako/discography/COCP-39999.html"
+    },
+    {
+      "id": "kokubu-steps",
+      "candidate_type": "image",
+      "url": "https://www.sonymusicshop.jp/img/1/item/MHC/L00/003/MHCL000030221__180_180_102400_jpg.jpg?tf=s",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "05cef9d2d56316f922ebc42ff45330acc629b478101b0994ee7e8e923723ad7a",
+      "current_release_page": "https://www.qobuz.com/us-en/album/steps-2-yurie-kokubu/ynm0joze7shic"
+    },
+    {
+      "id": "kuchu-camp",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/41/2a/6b/412a6bcb-68ac-e2f1-9598-198ffa36cdaf/00602567908593.rgb.jpg/600x600bb.jpg",
+      "source_record": "atlas-jackets/28-api-results.json；按已采用版本 ID 选取",
+      "delivered_jpeg_sha256": "f6c0c8778d510b8c70899f8627b5bd21842008b9594d63d1bf64709d21390763",
+      "current_release_page": "https://music.apple.com/jp/album/kuuchuu-camp/1416941115"
+    },
+    {
+      "id": "kurofune",
+      "candidate_type": "apple_collection_lookup",
+      "url": "https://itunes.apple.com/lookup?id=720329300&country=us",
+      "source_record": "atlas-jackets/111-final.py；当时用返回的 artworkUrl100 派生同图 600 像素地址",
+      "delivered_jpeg_sha256": "42004ee2368865cc36971951dcc68bc6387b898da6d577644ad1b8b88e19aa95",
+      "current_release_page": "https://music.apple.com/us/album/%E9%BB%92%E8%88%B9/720329300"
+    },
+    {
+      "id": "ladies-in-the-city",
+      "candidate_type": "image",
+      "url": "https://content-jp.umgi.net/products/ui/UICE-1211_ift_extralarge.jpg?17012022024205",
+      "source_record": "atlas-jackets/28-lbl-batch.json",
+      "delivered_jpeg_sha256": "feb2088d5e95e1256bd05c1c26579f645aca5ba495ed0b3828006ad3a380ffdd",
+      "current_release_page": "https://www.universal-music.co.jp/night-tempo/products/uice-1211/"
+    },
+    {
+      "id": "lagoon",
+      "candidate_type": "image",
+      "url": "https://kiokunokiroku.work/jkt/002414.jpg",
+      "source_record": "atlas-jackets/84/apply.py + lagoon.src.json",
+      "delivered_jpeg_sha256": "2f44d908506ab0b2d9d1292e9b2132791b44715e9fc4d20599dba67e6dadd5b4",
+      "current_release_page": "https://www.kiokunokiroku.jp/artist/000179/archive/002414"
+    },
+    {
+      "id": "lamp-dream",
+      "candidate_type": "image",
+      "url": "https://www.lampweb.jp/images/yume-cover.jpg",
+      "source_record": "atlas-jackets/84/apply.py + lamp-dream.src.json",
+      "delivered_jpeg_sha256": "8f8b5775a29c8d838be01ad1757bb67674d0d946dcb89a76aa01497d77ff697f",
+      "current_release_page": "https://www.lampweb.jp/disco/dream.html"
+    },
+    {
+      "id": "lamp-for-lovers",
+      "candidate_type": "image",
+      "url": "https://f4.bcbits.com/img/a1909961652_5.jpg",
+      "source_record": "atlas-jackets/84/apply.py + lamp-for-lovers.src.json",
+      "delivered_jpeg_sha256": "6b05f5d76706a98ef101048666321aa4127c3bdc35291faaa097705b088a9ee7",
+      "current_release_page": "https://botanicalhouse.bandcamp.com/album/for-lovers-2004"
+    },
+    {
+      "id": "lightn-up",
+      "candidate_type": "image",
+      "url": "https://www.110107.com/images/6/fe7/1a91df05456c59be6f171dda4bd94/400_400_102400.jpg",
+      "source_record": "atlas-jackets/28-lbl-batch.json",
+      "delivered_jpeg_sha256": "7943e89685fe9cca596218ce241697e2e605bd5d4971c6ffdb96abb9ffd494e0",
+      "current_release_page": "https://www.110107.com/s/oto/discography/MHJL-18"
+    },
+    {
+      "id": "long-season",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/16/e3/2d/16e32ddd-32b0-f0a0-91aa-c847a1094df5/00602567908678.rgb.jpg/600x600bb.jpg",
+      "source_record": "atlas-jackets/28-api-results.json；按已采用版本 ID 选取",
+      "delivered_jpeg_sha256": "80404fb5f0a77945adb57260c06fd29d62ea7ac0b266eb772dc1e47e711229db",
+      "current_release_page": "https://music.apple.com/jp/album/long-season/1416925635"
+    },
+    {
+      "id": "long-vacation",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/3f/06/49/3f0649cf-8943-3842-d718-f3dff208aca3/4547366498417.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "f3f791d3f8f99c9c1c22285a1f4d1a6ee9ca425ca6fc6b687249fb21aa07d0cd",
+      "current_release_page": "https://music.apple.com/jp/album/a-long-vacation/1556260397"
+    },
+    {
+      "id": "love-trip",
+      "candidate_type": "image",
+      "url": "https://citypop.onvinyl.jp/wp-content/uploads/2022/06/PROT-7001.jpg",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "a643652c365e3e207128de4f812e7fa757eb7a11303adde674fbfd21e930f93c",
+      "current_release_page": "https://citypop.onvinyl.jp/item/prot-7001/"
+    },
+    {
+      "id": "make-up-city",
+      "candidate_type": "image",
+      "url": "https://www.casiopea.co.jp/_src/7539/04cd_make_up_city.png?v=1796216350379",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "a0ae043adfcb47f5f6451016a9ca9010179f6d7858a7368623de0900217d892d",
+      "current_release_page": "https://www.casiopea.co.jp/cd/makeupcity.html"
+    },
+    {
+      "id": "mata-ashita",
+      "candidate_type": "image",
+      "url": "https://prod-v2-assets.wmg.jp/uploads/wpcl000010381_LLL_522013cc11.jpg",
+      "source_record": "atlas-jackets/84/apply.py + mata-ashita.src.json",
+      "delivered_jpeg_sha256": "215c5cbff7b71c484bccc0decb062b1f8deac17e801c2dfe5b003ce7c0c28650",
+      "current_release_page": "https://wmg.jp/murata-kazuhito/discography/3757"
+    },
+    {
+      "id": "melodies",
+      "candidate_type": "image",
+      "url": "https://prod-v2-assets.wmg.jp/uploads/wpcv000010020_LLL_22a135d4f9.jpg",
+      "source_record": "atlas-jackets/28-lbl-batch.json",
+      "delivered_jpeg_sha256": "d771a345b8a38f63aa43f61a47845c5999b7cdcc8d7bc90c103456f339c83683",
+      "current_release_page": "https://wmg.jp/tatsuro/discography/3481"
+    },
+    {
+      "id": "mika-band-debut",
+      "candidate_type": "apple_collection_lookup",
+      "url": "https://itunes.apple.com/lookup?id=1696267295&country=us",
+      "source_record": "atlas-jackets/111-final.py；当时用返回的 artworkUrl100 派生同图 600 像素地址",
+      "delivered_jpeg_sha256": "969e2573038e927da71ccba67457000f925e5b389194bb57da9e27c9fb12f3f5",
+      "current_release_page": "https://music.apple.com/us/album/sadistic-mika-band-remastered-2023/1696267295"
+    },
+    {
+      "id": "mika-hot-menu",
+      "candidate_type": "apple_collection_lookup",
+      "url": "https://itunes.apple.com/lookup?id=716127878&country=us",
+      "source_record": "atlas-jackets/111-final.py；当时用返回的 artworkUrl100 派生同图 600 像素地址",
+      "delivered_jpeg_sha256": "b29b075b4c9bf98058e27730b5878b64b53bbab2fa165e1c696d7bb5cd4f2f2d",
+      "current_release_page": "https://music.apple.com/us/album/hot-menu/716127878"
+    },
+    {
+      "id": "mint-jams",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b2/54/db/b254dbdb-0661-034e-7f7a-04fa43231531/4582290414003.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "1a9ac3b87701783a9394deb346fba59fbdac89597c5f3b52cc74f9cd3cc1dd9d",
+      "current_release_page": "https://music.apple.com/jp/album/mint-jams-live/1535034571"
+    },
+    {
+      "id": "monochrome",
+      "candidate_type": "image",
+      "url": "https://www.110107.com/images/6/0f8/4b02ea093f8a3f6678ceee8155c3f/400_400_102400.jpg",
+      "source_record": "atlas-jackets/28-lbl-batch.json",
+      "delivered_jpeg_sha256": "ffd23477e9cf604dffcc8d9be744f2556912c32a20ed604b4d43b4c427554261",
+      "current_release_page": "https://www.110107.com/s/oto/discography/MHCL-413"
+    },
+    {
+      "id": "monsters-in-town",
+      "candidate_type": "image",
+      "url": "https://www.110107.com/images/6/f1f/809abd0b0c6a074d280e32530795d/400_400_102400.png",
+      "source_record": "atlas-jackets/28-lbl-batch.json",
+      "delivered_jpeg_sha256": "7d5816f805ebedbbdeb4fcbee8a1515182f12c27fabcf20c7010bd8970b0bad9",
+      "current_release_page": "https://www.110107.com/s/oto/discography/MHJL-16"
+    },
+    {
+      "id": "montage",
+      "candidate_type": "image",
+      "url": "https://www.sonymusic.co.jp/artist/YoshitakaMinami/discography/cdj.jpg",
+      "source_record": "atlas-jackets/84/apply.py + montage.src.json",
+      "delivered_jpeg_sha256": "1b49ecd0a40cf4f0977a007bd347e96bacc48885640d1172a313237e4691f173",
+      "current_release_page": "https://www.sonymusic.co.jp/artist/YoshitakaMinami/discography/MHCL-30062"
+    },
+    {
+      "id": "moonglow",
+      "candidate_type": "image",
+      "url": "https://www.tatsuro.co.jp/discography/img/al_005.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "7d63f109cabe5b1f279b732f9a1bbe2f8f0715343da1de55ee0b42cca8bb6557",
+      "current_release_page": "https://www.tatsuro.co.jp/discography/rca.php#album-rca05"
+    },
+    {
+      "id": "nakahara-friday-magic",
+      "candidate_type": "image",
+      "url": "https://content-jp.umgi.net/products/up/UPJY-9226_SoZ_extralarge.jpg?31082022070932",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "8d0dee80280197783411e803d8ee7bfa496b69f0fa3a7a59c296ab73b22fd90d",
+      "current_release_page": "https://www.universal-music.co.jp/p/upjy-9226/"
+    },
+    {
+      "id": "nakahara-lotos",
+      "candidate_type": "image",
+      "url": "https://content-jp.umgi.net/products/up/UPCY-40030_vYQ_extralarge.jpg?30082018040135",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "af2e251ff23cb5b3df081cf8d8c1e7ab892057ce410693137ba4c98e178555fe",
+      "current_release_page": "https://www.universal-music.co.jp/p/upcy-40030/"
+    },
+    {
+      "id": "niagara-calendar-78",
+      "candidate_type": "image",
+      "url": "https://kiokunokiroku.work/jkt/002319.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "56fefd61812a8b3f5bc85af9ebcea6a3ac5d50fae0222847f1314f1054465438",
+      "current_release_page": "https://www.kiokunokiroku.jp/artist/000178/archive/002319"
+    },
+    {
+      "id": "niagara-triangle-vol1",
+      "candidate_type": "image",
+      "url": "https://www.tatsuro.co.jp/discography/img/nia_002.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "04de4423d164d260e36c65c260a39b9c472555d14f13ef33ebfdeaf83b1a2dcb",
+      "current_release_page": "https://www.tatsuro.co.jp/discography/niagara.php#album-nia02"
+    },
+    {
+      "id": "ocean-side",
+      "candidate_type": "image",
+      "url": "https://www.vap.co.jp/momoko_subscription/images/lwghg0yv0ctj3equj6c051aqiqn4zs.jpg",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "da58fa9f8a106f1033f569afbc2bac9f7feaae56a51c6ab021557a12934db9bf",
+      "current_release_page": "https://www.vap.co.jp/momoko_subscription/"
+    },
+    {
+      "id": "onuki-cliche",
+      "candidate_type": "image",
+      "url": "https://onukitaeko.jp/wp-content/uploads/1982/09/album06_Cliche.jpg",
+      "source_record": "atlas-jackets/84/apply.py + onuki-cliche.src.json",
+      "delivered_jpeg_sha256": "82e35a55d881c523b3700dd6153306bf4dbd939386f735dd06557161ec6c4d86",
+      "current_release_page": "https://onukitaeko.jp/project/cliche/"
+    },
+    {
+      "id": "onuki-grey-skies",
+      "candidate_type": "image",
+      "url": "https://onukitaeko.jp/wp-content/uploads/1976/09/album01_Grey-Skies_new2.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "68135b490b5876b8490f5dfae6fa458ccbb706779206251bf9e5e8d456b63378",
+      "current_release_page": "https://onukitaeko.jp/project/grey-skies/"
+    },
+    {
+      "id": "onuki-mignonne",
+      "candidate_type": "image",
+      "url": "https://onukitaeko.jp/wp-content/uploads/1978/09/album03_MIGNONNE.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "f78ad5a34875b46e059c43d4d9b39ff5dab7a674c80086daa01340b55383d5a7",
+      "current_release_page": "https://onukitaeko.jp/project/mignonne/"
+    },
+    {
+      "id": "onuki-romantique",
+      "candidate_type": "image",
+      "url": "https://onukitaeko.jp/wp-content/uploads/1980/07/album04_ROMANTIQUE.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "53218da46c2d302be882c9e6edb4ac243a624e5fb9f0869f0dec95ed4b54e95e",
+      "current_release_page": "https://onukitaeko.jp/project/romantique/"
+    },
+    {
+      "id": "original-love-love-love",
+      "candidate_type": "image",
+      "url": "https://originallove.com/wp-content/uploads/2015/05/512H48XWDAL.jpg",
+      "source_record": "atlas-jackets/84/apply.py + original-love-love-love.src.json",
+      "delivered_jpeg_sha256": "e89c66fbd0f676cd4fad4247913d776691fc8a16f3b69d0f21623576429fd785",
+      "current_release_page": "https://originallove.com/discography/565"
+    },
+    {
+      "id": "ozaki-mind-drops",
+      "candidate_type": "image",
+      "url": "https://kiokunokiroku.work/jkt/003167.jpg",
+      "source_record": "atlas-jackets/p56/ozakiexact.html（逐目录编号）",
+      "delivered_jpeg_sha256": "72fbeedd62939706dff461f2de3a9df96e5fe982932f691afa5a8af668954d12",
+      "current_release_page": "https://www.kiokunokiroku.jp/artist/000020/archive/003167"
+    },
+    {
+      "id": "ozaki-prismy",
+      "candidate_type": "image",
+      "url": "https://kiokunokiroku.work/jkt/003169.jpg",
+      "source_record": "atlas-jackets/p56/ozakiexact.html（逐目录编号）",
+      "delivered_jpeg_sha256": "0b2a4805482f8f2ba7daa57d94fb084486ef63d854457fad6a7fc1e989d02aa8",
+      "current_release_page": "https://www.kiokunokiroku.jp/artist/000020/archive/003169"
+    },
+    {
+      "id": "ozaki-shady",
+      "candidate_type": "image",
+      "url": "https://kiokunokiroku.work/jkt/003166.jpg",
+      "source_record": "atlas-jackets/p56/ozakiexact.html（逐目录编号）",
+      "delivered_jpeg_sha256": "723247be676d6c705ad589fd891d527fe5cb6eb360802e83c0a3058cee97e92c",
+      "current_release_page": "https://www.kiokunokiroku.jp/artist/000020/archive/003166"
+    },
+    {
+      "id": "papa-hemingway",
+      "candidate_type": "image",
+      "url": "https://columbia.jp/artist-info/jacket/COCP-39094.jpg",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "2be31a32e09b280ecd29ea2b61d952fc1adfbdd7f5a2d4fca617766472b1a03f",
+      "current_release_page": "https://columbia.jp/artist-info/katohkazuhiko/discography/COCP-39094.html"
+    },
+    {
+      "id": "paraiso",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4b/21/69/4b21691f-cdc1-757d-784e-d9a9b132b1f5/4582290404059.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "023d7ff82923ed12cb43d5503dfe067b4f8a2194f161ac01766426c140819c37",
+      "current_release_page": "https://music.apple.com/jp/album/%E3%81%AF%E3%82%89%E3%81%84%E3%81%9D/1536707953"
+    },
+    {
+      "id": "piper-summer-breeze",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e0/fc/8c/e0fc8c69-1875-e0c7-5faa-b5b5817286c0/186.jpg/600x600bb.jpg",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "64921e4a0afa33812f41322e4bd8238aa18d5a867f39f3594b1549937122b5e0",
+      "current_release_page": "https://music.apple.com/us/album/summer-breeze/1790520587"
+    },
+    {
+      "id": "pocket-park",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/06/eb/b1/06ebb16a-7e31-5818-4be9-684cb57622dc/PA00204086_0_234544_jacket.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "f3c2dd7607aaae92183f9e7113c51041c548ea9d480646de26b6c2af85a1a668",
+      "current_release_page": "https://music.apple.com/jp/album/pocket-park-2008-remastered/1858846505"
+    },
+    {
+      "id": "ra-mu-thanks-giving",
+      "candidate_type": "image",
+      "url": "https://www.vap.co.jp/momoko_subscription/images/fk0iem8d5is4ta0xhwb1gppfn7eg5x.jpg",
+      "source_record": "atlas-jackets/111-final.py；正封，取代粉色胶片商品照",
+      "delivered_jpeg_sha256": "d1d8c06020c1805e2d7b41bf4ffe1ed6032c27be0f2aa9ce56d3c6df70d9e0f5",
+      "current_release_page": "https://www.vap.co.jp/momoko_subscription/"
+    },
+    {
+      "id": "rajie-heart-to-heart",
+      "candidate_type": "image",
+      "url": "https://www.110107.com/files/6/OTONANO/originalpage/partners/img/rajie/bridge236.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "d25d9a73af2cd694bf591700c84f04807ffc8d1d200189624f8c119a62797323",
+      "current_release_page": "https://www.110107.com/s/OTONANO/page/rajie"
+    },
+    {
+      "id": "rajie-love-heart",
+      "candidate_type": "image",
+      "url": "https://www.110107.com/files/6/OTONANO/originalpage/partners/img/rajie/bridge237.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "be52ef943d5ee4d2f3b048a5dba2891decd60b84b2b392b487e9bb108ecc507b",
+      "current_release_page": "https://www.110107.com/s/OTONANO/page/rajie"
+    },
+    {
+      "id": "rajie-quatre",
+      "candidate_type": "image",
+      "url": "https://www.110107.com/files/6/OTONANO/originalpage/partners/img/rajie/BRIDGE230.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "2fdcde8aaae4c54672887bf113b0a5807f84773ac60d54361fc821037e6a0ddd",
+      "current_release_page": "https://www.110107.com/s/OTONANO/page/rajie"
+    },
+    {
+      "id": "reflections",
+      "candidate_type": "image",
+      "url": "https://cdn.suruga-ya.jp/database/pics_light/game/252004010.jpg",
+      "source_record": "原版 ETP-90058 正封档案 /tmp/reflections-original-suru.jpg",
+      "delivered_jpeg_sha256": "48a67d55d7cdded78cae580f9a279b84c5a0905cb4fae7dd42be065edc88220c",
+      "current_release_page": "https://www.suruga-ya.jp/product/detail/252004010"
+    },
+    {
+      "id": "relief-72-hours",
+      "candidate_type": "image",
+      "url": "https://www.sonymusicshop.jp/img/1/item/MHC/L00/003/MHCL000030150__180_180_102400_jpg.jpg?tf=s",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "0d2211824625571f9624745ed97d65dae90a222d664fc09a5e0cf0fa9ef13100",
+      "current_release_page": "https://music.apple.com/us/album/relief-72-hours/1536777011"
+    },
+    {
+      "id": "request",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/57/9a/ae/579aae46-6581-5d38-e1d2-b7088a643973/190295706791.jpg/600x600bb.jpg",
+      "source_record": "atlas-jackets/28-api-results.json；按已采用版本 ID 选取",
+      "delivered_jpeg_sha256": "9e203d376bb741ccbb8b7d344ba07c53a00c0633065f057b3283a2fb91c572f3",
+      "current_release_page": "https://music.apple.com/jp/album/request-30th-anniversary-edition-2017-remaster/1584649558"
+    },
+    {
+      "id": "ride-on-time",
+      "candidate_type": "image",
+      "url": "https://www.tatsuro.co.jp/discography/img/al_006.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "a91ac31d319e4f990aae84f0bd055ec7084247a3879d8db7277baf43107b7c22",
+      "current_release_page": "https://www.tatsuro.co.jp/discography/rca.php#album-rca06"
+    },
+    {
+      "id": "ryusenkei-illusions",
+      "candidate_type": "image",
+      "url": "https://www.sonymusic.co.jp/adm_image/common/artist_image/77708000/77708638/jacket_image/308720.jpg",
+      "source_record": "atlas-jackets/84/apply.py + illusions2.src.json",
+      "delivered_jpeg_sha256": "36ad120e8119619b1aa3dac16f663639170c86a1f8d24bc9e32d0fafce933100",
+      "current_release_page": "https://www.sonymusic.co.jp/artist/RYUSENKEI/discography/MHCL-3082"
+    },
+    {
+      "id": "sea-is-a-lady",
+      "candidate_type": "image",
+      "url": "https://coverartarchive.org/release/b97d3c60-8549-4600-b97a-11d6345a27f8/front-500",
+      "source_record": "atlas-jackets/28-last3.json",
+      "delivered_jpeg_sha256": "a7d822f3b087a412cdf853d16a6fa412cc9e3a6ce50d72580f24c718b38a7e5c",
+      "current_release_page": "https://musicbrainz.org/release/b97d3c60-8549-4600-b97a-11d6345a27f8"
+    },
+    {
+      "id": "seaside-lovers",
+      "candidate_type": "apple_collection_lookup",
+      "url": "https://itunes.apple.com/lookup?id=1538792061&country=us",
+      "source_record": "atlas-jackets/111-final.py；当时用返回的 artworkUrl100 派生同图 600 像素地址",
+      "delivered_jpeg_sha256": "03593f2ca0b9ddc2ef335f591f7a7173e8414fa78363ed47c2f40692bf48ef31",
+      "current_release_page": "https://music.apple.com/us/album/seaside-lovers/1538792061"
+    },
+    {
+      "id": "september-wind",
+      "candidate_type": "image",
+      "url": "https://ant-inc.com/img/the september wind-naoya matsuoka & wesing.jpg.webp",
+      "source_record": "atlas-jackets/84/apply.py + september-wind.src.json",
+      "delivered_jpeg_sha256": "e91698b7ed26196b83ef697f557bef274c6d7325a03e09320c9425f6268d5f72",
+      "current_release_page": "https://ant-inc.com/naoyamatsuoka/discography/"
+    },
+    {
+      "id": "sexy-robot",
+      "candidate_type": "image",
+      "url": "https://record-day.jp/wp-content/uploads/2020/06/HMJA119.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "9d8e561d19fc4b689294e7493c9eda69d2cadfce503c383ddc7602b4cc6f08c2",
+      "current_release_page": "https://record-day.jp/item/hmja119/"
+    },
+    {
+      "id": "seychelles",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/ef/38/80/ef388041-7f6a-1be3-95f3-00489d8a795b/00602498909355.rgb.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "9b13619bedcad0c90a259d79315cb87bde4d8c8e33b762fc6784bf043ba70766",
+      "current_release_page": "https://music.apple.com/jp/album/seychelles/1443091653"
+    },
+    {
+      "id": "shalom",
+      "candidate_type": "image",
+      "url": "https://content-jp.umgi.net/products/up/UPCY-90128_nmA_extralarge.jpg?02112022074024",
+      "source_record": "atlas-jackets/28-last3.json",
+      "delivered_jpeg_sha256": "32e7072e0f23629f85a79cd129445fa687caa1747ac0e146770cfb480020dd9f",
+      "current_release_page": "https://www.universal-music.co.jp/ohashi-junko/products/upcy-90128/"
+    },
+    {
+      "id": "shambara-debut",
+      "candidate_type": "image",
+      "url": "https://citypop.onvinyl.jp/wp-content/uploads/2021/06/PROT7125.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "68d1a02f351a40cf105acabeb1987dfa4d02ff31cbf917dadd0a2d0e5efeb886",
+      "current_release_page": "https://citypop.onvinyl.jp/item/prot7125/"
+    },
+    {
+      "id": "shinbangumi",
+      "candidate_type": "image",
+      "url": "https://f4.bcbits.com/img/a2042898822_5.jpg",
+      "source_record": "atlas-jackets/28-lbl-batch.json",
+      "delivered_jpeg_sha256": "1e1a400a9ab37735dba3fb146f53403a2ed1e5f05b8c259b322dbf01ea9b5bf8",
+      "current_release_page": "https://gingerroot.bandcamp.com/album/shinbangumi"
+    },
+    {
+      "id": "shogun-debut",
+      "candidate_type": "image",
+      "url": "https://kiokunokiroku.work/jkt/002795.jpg",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "eb0ce1147cbc58c71cfe7601fad8444df0e65fc861db502b1102bfe1a29bd1ce",
+      "current_release_page": "https://www.kiokunokiroku.jp/artist/000064/archive/002795"
+    },
+    {
+      "id": "shylights",
+      "candidate_type": "image",
+      "url": "https://storage.googleapis.com/image.fanicon.net/cms/1624431346533_k9Qqt3HqlQ.jpg",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "7cd3186e29ff5a44cde7d981fb11cd9706d1455f54d2d7b9b3fb585d1c6fddea",
+      "current_release_page": "https://j-inagaki.net/discography/285"
+    },
+    {
+      "id": "solid-state-survivor",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1d/cd/17/1dcd1769-0e41-b0fa-c6a5-ceff198c9517/jacket_MHCL20103B00Z_550.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "a27d80dca5a93448838611b7ad4a1ce27440d216c4375ad91b198a652ad748e0",
+      "current_release_page": "https://music.apple.com/jp/album/%E3%82%BD%E3%83%AA%E3%83%83%E3%83%89-%E3%82%B9%E3%83%86%E3%82%A4%E3%83%88-%E3%82%B5%E3%83%B4%E3%82%A1%E3%82%A4%E3%83%B4%E3%82%A1%E3%83%BC/1536757049"
+    },
+    {
+      "id": "songs",
+      "candidate_type": "image",
+      "url": "https://www.tatsuro.co.jp/discography/img/nia_001.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "dd3db1fba87e7397e426423b504217350a710cb222bd1c7494c81eede9c02083",
+      "current_release_page": "https://www.tatsuro.co.jp/discography/niagara.php#album-nia01"
+    },
+    {
+      "id": "soryo-city-lights",
+      "candidate_type": "image",
+      "url": "https://www.110107.com/images/6/875/252ee101ebd0a621c9273536664a9/400_400_102400.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "0acf8c45559f551fefee9285248fe0a42ee60cfe1e5cca2343df3c281286a1bd",
+      "current_release_page": "https://www.110107.com/s/oto/discography/MHCL-30824"
+    },
+    {
+      "id": "soryo-its-about-time",
+      "candidate_type": "image",
+      "url": "https://www.vividsound.co.jp/wp/wp-content/uploads/jackets/4571346190794.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "1e39f9260ea35f8862ee7f2e63d1a3fb264b2c9657b092caf453e79962742119",
+      "current_release_page": "https://www.vividsound.co.jp/item.php?lid=4571346190794"
+    },
+    {
+      "id": "soryo-momentary",
+      "candidate_type": "image",
+      "url": "https://www.vividsound.co.jp/wp/wp-content/uploads/jackets/4571346190961-300x300.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "9e85498f2341b4290b0223540d2cc6befc0b7800d04d4af8bc3766f78bbafdeb",
+      "current_release_page": "https://www.vividsound.co.jp/item.php?lid=4571346190961"
+    },
+    {
+      "id": "south-of-the-border",
+      "candidate_type": "image",
+      "url": "https://www.sonymusic.co.jp/artist/YoshitakaMinami/discography/cdj.jpg",
+      "source_record": "atlas-jackets/84/apply.py + south-of-the-border.src.json",
+      "delivered_jpeg_sha256": "a61dfd31527cece118805484079441c52d4a31e0cdbb59982dc602bb9762bd5a",
+      "current_release_page": "https://www.sonymusic.co.jp/artist/YoshitakaMinami/discography/MHCL-31001"
+    },
+    {
+      "id": "spacy",
+      "candidate_type": "image",
+      "url": "https://www.tatsuro.co.jp/discography/img/al_002.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "19055e31565e289fee721c04711436ec67f46700c2ed0d278d5e57dd465cb13b",
+      "current_release_page": "https://www.tatsuro.co.jp/discography/rca.php#album-rca02"
+    },
+    {
+      "id": "spring-is-nearly-here",
+      "candidate_type": "image",
+      "url": "https://kiokunokiroku.work/jkt/008369.jpg",
+      "source_record": "atlas-jackets/84/apply.py + spring-is-nearly-here.src.json",
+      "delivered_jpeg_sha256": "382aba127fa88eaeb60691e14293c2bf26c49adaf1dd3ff170511dfe9f6b9c89",
+      "current_release_page": "https://www.kiokunokiroku.jp/artist/000492/archive/008369"
+    },
+    {
+      "id": "sunshine-kiz",
+      "candidate_type": "image",
+      "url": "https://lightintheattic.net/cdn/shop/files/tmp_2F1584122277208-l7rkvqxlq7p-5f7aaddb7f71015a585bda38b590aaf4_2FSunshine_2BKiz_2BWEB_1024x1024.jpg?v=1690611504",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "39db9f287c691a5cc91f01488d53d02636d87102b3ec3bb98d5696af6e5267cc",
+      "current_release_page": "https://lightintheattic.net/products/sunshine-kiz"
+    },
+    {
+      "id": "sunshower",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/57/a1/ff/57a1ff39-eb23-40d9-1e91-f8fcc923f4a9/CRCPX-20462.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "74d3a000a0f2fb7a873563eae1569f0ee30cf2778b07b09f2b34796a3ac3ba2a",
+      "current_release_page": "https://music.apple.com/jp/album/sunshower/1481213369"
+    },
+    {
+      "id": "talio",
+      "candidate_type": "image",
+      "url": "https://www.jvcmusic.co.jp/img/jackets/VICL-65441.jpg?_c=5335f0dd027dc9b11f3a992ea2d8a175",
+      "source_record": "atlas-jackets/28-lbl-batch.json",
+      "delivered_jpeg_sha256": "652b23df3185714bd0cb6d72a8c957322213b7b086c434349d44bf4af64346f9",
+      "current_release_page": "https://www.jvcmusic.co.jp/-/Discography/A026842/VICL-65441.html"
+    },
+    {
+      "id": "the-bay",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/70/56/91/70569108-0cc1-8714-b5bd-f4d22f329dd7/dj.npreumhe.jpg/600x600bb.jpg",
+      "source_record": "atlas-jackets/28-api-results.json；按已采用版本 ID 选取",
+      "delivered_jpeg_sha256": "a76360fd7bfd0e89d83900e1fe7f30c9b074a809d2e6f61f642c7ba66d977166",
+      "current_release_page": "https://music.apple.com/jp/album/the-bay/1006497430"
+    },
+    {
+      "id": "the-kids",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/7f/6c/a8/7f6ca812-c4a3-2cd6-39e4-15ca6df7ab06/4538182661321_cov.jpg/600x600bb.jpg",
+      "source_record": "atlas-jackets/28-api-results.json；按已采用版本 ID 选取",
+      "delivered_jpeg_sha256": "2a9964396b3e98ccd7c31d9da9866a575c5b2d86db81d7776e482b82e9a5bba2",
+      "current_release_page": "https://music.apple.com/jp/album/the-kids/1188914825"
+    },
+    {
+      "id": "timely",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/72/26/5d/72265d48-d844-8217-1944-288436a50820/mzi.jgyybcqg.jpg/360x360bb.jpg",
+      "source_record": "atlas-jackets/part0/sources.json",
+      "delivered_jpeg_sha256": "f25c08ab9be915a832ad14b82863c83c9cf337b7844d75a6b1b280f52f18ca74",
+      "current_release_page": "https://music.apple.com/jp/album/timely/283306771"
+    },
+    {
+      "id": "tohyama-next-door",
+      "candidate_type": "image",
+      "url": "https://columbia.jp/artist-info/jacket/COKM-43423.jpg",
+      "source_record": "atlas-jackets/p56/tohyama-next-doorexact.html（2021 再版）",
+      "delivered_jpeg_sha256": "51ea7bef551d5147187d92d07bee83787bbd586f79579828cb869f7db0393d8b",
+      "current_release_page": "https://columbia.jp/artist-info/tohyamahitomi/discography/COKM-43423.html"
+    },
+    {
+      "id": "tokyo-sniper",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/a4/d3/b6/a4d3b632-1de0-1d3f-5721-d50eeb58e743/mzi.tndehlcj.jpg/600x600bb.jpg",
+      "source_record": "atlas-jackets/28-api-results.json；按已采用版本 ID 选取",
+      "delivered_jpeg_sha256": "3ed1b769b17da2719c0c04c70d4e92ccd69d083172a2f1b9ef001be4e2a09cb9",
+      "current_release_page": "https://music.apple.com/jp/album/tokyo-sniper/206819463"
+    },
+    {
+      "id": "truth",
+      "candidate_type": "image",
+      "url": "https://www.tsquare.jp/static/fcopen/fanplakit/artist/tsquare_twjotk4n/images/history/cd12.jpg",
+      "source_record": "atlas-jackets/111-selection.json；通过 111-final.py 改稿比对",
+      "delivered_jpeg_sha256": "5debfcbb1b338ef44886a6cdfda1d249623fd3fc785e19e277c6801826590682",
+      "current_release_page": "https://www.tsquare.jp/feature/history"
+    },
+    {
+      "id": "twilight-zone",
+      "candidate_type": "image",
+      "url": "https://www.110107.com/images/6/093/bee96ce1622984340975edea1109c/400_400_102400.jpg",
+      "source_record": "atlas-jackets/28-lbl-batch.json",
+      "delivered_jpeg_sha256": "0528e17485bd1a3ff94bb4ea5b5fb6c872a403a2195af9e9ab734bdaab3a1b66",
+      "current_release_page": "https://www.110107.com/s/oto/discography/MHJL-149"
+    },
+    {
+      "id": "uchu-nippon-setagaya",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c2/07/3e/c2073eb3-3d9f-ea83-cd4f-e6e475ffaa74/00602567908708.rgb.jpg/600x600bb.jpg",
+      "source_record": "atlas-jackets/28-api-results.json；按已采用版本 ID 选取",
+      "delivered_jpeg_sha256": "f073f9a201e215d9c3af958e42a62eb3c2aa1b5ea1b1b79993114d688af0f5c6",
+      "current_release_page": "https://music.apple.com/jp/album/uchu-nippon-setagaya/1417096546"
+    },
+    {
+      "id": "utakata-no-opera",
+      "candidate_type": "image",
+      "url": "https://columbia.jp/artist-info/jacket/COCP-39095.jpg",
+      "source_record": "atlas-jackets/111-final.py",
+      "delivered_jpeg_sha256": "64159d1c52aebbbecef2fd414eca794a5a8860a997ea4613e3f495ffe03d39f9",
+      "current_release_page": "https://columbia.jp/artist-info/katohkazuhiko/discography/COCP-39095.html"
+    },
+    {
+      "id": "variety",
+      "candidate_type": "image",
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/c9/8c/a6/c98ca691-2006-6116-81f6-52ec22f5e25c/825646183807.jpg/600x600bb.jpg",
+      "source_record": "atlas-jackets/28-api-results.json；按已采用版本 ID 选取",
+      "delivered_jpeg_sha256": "3262122390bab3a9a07715785eaeacc0adce45d9423a6f9cbdb1a8dbd2cc3a0a",
+      "current_release_page": "https://music.apple.com/jp/album/variety-30th-anniversary-edition/1591437245"
+    },
+    {
+      "id": "vitamin-epo",
+      "candidate_type": "image",
+      "url": "https://kiokunokiroku.work/jkt/000723.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "935b29bc63bd6db0bf098c413b128a438d96f6b7245947d1dc65f772f4badb5f",
+      "current_release_page": "https://www.kiokunokiroku.jp/artist/000014/archive/000723"
+    },
+    {
+      "id": "yagami-full-moon",
+      "candidate_type": "image",
+      "url": "https://kiokunokiroku.work/jkt/005863.jpg",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "9a351129651eba100017c8262d8d21fd8075cc965e3c2f20f4fe52be73b06949",
+      "current_release_page": "https://www.kiokunokiroku.jp/artist/000132/archive/005863"
+    },
+    {
+      "id": "yasuha-transit",
+      "candidate_type": "image",
+      "url": "https://content-jp.umgi.net/products/up/UPJY-9534_sDH_extralarge.jpg?06012026021023",
+      "source_record": "atlas-jackets/p56/source-images.json + p56/download.py",
+      "delivered_jpeg_sha256": "8ab672372a719cf7c69b133b808718aef3618ecf42816f860462e7381803210b",
+      "current_release_page": "https://www.universal-music.co.jp/p/upcy-90069/"
+    },
+    {
+      "id": "yogee-waves",
+      "candidate_type": "image",
+      "url": "https://yogeenewwaves.tokyo/wp/wp-content/uploads/2017/03/waves-750x684.jpg",
+      "source_record": "atlas-jackets/84/ywave2.src.json（版本页复核）",
+      "delivered_jpeg_sha256": "ee78152031b1126ad85f1220fb359f27b707234c9d5acb2717e74225646d61ca",
+      "current_release_page": "https://yogeenewwaves.tokyo/disc/657"
+    },
+    {
+      "id": "yoshino-fujimal",
+      "candidate_type": "image",
+      "url": "https://prod-v2-assets.wmg.jp/uploads/p42_LLL_59fa54aeec.jpg",
+      "source_record": "atlas-jackets/84/apply.py + yoshino-fujimal.src.json",
+      "delivered_jpeg_sha256": "8d7afa96c621f6126a1d3b01b500fcaf3d37ab22aca1103595e9be39541c5448",
+      "current_release_page": "https://wmg.jp/wmjda/discography/26904"
+    },
+    {
+      "id": "yuming-love-wars",
+      "candidate_type": "image",
+      "url": "https://yuming.co.jp/cdjacket/21.jpg",
+      "source_record": "atlas-jackets/84/apply.py + yuming-love-wars.src.json",
+      "delivered_jpeg_sha256": "4e268eda34764c099e60b7e66fc999f9fc1e9025e2556cbd5ad7025e22ecc45a",
+      "current_release_page": "https://yuming.co.jp/discography/album/original21/"
+    }
+  ],
+  "release_page_only": [
+    "abs-debut",
+    "orient",
+    "ryusenkei-city-music",
+    "sea-breeze",
+    "yagami-communication",
+    "yogee-paraiso"
+  ]
+}

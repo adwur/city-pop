@@ -1,5 +1,6 @@
 import {missingMarketNote} from './model';
 import type {AtlasNode, Confidence, Edge, Role} from './model';
+import {albumTitleFromFields} from '../titles';
 
 const archive = {
   sato: 'https://www.kiokunokiroku.jp/artist/000057',
@@ -131,12 +132,13 @@ const albums: AtlasNode[] = albumRows.map(([id,,zh,ja,en,year,branch,x,y,confide
 }));
 export const studioNodes: AtlasNode[] = [...artists,...albums];
 
-const mainCredits = albumRows.flatMap(([id,credited,zh,,,year,,,,,,,source]) =>
-  credited.map((from): Edge => ({
+const mainCredits = albumRows.flatMap(([id,credited,,ja,en,year,,,,,,,source]) => {
+  const title = albumTitleFromFields(ja, en);
+  return credited.map((from): Edge => ({
     from,to:id,role:'artist',year,weight:1,confidence:'verified',source,
-    musicology_note: credited.length > 1 ? '索尼合作企划《'+zh+'》的三位署名艺人之一，曲目页分别列出三人的作品。' : '唱片目录列为《'+zh+'》的主艺人，时间依原始发行版本。'
-  }))
-);
+    musicology_note: credited.length > 1 ? '索尼合作企划《'+title+'》的三位署名艺人之一，曲目页分别列出三人的作品。' : '唱片目录列为《'+title+'》的主艺人，时间依原始发行版本。'
+  }));
+});
 
 type CreditRow = [from:string, to:string, role:Role, year:number, note:string, source:string];
 const credits: CreditRow[] = [

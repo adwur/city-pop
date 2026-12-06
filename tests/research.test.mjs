@@ -4,7 +4,7 @@ import {nodes, edges} from '../src/data/catalog.ts';
 import {editions} from '../src/data/listening-index.ts';
 import {directory, trackCount} from '../src/directory.ts';
 import {matrix,marketGroups} from '../src/market.ts';
-import {card, readerPage} from '../src/detail.ts';
+import {card, tabPanelContent} from '../src/detail.ts';
 import {missingMarketNote} from '../src/data/model.ts';
 import {html} from '../src/chart.ts';
 import {trajectory} from '../src/trajectory.ts';
@@ -42,7 +42,7 @@ test('缺测状态只显示一次，额外的平台资料按专辑保留',()=>{
   const generic=nodes.filter(n=>n.kind==='album' && n.market_note===missingMarketNote);
   assert.ok(generic.some(album=>album.platform_audience));
   for (const album of generic) {
-    const {content}=readerPage(album,edges,db,'market');
+    const {content}=tabPanelContent(album,edges,db,'market');
     assert.ok(!content.includes(html(missingMarketNote)),album.id);
     assert.ok(content.includes(html(album.source)),album.id);
     if (album.platform_audience) {
@@ -59,7 +59,7 @@ test('事件有出处、日期和关系，不能贡献听感坐标',()=>{
     assert.equal(e.x,0); assert.equal(e.y,0);
     const view=card(e,edges,db);
     assert.ok(view.includes(String(e.year)) && view.includes(html(e.musicology_note)));
-    assert.ok(view.includes('data-reader="sources"') && !view.includes('data-reader="axes"'));
+    assert.ok(view.includes('data-tab="sources"') && !view.includes('data-tab="market"') && !view.includes('record-scale'));
     assert.ok(edges.some(link=>link.from===e.id||link.to===e.id));
   }
   assert.deepEqual(trajectory(nodes,2025),trajectory(nodes.filter(n=>n.kind!=='event'),2025));

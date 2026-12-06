@@ -1,0 +1,308 @@
+[
+  {
+    "id": "kazemachi-roman",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/%E3%81%AF%E3%81%A3%E3%81%B4%E3%81%84%E3%81%88%E3%82%93%E3%81%A9/%E9%A2%A8%E8%A1%97%E3%82%8D%E3%81%BE%E3%82%93",
+    "page_lifetime_listeners": 38438,
+    "tracks_listed_in_archive_text": 12,
+    "in_current_platform_sample": true,
+    "current_band": "medium"
+  },
+  {
+    "id": "hosono-house",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/%E7%B4%B0%E9%87%8E%E6%99%B4%E8%87%A3/Hosono+House",
+    "page_lifetime_listeners": 9326,
+    "tracks_listed_in_archive_text": 9,
+    "in_current_platform_sample": false,
+    "current_band": null
+  },
+  {
+    "id": "hikoki-gumo",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/%E6%9D%BE%E4%BB%BB%E8%B0%B7%E7%94%B1%E5%AE%9F/%E3%81%B2%E3%81%93%E3%81%86%E3%81%8D%E9%9B%B2",
+    "page_lifetime_listeners": 2199,
+    "tracks_listed_in_archive_text": 11,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "ice-world",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/%E4%BA%95%E4%B8%8A%E9%99%BD%E6%B0%B4/%E6%B0%B7%E3%81%AE%E4%B8%96%E7%95%8C",
+    "page_lifetime_listeners": 2203,
+    "tracks_listed_in_archive_text": 13,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "songs",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/SUGAR+BABE/SONGS",
+    "page_lifetime_listeners": 6858,
+    "tracks_listed_in_archive_text": 11,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "cobalt-hour",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/%E6%9D%BE%E4%BB%BB%E8%B0%B7%E7%94%B1%E5%AE%9F/COBALT+HOUR",
+    "page_lifetime_listeners": 1631,
+    "tracks_listed_in_archive_text": 10,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "seychelles",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/%E9%AB%98%E4%B8%AD%E6%AD%A3%E7%BE%A9/Seychelles",
+    "page_lifetime_listeners": 9078,
+    "tracks_listed_in_archive_text": 8,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "spacy",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/%E5%B1%B1%E4%B8%8B%E9%81%94%E9%83%8E/Spacy",
+    "page_lifetime_listeners": 3356,
+    "tracks_listed_in_archive_text": 10,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "insatiable-high",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/%E9%AB%98%E4%B8%AD%E6%AD%A3%E7%BE%A9/An+Insatiable+High",
+    "page_lifetime_listeners": 4039,
+    "tracks_listed_in_archive_text": 7,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "brasilian-skies",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/%E9%AB%98%E4%B8%AD%E6%AD%A3%E7%BE%A9/Brasilian+Skies",
+    "page_lifetime_listeners": 7771,
+    "tracks_listed_in_archive_text": 8,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "paraiso",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/%E7%B4%B0%E9%87%8E%E6%99%B4%E8%87%A3/Paraiso",
+    "page_lifetime_listeners": 1024,
+    "tracks_listed_in_archive_text": 9,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "moonglow",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/%E5%B1%B1%E4%B8%8B%E9%81%94%E9%83%8E/Moonglow",
+    "page_lifetime_listeners": 2772,
+    "tracks_listed_in_archive_text": 10,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "sea-breeze",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/Toshiki+Kadomatsu/Sea+Breeze",
+    "page_lifetime_listeners": 633,
+    "tracks_listed_in_archive_text": 8,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "casiopea-debut",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/Casiopea/Casiopea",
+    "page_lifetime_listeners": 331005,
+    "tracks_listed_in_archive_text": null,
+    "in_current_platform_sample": true,
+    "current_band": "high"
+  },
+  {
+    "id": "mint-jams",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/Casiopea/Mint+Jams",
+    "page_lifetime_listeners": 24912,
+    "tracks_listed_in_archive_text": 7,
+    "in_current_platform_sample": true,
+    "current_band": "medium"
+  },
+  {
+    "id": "solid-state-survivor",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/Yellow+Magic+Orchestra/Solid+State+Survivor",
+    "page_lifetime_listeners": 153159,
+    "tracks_listed_in_archive_text": 8,
+    "in_current_platform_sample": true,
+    "current_band": "high"
+  },
+  {
+    "id": "melodies",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/%E5%B1%B1%E4%B8%8B%E9%81%94%E9%83%8E/Melodies",
+    "page_lifetime_listeners": 4499,
+    "tracks_listed_in_archive_text": 10,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "after-5-clash",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/Toshiki+Kadomatsu/After+5+Clash",
+    "page_lifetime_listeners": 3542,
+    "tracks_listed_in_archive_text": 9,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "each-time",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/%E5%A4%A7%E6%BB%9D%E8%A9%A0%E4%B8%80/EACH+TIME",
+    "page_lifetime_listeners": 2826,
+    "tracks_listed_in_archive_text": 14,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "another-summer",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/%E6%9D%89%E5%B1%B1%E6%B8%85%E8%B2%B4%26%E3%82%AA%E3%83%A1%E3%82%AC%E3%83%88%E3%83%A9%E3%82%A4%E3%83%96/ANOTHER+SUMMER",
+    "page_lifetime_listeners": 559,
+    "tracks_listed_in_archive_text": null,
+    "in_current_platform_sample": false,
+    "current_band": null
+  },
+  {
+    "id": "request",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/%E7%AB%B9%E5%86%85%E3%81%BE%E3%82%8A%E3%82%84/REQUEST",
+    "page_lifetime_listeners": 1731,
+    "tracks_listed_in_archive_text": 10,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "sea-is-a-lady",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/Toshiki+Kadomatsu/Sea+Is+a+Lady",
+    "page_lifetime_listeners": 1862,
+    "tracks_listed_in_archive_text": 12,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "camera-talk",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/Flipper's+Guitar/CAMERA+TALK",
+    "page_lifetime_listeners": 7210,
+    "tracks_listed_in_archive_text": 12,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "bossa-nova-2001",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/Pizzicato+Five/Bossa+Nova+2001",
+    "page_lifetime_listeners": 9919,
+    "tracks_listed_in_archive_text": 16,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "kaze-no-uta",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/ORIGINAL+LOVE/%E9%A2%A8%E3%81%AE%E6%AD%8C%E3%82%92%E8%81%B4%E3%81%91",
+    "page_lifetime_listeners": 3969,
+    "tracks_listed_in_archive_text": 10,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "kuchu-camp",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/Fishmans/%E7%A9%BA%E4%B8%AD%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97",
+    "page_lifetime_listeners": 250299,
+    "tracks_listed_in_archive_text": 8,
+    "in_current_platform_sample": true,
+    "current_band": "high"
+  },
+  {
+    "id": "fantasma",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/Cornelius/Fantasma",
+    "page_lifetime_listeners": 94428,
+    "tracks_listed_in_archive_text": 13,
+    "in_current_platform_sample": true,
+    "current_band": "medium"
+  },
+  {
+    "id": "uchu-nippon-setagaya",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/Fishmans/%E5%AE%87%E5%AE%99+%E6%97%A5%E6%9C%AC+%E4%B8%96%E7%94%B0%E8%B0%B7",
+    "page_lifetime_listeners": 197544,
+    "tracks_listed_in_archive_text": 8,
+    "in_current_platform_sample": true,
+    "current_band": "high"
+  },
+  {
+    "id": "tokyo-sniper",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/%E6%B5%81%E7%B7%9A%E5%BD%A2/Tokyo+Sniper",
+    "page_lifetime_listeners": 75529,
+    "tracks_listed_in_archive_text": 9,
+    "in_current_platform_sample": true,
+    "current_band": "medium"
+  },
+  {
+    "id": "city-dive",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/%E4%B8%80%E5%8D%81%E4%B8%89%E5%8D%81%E4%B8%80/CITY+DIVE",
+    "page_lifetime_listeners": 2944,
+    "tracks_listed_in_archive_text": 10,
+    "in_current_platform_sample": true,
+    "current_band": "limited"
+  },
+  {
+    "id": "the-bay",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/Suchmos/THE+BAY",
+    "page_lifetime_listeners": 28100,
+    "tracks_listed_in_archive_text": 1,
+    "in_current_platform_sample": false,
+    "current_band": null
+  },
+  {
+    "id": "the-kids",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/Suchmos/The+Kids",
+    "page_lifetime_listeners": 57362,
+    "tracks_listed_in_archive_text": 11,
+    "in_current_platform_sample": true,
+    "current_band": "medium"
+  },
+  {
+    "id": "ladies-in-the-city",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/Night+Tempo/Ladies+In+The+City",
+    "page_lifetime_listeners": 12079,
+    "tracks_listed_in_archive_text": 12,
+    "in_current_platform_sample": true,
+    "current_band": "medium"
+  },
+  {
+    "id": "shinbangumi",
+    "observed_on_by_project": "2026-12-03",
+    "page": "https://www.last.fm/music/Ginger+Root/Shinbangumi",
+    "page_lifetime_listeners": 97585,
+    "tracks_listed_in_archive_text": 12,
+    "in_current_platform_sample": true,
+    "current_band": "medium"
+  }
+]

@@ -1,6 +1,7 @@
 import {evidence} from './market-evidence';
 import {missingMarketNote} from './model';
 import type { AtlasNode, Edge, Market } from './model';
+import { albumTitleFromFields } from '../titles';
 
 // Chinese display names for untranslated works are editorial glosses. The Japanese
 // and English fields retain label titles or a romanization for catalog searches.
@@ -53,8 +54,8 @@ const catalog: AlbumRow[] = [
     '租屋里的近距离录音、乡村摇摆与低声唱法把美式根源音乐放入日本郊区的室内日常。',sources.hosono,['ろっか・ばい・まい・べいびい','細野晴臣'],['limited','unknown','山下达郎回忆这张首作当时约售数千张，是同行的近似记忆，确切期间与结算数字未知。2024 年美国厂牌 Stones Throw 与日本、北美音乐人推出整张致敬企划《Hosono House Revisited》。这是一份跨国致敬录音，原录音全球播放量未知。','https://www.stonesthrow.com/news/haruomi-hosono-house-covers-compilation/','https://www.oricon.co.jp/news/2382754/full/?ref_cd=newsphotorelation_3']],
   ['hikoki-gumo','arai-yumi',1973,'飞机云','ひこうき雲','Hikōki-gumo',F,58,-8,
     '日语独白把飞行云写成离世的隐喻；钢琴与松弛的节奏组给 New Music 民谣骨架以空间。',sources.yuming,['Hikouki Gumo','Hikoki Gumo','飞机云']],
-  ['ice-world','inoue',1973,'冰之世界','氷の世界','Kōri no Sekai',F,61,-47,
-    '围观与不安的日语叙事仍以民谣为轴，同名曲的反复节奏和伦敦录音又打开了灵魂乐的入口。',sources.kori,['Kori no Sekai','Ice World'],['high','unknown','日本放送记载这张 LP 在 1973 年 12 月发行，当月登上 Oricon 周榜冠军。百万销量是 1975 年达成的累计里程碑。当代跨国回流规模未知。',sources.kori,'https://news.1242.com/article/107816']],
+  ['ice-world','inoue',1973,'冰的世界','氷の世界','Kōri no Sekai',F,61,-47,
+    '围观与不安的日语叙事仍以民谣为轴，同名曲的反复节奏和伦敦录音又打开了灵魂乐的入口。',sources.kori,['冰之世界','Kori no Sekai','Ice World'],['high','unknown','日本放送记载这张 LP 在 1973 年 12 月发行，当月登上 Oricon 周榜冠军。百万销量是 1975 年达成的累计里程碑。当代跨国回流规模未知。',sources.kori,'https://news.1242.com/article/107816']],
   ['songs','sugar-babe',1975,'歌曲集','SONGS','Songs',F,-39,44,
     '《Down Town》的切分节拍与多声部和声落在日语街区生活上，提供了后来都会流行的一种节奏原型。',sources.niagara,['Down Town','ダウン・タウン']],
   ['cobalt-hour','arai-yumi',1975,'钴蓝时刻','COBALT HOUR','Cobalt Hour',F,32,32,
@@ -205,9 +206,9 @@ const credits: Contribution[] = [
 
 const byId = new Map(records.map((record) => [record.id, record]));
 export const recordEdges: Edge[] = [
-  ...catalog.map(([id, artist, year, zh, , , , , , , source]): Edge => ({
+  ...catalog.map(([id, artist, year, , ja, en, , , , , source]): Edge => ({
     from: artist, to: id, role: 'artist', year, weight: 1, confidence: 'verified',
-    musicology_note: (id === 'paraiso' ? '原版署名为 Harry Hosono & The Yellow Magic Band，当时的乐队编制与后来的 YMO 不同。' : '原版主艺人署名，关联作品《' + zh + '》。'), source,
+    musicology_note: (id === 'paraiso' ? '原版署名为 Harry Hosono & The Yellow Magic Band，当时的乐队编制与后来的 YMO 不同。' : '原版主艺人署名，关联作品《' + albumTitleFromFields(ja, en) + '》。'), source,
   })),
   ...credits.map(([from, to, role, musicology_note, source]): Edge => {
     const record = byId.get(to);

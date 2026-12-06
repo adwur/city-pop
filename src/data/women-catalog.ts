@@ -1,5 +1,6 @@
 import {missingMarketNote} from './model';
 import type {AtlasNode, Confidence, Edge, Role} from './model';
+import {albumTitleFromFields} from '../titles';
 
 // The dates refer to original Japanese albums. English renderings and Chinese
 // glosses supplement official titles. Coordinates describe the cited material.
@@ -116,9 +117,9 @@ const discs: AtlasNode[] = albums.map(([id,,year,zh,ja,en,branch,x,y,source,alia
     commercial:'unknown',revival:'unknown',market_note:market}));
 export const womenNodes: AtlasNode[] = [...people, ...discs];
 
-const primaries: Edge[] = albums.map(([id,artist,year,zh,,,,,,source]) =>
+const primaries: Edge[] = albums.map(([id,artist,year,,ja,en,,,,source]) =>
   ({from:artist,to:id,role:'artist',year,weight:1,confidence:'verified',source,
-    musicology_note:'原版专辑《'+zh+'》的主艺人署名。'}));
+    musicology_note:'原版专辑《'+albumTitleFromFields(ja,en)+'》的主艺人署名。'}));
 
 type LinkRow = [from:string,to:string,role:Role,year:number,weight:number,note:string,source:string];
 const links: LinkRow[] = [
