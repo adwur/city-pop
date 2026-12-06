@@ -8,6 +8,7 @@ import type { AtlasNode, Edge } from './data/model';
 import type { State } from './state';
 import { views } from './state';
 import { guides } from './guide';
+import { displayTitle } from './titles';
 
 export const html = (v: unknown) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 export const colors = { artist: 'var(--blue)', album: 'var(--gold)', genre: 'var(--plum)', event: 'var(--ink)' };
@@ -122,7 +123,7 @@ function sampleCaptions(points:Point[], db:Map<string,AtlasNode>, edges:Edge[], 
     const ordered = points.filter(p => !focusedOnly || near?.has(p.id)).sort((a,b) => Number(b.id===selected)-Number(a.id===selected));
     for (const p of ordered) {
         const n = db.get(p.id)!;
-        const title = !focusedOnly && n.kind === 'album' && view !== 'timeline' ? n.en : n.zh;
+        const title = displayTitle(n);
         const artist = edges.find(e => e.to===n.id && e.role==='artist');
         const credit = (artist ? db.get(artist.from)?.zh + ' · ' : '') + n.year;
         const tw = textWidth(title, nameFont, nameSize);
@@ -147,8 +148,20 @@ function sampleCaptions(points:Point[], db:Map<string,AtlasNode>, edges:Edge[], 
     return markup.join('');
 }
 
+const pointsCache = new Map<string, Point[]>();
+function cachedPoints(nodes: AtlasNode[], edges: Edge[], view: State['view']): Point[] {
+    const key = view + '|' + nodes.map(n => n.id + ':' + n.x + ',' + n.y + ',' + n.year + ',' + n.branch + ',' + (n.commercial ?? '') + ',' + (n.revival_basis ?? '')).join(';') +
+        '|' + edges.length + ':' + (edges[0]?.from ?? '') + ':' + (edges.at(-1)?.to ?? '');
+    const hit = pointsCache.get(key);
+    if (hit) return hit;
+    const pts = view === 'matrix' ? matrix(nodes) : view === 'timeline' ? timeline(nodes) : layout(view === 'quadrant' ? nodes.filter(n => n.kind !== 'event') : nodes, edges, view);
+    if (pointsCache.size > 16) pointsCache.clear();
+    pointsCache.set(key, pts);
+    return pts;
+}
+
 export function chart(nodes: AtlasNode[], edges: Edge[], s: State, db: Map<string, AtlasNode>) {
-    const pts = s.view === 'matrix' ? matrix(nodes) : s.view === 'timeline' ? timeline(nodes) : layout(s.view === 'quadrant' ? nodes.filter(n => n.kind !== 'event') : nodes, edges, s.view);
+    const pts = cachedPoints(nodes, edges, s.view);
     const by = new Map(pts.map(p => [p.id, p]));
     const graph = s.view === 'graph';
     const near = graph && s.depth && by.has(s.selected) ? neighbors(s.selected, edges, s.depth, new Set(by.keys())) : undefined;
@@ -166,7 +179,7 @@ export function chart(nodes: AtlasNode[], edges: Edge[], s: State, db: Map<strin
             const r = relations[key];
             const faded = near && (!near.has(e.from) || !near.has(e.to));
             const opacity = faded ? .075 : .22 + .53 * e.weight;
-            lines.push(`<path class="edge relation" style="stroke:${r.color}" stroke-dasharray="${r.dash || 'none'}" opacity="${opacity}" d="M${a.x} ${a.y}L${b.x} ${b.y}" marker-end="url(#arrow-${key})"><title>${html(e.musicology_note)}</title></path>`);
+            lines.push(`<path class="edge relation" data-from="${html(e.from)}" data-to="${html(e.to)}" style="stroke:${r.color}" stroke-dasharray="${r.dash || 'none'}" opacity="${opacity}" d="M${a.x} ${a.y}L${b.x} ${b.y}" marker-end="url(#arrow-${key})"><title>${html(e.musicology_note)}</title></path>`);
         }
     }
     const markers = Object.entries(relations).map(([key,r]) =>
@@ -174,8 +187,9 @@ export function chart(nodes: AtlasNode[], edges: Edge[], s: State, db: Map<strin
     const dots = pts.map(p => {
         const n = db.get(p.id)!;
         const leader = !graph && Math.hypot(p.ax-p.x,p.ay-p.y)>6 ? `<g class="positionLeader"><circle cx="${p.ax}" cy="${p.ay}" r="1.9" fill="var(--muted)"/><path class="leader" d="M${p.ax} ${p.ay}L${p.x} ${p.y}"/></g>` : '';
-        const title = html(n.zh + ' · ' + n.en + ' · ' + n.year);
-        return leader + `<g class="mark" opacity="${near && !near.has(p.id) ? .2 : 1}" data-node="${html(p.id)}" tabindex="0" role="button" aria-label="${title}" transform="translate(${p.x} ${p.y})"><title>${title}</title>` +
+        const primary = displayTitle(n);
+        const title = html(n.kind === 'album' ? primary + ' · ' + n.year : primary + ' · ' + n.en + ' · ' + n.year);
+        return leader + `<g class="mark" opacity="${near && !near.has(p.id) ? .2 : 1}" data-node="${html(p.id)}" tabindex="0" role="button" aria-label="${title}" transform="translate(${p.x} ${p.y})">` +
             (p.id===s.selected ? `<circle class="selectedRing" r="${mobile ? 14 : 10}"/>` : '') + `<circle r="${mobile ? 18 : 8}" fill="transparent"/>` + glyph(n,mobile ? 9 : sample ? 6.2 : 5.5) + '</g>';
     }).join('');
     const bounds = labelBounds(s.view);

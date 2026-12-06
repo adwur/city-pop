@@ -10,5 +10,5 @@ else if(op==='keep'){
  rows.push({id:Number(id),title,status:id==='0'?'[BASELINE]':'[KEPT]',metrics:m});
  fs.writeFileSync(history,JSON.stringify(rows,null,2)+'\n');
  fs.appendFileSync(log,'\n'+rows.at(-1).status+' '+title+'。全量门禁通过。独立测试 '+m.tests+' 项；布局 '+m.layout_ms+' ms；SVG 生成 '+m.render_ms+' ms；节点重叠 '+m.overlaps+'、标签裁剪 '+m.clipped+'；联合查询 P99 '+m.p99_ms+' ms；最低对比度 '+m.min_contrast+'。'+(m.browser_ms?' Chromium 实际排版/绘制探测 '+m.browser_ms+' ms。':'')+'\n');
- exec('git',['add','.']);exec('git',['-c','user.name=Codex','-c','user.email=codex@localhost','commit','-qm','Iteration '+id+' '+title]);
+ exec('git',['add','.']);exec('git',['commit','-qm','Iteration '+id+' '+title]);
 }

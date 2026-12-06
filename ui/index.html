@@ -1,62 +1,298 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#F7F7F2"><title>City Pop &amp; AOR · 音乐图谱</title><!--CSS-->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F4F1EA">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2313161C'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='none' stroke='%23FAF8F3' stroke-opacity='.25'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%239E381E'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%23FAF8F3'/%3E%3C/svg%3E">
+  <title>FM TOKYO · City Pop 黑胶档案与声音图谱</title>
+  <!--CSS-->
 </head>
 <body>
-<header class="mast"><div class="mastInner">
-  <div class="identity"><strong lang="en">City Pop <i>&amp;</i> AOR</strong><small>日本流行音乐图谱</small></div>
-  <div class="mastTools"><div class="searchWrap"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="search" type="search" placeholder="搜索音乐图谱" aria-label="搜索唱片、艺人、流派或事件" aria-controls="searchMatches"><kbd>/</kbd></label><div id="searchMatches" class="searchMatches" hidden></div></div><button id="theme" class="theme" aria-label="切换明暗主题" title="切换明暗主题（T）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="M12 3.7a8.3 8.3 0 0 1 0 16.6Z" fill="currentColor" stroke="none"/></svg></button></div>
-</div></header>
-<main>
-  <section class="cover" aria-labelledby="coverTitle">
-    <h1 class="visually-hidden" id="coverTitle">海岸与夜色</h1>
-    <div class="gatefold">
-      <button class="sleeve sleeve-coast" type="button" data-feature="for-you" aria-label="海岸，查看山下达郎的 For You 唱片档案">
-        <span class="sleeve-image"><img src="DAYLIGHT_COAST_IMAGE" width="1500" height="998" alt="宫古岛与那霸前滨的白沙斜入青绿海水，一艘白色帆船停在远处。"><span class="sleeve-title" aria-hidden="true">海岸</span><span class="sleeve-arrow" aria-hidden="true">↗</span></span>
-      </button>
-      <button class="sleeve sleeve-city" type="button" data-feature="reflections" aria-label="夜色，查看寺尾聪的 Reflections 唱片档案">
-        <span class="sleeve-image"><img src="TOKYO_IMAGE" width="1400" height="790" alt="暮色中的东京日本桥昭和通，红白车灯在两排楼宇之间拉出长线。"><span class="sleeve-title" aria-hidden="true">夜色</span><span class="sleeve-arrow" aria-hidden="true">↗</span></span>
-      </button>
+<header class="mast">
+  <div class="mastInner">
+    <div class="identity">
+      <strong lang="en">FM TOKYO</strong>
+      <span class="identityRule" aria-hidden="true"></span>
+      <small lang="en">CITY POP ARCHIVE</small>
     </div>
-  </section>
-  <div class="atlasNav"><nav id="views" aria-label="图谱视图"></nav><button class="directoryJump" id="directoryJump">选集曲目<span aria-hidden="true"> ↘</span></button></div>
-  <section id="explorer" aria-label="音乐研究图谱">
-    <div class="workspace">
-      <section class="canvasCard" aria-labelledby="viewTitle">
-        <div class="chartHead">
-          <div class="scopeRow"><h2 id="viewTitle" tabindex="-1"></h2><div class="scopeSwitch" role="group" aria-label="选择图谱范围"><button id="scopeGuide">入门精选</button><button id="scopeAll">全部档案</button></div><span id="count"></span></div>
-          <div class="disclosures"><details id="filtersPanel"><summary>筛选 <span id="filterTotal"></span></summary><section class="filters" aria-label="图谱筛选">
-            <label>档案类型 <select id="kind"><option value="">全部类型</option><option value="artist">艺人 / 幕后</option><option value="album">专辑</option><option value="genre">流派 / 根源</option><option value="event">传播事件</option></select></label>
-            <label>音乐分支 <select id="branch"></select></label><label class="year">截至 <output id="yearOut"></output><input type="range" id="year" min="1970" max="2025" aria-label="年份上限"></label>
-            <div id="filterExtra"></div><button id="clear">清除筛选</button>
-          </section></details><details id="toolsPanel"><summary>图表工具</summary><div id="chartTools" class="tools"></div><p id="caption" class="caption"></p></details></div>
+
+    <nav id="primaryNav" class="primaryNav" aria-label="主导航">
+      <button type="button" data-dest="crate" aria-pressed="true">唱片库</button>
+      <button type="button" data-dest="stories" aria-pressed="false">专题策划</button>
+      <button type="button" data-dest="chart" aria-pressed="false">声音图谱</button>
+      <button type="button" data-dest="editions" aria-pressed="false">精选合辑</button>
+    </nav>
+
+    <search class="searchWrap">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <input id="search" type="search" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="searchMatches" placeholder="搜索唱片、艺人…" aria-label="搜索唱片、艺人、流派或事件">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <div id="searchMatches" class="searchMatches" role="listbox" aria-label="搜索结果" hidden></div>
+    </search>
+
+    <div class="mastTools">
+      <div class="freqSwitch" role="group" aria-label="切换日间海岸或东京夜色氛围">
+        <button type="button" id="modeDay" data-mode="paper" aria-pressed="true"><span class="modeGlyph" aria-hidden="true">☀</span> 日间</button>
+        <button type="button" id="modeNight" data-mode="slate" aria-pressed="false"><span class="modeGlyph" aria-hidden="true">☾</span> 夜间</button>
+      </div>
+
+      <button type="button" id="compareJumpBtn" class="mastAction" aria-label="查看档案对照" hidden>对照 <span id="compareBadge">0/2</span></button>
+      <button type="button" id="theme" class="theme visually-hidden" aria-label="切换明暗主题">切换主题</button>
+    </div>
+  </div>
+</header>
+
+<main id="explorer" data-active-surface="crate">
+  <!-- 1. VINYL ARCHIVE (DEFAULT LANDING) -->
+  <section id="crateStage" class="stage crateStage" aria-labelledby="crateHeading">
+    <section id="heroSection" class="heroSpread" aria-labelledby="heroTitle">
+      <div class="heroEditorial">
+        <p class="heroKicker" lang="en">ISSUE 1976–1988 · TOKYO VINYL ARCHIVE</p>
+        <h1 id="heroTitle">晴空海岸与午夜高速</h1>
+        <p id="heroLead" class="heroLead">收录 202 张日本 City Pop 与 AOR 实体唱片封套、五篇专题听歌策划与四重声景图谱，在白日太平洋与东京深夜高速之间穿行。</p>
+        <div class="heroActions">
+          <button type="button" id="browseAllCrate" class="heroPrimary">浏览 202 张黑胶 <span aria-hidden="true">↓</span></button>
+          <button type="button" id="openStoriesHero" class="heroLink">5 篇专题策划 <span aria-hidden="true">→</span></button>
         </div>
-        <div id="canvas"></div>
-        <details id="missingMarket" class="sheet" hidden><summary></summary><div class="chips"></div></details>
+      </div>
+
+      <div id="heroStage" class="heroStage">
+        <div class="heroBackdrop" aria-hidden="true">
+          <img class="heroPlate plate-day" data-hero-plate="paper" src="DAYLIGHT_COAST_IMAGE" width="1500" height="998" alt="宫古岛与那霸前滨的白沙斜入青绿海水，远处停着一艘白色帆船。">
+          <img class="heroPlate plate-night" data-hero-plate="slate" src="TOKYO_IMAGE" width="1400" height="790" alt="暮色中的东京日本桥昭和通，红白车灯在都市楼宇间拉出长线。">
+          <span class="heroBackdropVeil"></span>
+        </div>
+
+        <button type="button" id="heroFeaturedLp" class="heroVinylObject" data-feature="for-you" aria-label="查看推荐唱片 For You 的档案">
+          <span class="heroSleeveWrap">
+            <span class="heroJacketFrame">
+              <img id="heroLpCover" class="heroLpCover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/%3E" width="360" height="360" alt="For You 专辑封面" decoding="async">
+            </span>
+          </span>
+          <span class="heroLpCaption">
+            <span class="heroLpEyebrow" lang="en">FEATURED PRESSING · 33⅓ RPM</span>
+            <strong id="heroLpTitle" lang="en">For You</strong>
+            <span id="heroLpMeta">山下达郎 · 1982 · 海岸与度假 ↗</span>
+          </span>
+        </button>
+
+        <div class="heroAtmosphere" role="group" aria-label="切换推荐昼夜双景">
+          <button type="button" data-hero-switch="paper" aria-pressed="true"><span class="switchCode" lang="en">SIDE A</span> 海岸日景</button>
+          <button type="button" data-hero-switch="slate" aria-pressed="false"><span class="switchCode" lang="en">SIDE B</span> 东京夜色</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="crateRail">
+      <div class="crateRailTop">
+        <div class="crateHeadingGroup">
+          <h2 id="crateHeading" tabindex="-1">唱片库</h2>
+          <span id="crateCount" class="stageCount"></span>
+        </div>
+        <div class="crateLayoutSwitch" role="group" aria-label="切换封套墙或目录索引视图">
+          <button type="button" id="crateViewGrid" data-crate-layout="grid" aria-pressed="true">封套墙</button>
+          <button type="button" id="crateViewIndex" data-crate-layout="index" aria-pressed="false">目录索引</button>
+        </div>
+      </div>
+
+      <div class="crateRailBar">
+        <div id="crateMoods" class="crateMoods" role="group" aria-label="按氛围或年代筛选唱片"></div>
+        <div class="crateControls">
+          <button type="button" id="crateFilterBtn" class="railBtn" popovertarget="crateFilterPopover">筛选 <span id="crateFilterBadge" class="railBadge" hidden></span></button>
+          <label class="railSelectWrap">
+            <span class="visually-hidden">唱片排序方式</span>
+            <select id="crateSort" aria-label="唱片排序方式"></select>
+          </label>
+        </div>
+      </div>
+
+      <div id="crateFilterPopover" class="filterPopover" popover="auto" aria-label="按曲风与音乐分支筛选">
+        <div class="popoverHead">
+          <strong class="popoverTitle">曲风与分支筛选</strong>
+          <button type="button" id="crateFilterReset" class="popoverReset">重置筛选</button>
+        </div>
+        <div class="popoverSection">
+          <span class="popoverLabel" lang="en">WESTERN SUBGENRES · 洋乐六大细分</span>
+          <div id="crateSubgenres" class="subgenreGrid" role="group" aria-label="按洋乐六大细分筛选唱片"></div>
+        </div>
+        <div class="popoverSection">
+          <label class="popoverField" for="crateBranch">
+            <span class="popoverLabel" lang="en">LINEAGE BRANCH · 音乐分支</span>
+            <select id="crateBranch" aria-label="按音乐分支筛选唱片"></select>
+          </label>
+        </div>
+      </div>
+
+      <div id="crateActiveFilters" class="activeFilters" hidden></div>
+    </div>
+
+    <div id="crateViewport" class="crateViewport"></div>
+  </section>
+
+  <!-- 2. CURATED LISTENING STORIES -->
+  <section id="storiesStage" class="stage storiesStage" aria-labelledby="storiesHeading" hidden>
+    <header class="stageHeader">
+      <p class="stageKicker" lang="en">CURATED LISTENING ESSAYS · 05 FEATURES</p>
+      <div class="stageTitleRow">
+        <h2 id="storiesHeading" tabindex="-1">专题策划</h2>
+        <p class="stageSub">五篇按音乐史切面编排的视觉聆听路线，串起东京录音室、昼夜对称与跨世纪回流。</p>
+      </div>
+    </header>
+    <div id="storiesViewport" class="storiesViewport"></div>
+  </section>
+
+  <!-- 3. SOUND ATLAS (4 ANALYTICAL LENSES UNDER ONE ROOF) -->
+  <section id="chartStage" class="stage chartStage" aria-labelledby="viewTitle" hidden>
+    <header class="atlasHeader">
+      <div id="atlasLensNav" class="atlasLensNav" role="group" aria-label="选择声音图谱视图">
+        <button type="button" data-view="quadrant" aria-pressed="true">听感坐标</button>
+        <button type="button" data-view="graph" aria-pressed="false">幕后关系</button>
+        <button type="button" data-view="timeline" aria-pressed="false">音乐年表</button>
+        <button type="button" data-view="matrix" aria-pressed="false">首发与再发现</button>
+      </div>
+
+      <div class="atlasMetaBar">
+        <div class="atlasTitleGroup">
+          <h2 id="viewTitle" tabindex="-1">听感坐标</h2>
+          <span id="count" class="stageCount"></span>
+        </div>
+
+        <div class="atlasActions">
+          <div class="scopeSwitch" role="group" aria-label="选择图谱范围">
+            <button type="button" id="scopeGuide" aria-pressed="true">导览样本</button>
+            <button type="button" id="scopeAll" aria-pressed="false">全部档案</button>
+          </div>
+          <button type="button" id="atlasFilterBtn" class="railBtn" popovertarget="atlasFilterPopover">筛选 <span id="filterTotal" class="railBadge"></span></button>
+          <button type="button" id="atlasToolsBtn" class="railBtn" popovertarget="atlasToolsPopover">工具</button>
+          <div id="zoomBar" class="zoomBar" role="group" aria-label="图谱缩放" hidden>
+            <button type="button" data-zoom="out" aria-label="缩小图谱" title="缩小图谱（Ctrl + 滚轮）">−</button>
+            <button type="button" data-zoom="home" aria-label="复位视野" title="复位视野">复位</button>
+            <button type="button" data-zoom="in" aria-label="放大图谱" title="放大图谱（Ctrl + 滚轮）">＋</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="atlasFilterPopover" class="filterPopover" popover="auto" aria-label="图谱筛选">
+        <div class="popoverHead">
+          <strong class="popoverTitle">图谱筛选</strong>
+          <button type="button" id="clear" class="popoverReset">清除筛选</button>
+        </div>
+        <div class="filters">
+          <label class="popoverField">
+            <span class="popoverLabel">档案类型</span>
+            <select id="kind">
+              <option value="">全部类型</option>
+              <option value="artist">艺人 / 幕后</option>
+              <option value="album">专辑</option>
+              <option value="genre">流派 / 根源</option>
+              <option value="event">传播事件</option>
+            </select>
+          </label>
+          <label class="popoverField">
+            <span class="popoverLabel">音乐分支</span>
+            <select id="branch"></select>
+          </label>
+          <label class="popoverField yearField">
+            <span class="popoverLabel">截至年份 <output id="yearOut">2025</output></span>
+            <input type="range" id="year" min="1970" max="2025" value="2025" aria-label="年份上限">
+          </label>
+          <div id="filterExtra" class="filterExtra"></div>
+        </div>
+      </div>
+
+      <div id="atlasToolsPopover" class="filterPopover" popover="auto" aria-label="图表工具与说明">
+        <div class="popoverHead">
+          <strong class="popoverTitle">图表工具与导出</strong>
+        </div>
+        <div id="chartTools" class="tools"></div>
+        <p id="caption" class="caption"></p>
+      </div>
+    </header>
+
+    <div class="atlasWorkspace">
+      <div class="canvasCol canvasCard">
+        <div class="canvasFrame">
+          <div id="canvas"></div>
+          <div id="chartTooltip" class="chartTooltip" role="tooltip" hidden></div>
+        </div>
+        <details id="missingMarket" class="sheet missingSheet" hidden><summary></summary><div class="chips"></div></details>
         <div id="legend" class="legend" aria-label="图例"></div>
         <div id="choiceBox" class="choiceBox"><div id="guideChoices" class="guideChoices"></div></div>
-      </section>
-      <aside id="detail" aria-label="所选音乐档案" tabindex="-1"></aside>
+        <div id="extra"></div>
+      </div>
+      <aside id="chartDetail" class="chartDetail" aria-label="图谱所选档案" tabindex="-1"></aside>
     </div>
-    <section id="comparisonDesk" aria-label="档案对照" hidden></section>
-    <div id="extra"></div>
   </section>
-  <details id="researchDirectory" class="sheet research">
-    <summary>选集曲目 <span id="editionTotal"></span></summary>
-    <label class="visually-hidden" for="trackSearch">搜索选集、歌名或艺人</label><input id="trackSearch" type="search" placeholder="搜索选集、歌名或艺人"><p id="trackStatus" role="status"></p><div id="editionList"></div>
-  </details>
-  <details class="sheet research coverage"><summary>收录范围</summary>
-    <p id="researchCoverage"></p>
-    <p>民谣、融合爵士、涩谷系与海外作品按历史关联收录。《Tanamur City》收录印尼本地作品。选集按原曲序排列，年份为选集发行年。</p>
-    <p><a href="https://ir.library.osaka-u.ac.jp/repo/ouka/all/98477/" target="_blank" rel="noreferrer">City Pop 的命名与再评价（大阪大学学术库） ↗</a></p>
-  </details>
-  <footer><span>City Pop &amp; AOR Lineage Atlas</span><span id="stats"></span><span class="photoCredit">宫古岛与那霸前滨摄影 <a href="https://commons.wikimedia.org/wiki/File:Yonahamaehama_Miyakojima_Okinawa_Japan02bs3s4592.jpg" target="_blank" rel="noreferrer">663highland</a> · <a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noreferrer">CC BY 2.5</a> ／ 日本桥昭和通摄影 <a href="https://commons.wikimedia.org/wiki/File:Traffic_in_Nihonbashi_at_Night.jpg" target="_blank" rel="noreferrer">Insightwm</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>（两图经缩放与裁切）</span></footer>
+
+  <!-- 4. COMPILATIONS INDEX -->
+  <section id="editionsStage" class="stage editionsStage" aria-labelledby="editionsHeading" hidden>
+    <header class="stageHeader">
+      <p class="stageKicker" lang="en">ANTHOLOGY &amp; REISSUE DISCOGRAPHY · 10 VOLUMES</p>
+      <div class="stageTitleRow">
+        <h2 id="editionsHeading" tabindex="-1">精选合辑</h2>
+        <span id="editionTotal" class="stageCount"></span>
+      </div>
+    </header>
+    <search class="editionsSearchRow">
+      <label class="visually-hidden" for="trackSearch">搜索选集、歌名、目录号或艺人</label>
+      <input id="trackSearch" type="search" placeholder="搜索选集名、歌名、目录号或艺人…">
+      <p id="trackStatus" role="status"></p>
+    </search>
+    <div id="editionList" class="editionsViewport"></div>
+  </section>
 </main>
-<dialog id="recordReader" aria-labelledby="readerTitle">
-  <div class="reader-top"><div><p id="readerMeta"></p><h2 id="readerTitle" tabindex="-1"></h2></div><button type="button" id="readerClose" aria-label="关闭档案内页">关闭 <span aria-hidden="true">×</span></button></div>
-  <div class="reader-layout"><nav class="reader-nav" id="readerNav" aria-label="档案栏目"></nav><section class="reader-content" id="readerContent" tabindex="0" aria-labelledby="readerSectionTitle"></section></div>
+
+<!-- EDITORIAL MAGAZINE COLOPHON -->
+<footer class="colophon">
+  <div class="colophonInner">
+    <div class="colophonBrand">
+      <strong lang="en">FM TOKYO</strong>
+      <span class="colophonSub">City Pop Vinyl Archive · 奥付</span>
+      <span id="stats" class="colophonStats"></span>
+    </div>
+    <button type="button" id="openColophon" class="colophonBtn">收录范围与史料口径 <span aria-hidden="true">↗</span></button>
+  </div>
+  <div class="colophonCredits">
+    <p class="photoCredit">宫古岛与那霸前滨摄影 <a href="https://commons.wikimedia.org/wiki/File:Yonahamaehama_Miyakojima_Okinawa_Japan02bs3s4592.jpg" target="_blank" rel="noreferrer">663highland</a> · <a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noreferrer">CC BY 2.5</a> ／ 日本桥昭和通摄影 <a href="https://commons.wikimedia.org/wiki/File:Traffic_in_Nihonbashi_at_Night.jpg" target="_blank" rel="noreferrer">Insightwm</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>（两图经缩放与裁切）</p>
+  </div>
+</footer>
+
+<!-- TOP-LAYER NATIVE DIALOG OVERLAYS -->
+<dialog id="inspectorDialog" class="sheetDialog inspectorDialog" closedby="any" aria-label="黑胶唱片档案">
+  <aside id="detail" aria-label="黑胶唱片档案" tabindex="-1"></aside>
 </dialog>
+
+<dialog id="compareDialog" class="sheetDialog compareDialog" closedby="any" aria-labelledby="compareDialogTitle">
+  <div class="dialogBar">
+    <h3 id="compareDialogTitle">档案对照</h3>
+    <button type="button" id="closeCompare" class="dialogClose">关闭 ×</button>
+  </div>
+  <div class="dialogScroll">
+    <section id="comparisonDesk" aria-label="档案对照"></section>
+  </div>
+</dialog>
+
+<dialog id="colophonDialog" class="sheetDialog colophonDialog" closedby="any" aria-labelledby="colophonDialogTitle">
+  <div class="dialogBar">
+    <h3 id="colophonDialogTitle">收录范围与史料口径</h3>
+    <button type="button" id="closeColophon" class="dialogClose">关闭 ×</button>
+  </div>
+  <div class="dialogScroll">
+    <section class="coverage" aria-labelledby="coverageHeading">
+      <h4 id="coverageHeading">档案体例与考据说明</h4>
+      <p id="researchCoverage"></p>
+      <p>以 1976—1988 年日本 City Pop 黄金期为核心，民谣前史、融合爵士、涩谷系与当代再发现按历史关联收录。《Tanamur City》收录印尼本地作品。选集按原曲序排列，年份为选集发行年。</p>
+      <p><a href="https://ir.library.osaka-u.ac.jp/repo/ouka/all/98477/" target="_blank" rel="noreferrer">City Pop 的命名与再评价（大阪大学学术库） ↗</a></p>
+    </section>
+  </div>
+</dialog>
+
+<div id="liveAnnouncer" class="visually-hidden" role="status" aria-live="polite"></div>
 <script type="application/json" id="albumArt"><!--ALBUM_ART--></script>
-<!--JS--></body></html>
+<!--JS-->
+</body>
+</html>

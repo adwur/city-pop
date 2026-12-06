@@ -1,4 +1,5 @@
 import type { AtlasNode, Edge } from './data/model';
+import { displayTitle } from './titles';
 export const width = 1000, height = 532;
 export const plot = { left: 64, right: 944, top: 52, bottom: 477 };
 export interface Point {
@@ -160,7 +161,7 @@ export function labels(points: Point[], db: Map<string, AtlasNode>, selected: st
     const output: Label[] = [];
     const ranked = points.filter(p => !allowed || allowed.has(p.id)).sort((a, b) => Number(b.id === selected) - Number(a.id === selected) || Number(!!db.get(b.id)?.hub) - Number(!!db.get(a.id)?.hub) || hash(a.id) % 89 - hash(b.id) % 89);
     for (const p of ranked) {
-        const text = db.get(p.id)!.zh;
+        const text = displayTitle(db.get(p.id)!);
         const w = Array.from(text).reduce((n, c) => n + (/[^\u0000-\u00ff]/.test(c) ? 14 : 8.2), 4), h = 26;
         for (const [x, y] of [[p.x + 11, p.y - 13], [p.x - 11 - w, p.y - 13], [p.x - w / 2, p.y - 37], [p.x - w / 2, p.y + 11]]) {
             if (x < 8 || x + w > width - 8 || y < 12 || y + h > height - 12)

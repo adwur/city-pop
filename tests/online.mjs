@@ -57,6 +57,16 @@ try {
     assert.match(asset.headers.get('content-type') ?? '', mime);
     assert.match(asset.headers.get('cache-control') ?? '', /\bimmutable\b/i);
   }
+  const cssUrl = new URL(css, base);
+  const cssText = await (await fetch(cssUrl)).text();
+  const fontRefs = [...cssText.matchAll(/url\(["']?([^"')]+\.woff2)["']?\)/g)].map(match => match[1]);
+  assert.ok(fontRefs.length >= 4, '在线样式应引用标题字体资源');
+  for (const ref of fontRefs) {
+    const font = await fetch(new URL(ref, cssUrl), { method: 'HEAD' });
+    assert.equal(font.status, 200);
+    assert.match(font.headers.get('content-type') ?? '', /font\/woff2/);
+    assert.match(font.headers.get('cache-control') ?? '', /\bimmutable\b/i);
+  }
 
   const localArt = albumArt(offline);
   const onlineArt = albumArt(html);
