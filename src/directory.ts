@@ -40,7 +40,7 @@ export function directory(nodes:AtlasNode[], term:string) {
             const names=[credit,title,edition.name,edition.label,edition.catalog,...artists.flatMap(n=>[n.zh,n.ja,n.en,...n.aliases])];
             if (query && !names.some(name=>norm(name).includes(query))) return [];
             matches++;
-            const links=artists.map(n=>'<button type="button" data-node="'+html(n.id)+'" aria-label="查看'+html(n.zh)+'的艺人档案">'+html(n.zh)+' ↗</button>').join('');
+            const links=artists.map(n=>'<button type="button" data-node="'+html(n.id)+'" aria-label="查看'+html(n.zh)+'的音乐人档案">'+html(n.zh)+'</button>').join('');
             return '<li value="'+(i+1)+'"><div><strong>'+html(title)+'</strong><span>'+html(credit)+'</span></div>'+links+'</li>';
         });
         if (!items.length) return '';

@@ -103,7 +103,7 @@ export const receptionNodes: AtlasNode[] = [
     year: 2018, branch: rediscovery, x: -36, y: -39, confidence: 'consensus',
     aliases: ['Tokyo Condition', 'Tokyo 1980s', '日本', '和モノ'],
     source: 'https://www.jvcmusic.co.jp/-/Profile/A026278.html',
-    musicology_note: '日本唱片店 Tokyo Condition 主理人。2018 年，Victor 发行他从厂牌档案编选的《Tokyo 1980s》混音与选集。坐标取这组 Boogie、Funk 与 Modern Soul 选曲的舞池取向；原曲的演唱、演奏署名各属其人。'
+    musicology_note: '日本唱片店 Tokyo Condition 主理人。2018 年 Victor 发行他从厂牌档案编选的《Tokyo 1980s》混音与选集，聚焦八十年代日本 Boogie、Funk 与 Modern Soul 舞池录音。'
   },
   tokyoNights, pacificOne, saravah, pacificTwo, rainych, nightTempo, tanamur, outOfTime, pacificThree, tokyoBliss, tokyoFunkDiva
 ];

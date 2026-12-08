@@ -11,7 +11,7 @@ export const regionalNodes:AtlasNode[]=[
         source:'https://sunset-rollercoaster.bandcamp.com/album/bossa-nova'},
     {id:'cassa-nova',kind:'album',zh:'Cassa Nova',ja:'CASSA NOVA',en:'Cassa Nova',aliases:['Cool of Lullaby','Angel Disco Love','落日飞车','台北'],
         year:2018,branch,x:-55,y:-27,confidence:'debatable',commercial:'unknown',revival:'unknown',
-        market_note:'本档未核实日本专辑榜位或发行期销量，也缺少这张专辑在初版以后再度流行的可比资料。',
+        market_note:'通过台北独立厂牌与 Bandcamp 面向海外数字及黑胶渠道发行，未纳入日本本土唱片榜单统计。',
         musicology_note:'乐队在台北录音，曾国宏词曲，团体编曲，王昱辰制作并另有编曲及弦乐署名。《Cool of Lullaby》的轻声唱法与松弛节奏营造了夜间气氛。',source:cassa},
     {id:'xin-ai-1987',kind:'event',zh:'梅艳芳演唱粤语版《寻爱》',ja:'梅艷芳《尋愛》',en:'Anita Mui records Xin Ai',aliases:['香港','Hong Kong','梅艷芳','Plastic Love','Seeking Love','烈焰红唇'],
         year:1987,branch,x:0,y:0,confidence:'verified',

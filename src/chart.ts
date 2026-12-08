@@ -14,14 +14,21 @@ export const html = (v: unknown) => String(v).replace(/[&<>"']/g, c => ({ '&': '
 export const colors = { artist: 'var(--blue)', album: 'var(--gold)', genre: 'var(--plum)', event: 'var(--ink)' };
 export const kindNames = { artist: '艺人 / 幕后', album: '专辑', genre: '流派 / 根源', event: '传播事件' };
 
-export function glyph(n: AtlasNode, r = 5.5) {
+export function glyph(n: AtlasNode, r = 4.2) {
     const fill = colors[n.kind];
-    if (n.kind === 'album')
-        return '<path d="M 0 ' + (-r - 1) + ' L ' + (r + 1) + ' 0 0 ' + (r + 1) + ' ' + (-r - 1) + ' 0 Z" fill="' + fill + '"/>';
-    if (n.kind === 'event') return '<path d="M0 ' + (-r-1) + ' L' + (r+1) + ' ' + r + ' H' + (-r-1) + ' Z" fill="' + fill + '"/>';
-    if (n.kind === 'genre')
-        return '<rect x="' + (-r) + '" y="' + (-r) + '" width="' + (2 * r) + '" height="' + (2 * r) + '" rx="1" fill="' + fill + '"/>';
-    return '<circle r="' + r + '" fill="' + fill + '"/>';
+    if (n.kind === 'album') {
+        const d = +(r + 0.9).toFixed(1);
+        return '<path d="M 0 ' + (-d) + ' L ' + d + ' 0 0 ' + d + ' ' + (-d) + ' 0 Z" fill="' + fill + '" stroke="var(--bg)" stroke-width="1.1"/>';
+    }
+    if (n.kind === 'event') {
+        const d = +(r + 0.6).toFixed(1);
+        return '<path d="M0 ' + (-d) + ' L' + d + ' ' + (+(r * 0.85).toFixed(1)) + ' H' + (-d) + ' Z" fill="var(--surface)" stroke="' + fill + '" stroke-width="1.45"/>';
+    }
+    if (n.kind === 'genre') {
+        const s = +(r * 0.88).toFixed(1);
+        return '<rect x="' + (-s) + '" y="' + (-s) + '" width="' + (2 * s) + '" height="' + (2 * s) + '" fill="var(--surface)" stroke="' + fill + '" stroke-width="1.5"/>';
+    }
+    return '<circle r="' + (+(r * 0.92).toFixed(1)) + '" fill="' + fill + '" stroke="var(--bg)" stroke-width="1.1"/>';
 }
 
 function axisEnd(x: number, y: number, text: string, anchor = 'middle') {
@@ -31,24 +38,26 @@ function axisEnd(x: number, y: number, text: string, anchor = 'middle') {
 export function axes(mobile = false) {
     const { left, right, top, bottom } = plot;
     const mx = (left + right) / 2, my = (top + bottom) / 2;
-    const w = right - left, halfHeight = (bottom - top) / 2;
-    const layers = [
-        `<rect x="${left}" y="${top}" width="${w}" height="${halfHeight}" fill="var(--gold)" fill-opacity=".048"/>`,
-        `<rect x="${left}" y="${my}" width="${w}" height="${halfHeight}" fill="var(--blue)" fill-opacity=".055"/>`
-    ];
+    const w = right - left;
+    const layers: string[] = [];
     for (let i = 0; i <= 4; i++) {
         const x = left + w * i / 4, y = top + (bottom - top) * i / 4;
         if (i !== 2) layers.push(`<path class="grid" d="M${x} ${top}V${bottom} M${left} ${y}H${right}"/>`);
     }
-    layers.push(`<path class="axis" d="M${left - 8} ${my}H${right + 8} M${mx} ${top - 7}V${bottom + 7}"/>`);
+    // Delicate cartographic crosshairs with subtle midpoint ticks (zero tinted background boxes)
+    const qx1 = left + w * 0.25, qx3 = left + w * 0.75;
+    const qy1 = top + (bottom - top) * 0.25, qy3 = top + (bottom - top) * 0.75;
+    layers.push(
+        `<path class="axis" d="M${left} ${my}H${right} M${mx} ${top - 4}V${bottom + 4}"/>`,
+        `<path class="axis" d="M${qx1} ${my - 3.5}V${my + 3.5} M${qx3} ${my - 3.5}V${my + 3.5} M${mx - 3.5} ${qy1}H${mx + 3.5} M${mx - 3.5} ${qy3}H${mx + 3.5}"/>`
+    );
     if (mobile) {
-        // All four captions occupy the outer margins, leaving the measured plot area free.
-        layers.push(axisEnd(left, 43, '−100 欧美', 'start'), axisEnd(right, 43, '日本 +100', 'end'),
-            axisEnd(mx, 43, '日间海岸 +100'), axisEnd(mx, 517, '夜间都市 −100'));
+        layers.push(axisEnd(left, 43, '欧美流行', 'start'), axisEnd(right, 43, '日本歌谣', 'end'),
+            axisEnd(mx, 43, '日间海岸'), axisEnd(mx, 517, '夜间都市'));
     } else {
-        layers.push(axisEnd(mx, 29, '日间海岸 +100'), axisEnd(mx, 516, '夜间都市 −100'),
-            axisEnd(32, my - 7, '欧美流行'), axisEnd(32, my + 14, '−100'),
-            axisEnd(969, my - 7, '日本歌谣'), axisEnd(969, my + 14, '+100'));
+        layers.push(axisEnd(mx, 29, '日间海岸'), axisEnd(mx, 515, '夜间都市'),
+            axisEnd(36, my + 4, '欧美流行'),
+            axisEnd(964, my + 4, '日本歌谣'));
     }
     return layers.join('');
 }
@@ -73,10 +82,10 @@ function relationLegend(visible: Set<keyof typeof relations>, view: string) {
 }
 
 const chartNotes: Record<string, string> = {
-    quadrant: '横轴比较欧美流行与日本歌谣的影响，纵轴比较日间海岸与夜间都市的意象。坐标是编者的听感判断。细引线末端的小点表示避让前的位置。',
-    graph: '箭头从参与者指向所属组合或作品，也从音乐来源指向受其影响的对象。节点间距用于排版。',
-    timeline: '唱片按初版年份、事件按发生年、人物与流派按入谱年排列。1965 年及更早的节点归入前史栏。',
-    matrix: '横向比较日本发行期的专辑商绩。纵向按海外再版、收藏、评论与致敬等证据类型分行，行序不代表热度。资料不足表示缺少可比记录。同格中的位置只用于排版。'
+    quadrant: '横轴区分欧美流行与日本本土歌谣取向，纵轴区分日间海岸与夜间都市意象。细引线末端的小点标示避让前的原始位置。',
+    graph: '箭头从词曲编奏参与者指向所属组合或作品，也从风格来源指向受其影响的对象；节点间距用于排版。',
+    timeline: '专辑按初版发行年、传播事件按发生年、人物与流派按早期代表节点排列；1965 年及更早的节点归入前史栏。',
+    matrix: '横向比较日本初版发行期的专辑榜单与销量表现，纵向按海外再版、收藏、评论与致敬等整张专辑证据类型分行。资料不足表示缺少可比记录。'
 };
 const shapeNames = { artist: '圆形为艺人或幕后人员', album: '菱形为专辑', genre: '方形为流派', event: '三角形为传播事件' };
 
@@ -105,10 +114,11 @@ function textWidth(s: string, font: string, fallbackSize: number) {
     return Math.ceil(Array.from(s).reduce((sum, c) => sum + (/[^\u0000-\u00ff]/.test(c) ? fallbackSize : fallbackSize * .58), 0));
 }
 
-const captionFont = '600 20px Georgia, serif';
-const creditFont = '14px system-ui, sans-serif';
-const mobileTitleSize = 40;
-const mobileTitleFont = '600 ' + mobileTitleSize + 'px Georgia, serif';
+const captionFont = '500 18px "FM Editorial Serif", Georgia, serif';
+const creditFont = '400 12.5px "Plus Jakarta Sans", "PingFang SC", "Microsoft YaHei UI", sans-serif';
+const fullLabelFont = '450 12.5px "Plus Jakarta Sans", "PingFang SC", "Microsoft YaHei UI", sans-serif';
+const mobileTitleSize = 38;
+const mobileTitleFont = '500 ' + mobileTitleSize + 'px "FM Editorial Serif", Georgia, serif';
 
 function sampleCaptions(points:Point[], db:Map<string,AtlasNode>, edges:Edge[], selected:string, view:string, near?:Set<string>, focusedOnly=false, mobile=false) {
     const placed: Box[] = [];
@@ -116,8 +126,8 @@ function sampleCaptions(points:Point[], db:Map<string,AtlasNode>, edges:Edge[], 
     const clearance = mobile ? 15 : 10;
     const obstacles = points.map(p => ({x:p.x-clearance, y:p.y-clearance, w:2*clearance, h:2*clearance}));
     const detailed = view === 'quadrant' && !mobile;
-    const nameFont = mobile ? mobileTitleFont : detailed ? captionFont : '600 16px system-ui, sans-serif';
-    const nameSize = mobile ? mobileTitleSize : detailed ? 20 : 16;
+    const nameFont = mobile ? mobileTitleFont : detailed ? captionFont : '500 14.5px "Plus Jakarta Sans", "PingFang SC", "Microsoft YaHei UI", sans-serif';
+    const nameSize = mobile ? mobileTitleSize : detailed ? 18 : 14.5;
     const nameClass = mobile ? 'mobileSampleTitle' : detailed ? 'sampleTitle' : 'sampleName';
     const markup: string[] = [];
     const ordered = points.filter(p => !focusedOnly || near?.has(p.id)).sort((a,b) => Number(b.id===selected)-Number(a.id===selected));
@@ -127,23 +137,23 @@ function sampleCaptions(points:Point[], db:Map<string,AtlasNode>, edges:Edge[], 
         const artist = edges.find(e => e.to===n.id && e.role==='artist');
         const credit = (artist ? db.get(artist.from)?.zh + ' · ' : '') + n.year;
         const tw = textWidth(title, nameFont, nameSize);
-        const cw = detailed ? textWidth(credit, creditFont, 14) : 0;
-        const w = Math.max(tw, cw) + 6, h = mobile ? 53 : detailed ? 52 : 28;
+        const cw = detailed ? textWidth(credit, creditFont, 12.5) : 0;
+        const w = Math.max(tw, cw) + 12, h = mobile ? 52 : detailed ? 46 : 26;
         const candidates: number[][] = [];
-        for (const gap of [15, 26, 42, 64, 94, 132, 176]) {
+        for (const gap of [14, 25, 40, 62, 92, 130, 174]) {
             candidates.push([p.x+gap,p.y-h/2], [p.x-gap-w,p.y-h/2], [p.x-w/2,p.y-gap-h], [p.x-w/2,p.y+gap],
                 [p.x+gap,p.y-gap-h], [p.x-gap-w,p.y-gap-h], [p.x+gap,p.y+gap], [p.x-gap-w,p.y+gap]);
         }
         const b = candidates.map(([x,y]) => ({x,y,w,h})).find(b => inside(b,bounds) &&
-            !obstacles.some(o => intersects(o,b,2)) && !placed.some(o => intersects(o,b,4)));
+            !obstacles.some(o => intersects(o,b,2)) && !placed.some(o => intersects(o,b,5)));
         if (!b) continue;
         placed.push(b);
         const nearX = Math.max(b.x, Math.min(p.x,b.x+b.w)), nearY = Math.max(b.y, Math.min(p.y,b.y+b.h));
         if (Math.hypot(p.x-nearX,p.y-nearY)>24)
             markup.push(`<path class="leader" d="M${p.x} ${p.y} L${nearX} ${nearY}"/>`);
-        const x = b.x + 3;
-        const extra = detailed ? `<text class="nodeLabel sampleCredit" data-node="${html(n.id)}" x="${x}" y="${b.y+45}" textLength="${cw}" lengthAdjust="spacingAndGlyphs">${html(credit)}</text>` : '';
-        markup.push(`<g data-node="${html(n.id)}" class="sampleCaption" opacity="${near && !near.has(n.id) ? .50 : 1}"><text class="nodeLabel ${nameClass}" data-node="${html(n.id)}" x="${x}" y="${b.y+(mobile ? 39 : 19)}" textLength="${tw}" lengthAdjust="spacingAndGlyphs">${html(title)}</text>${extra}</g>`);
+        const x = b.x + 4;
+        const extra = detailed ? `<text class="nodeLabel sampleCredit" data-node="${html(n.id)}" x="${x}" y="${b.y+39}">${html(credit)}</text>` : '';
+        markup.push(`<g data-node="${html(n.id)}" class="sampleCaption" opacity="${near && !near.has(n.id) ? .50 : 1}"><text class="nodeLabel ${nameClass}" data-node="${html(n.id)}" x="${x}" y="${b.y+(mobile ? 38 : 17)}">${html(title)}</text>${extra}</g>`);
     }
     return markup.join('');
 }
@@ -178,25 +188,40 @@ export function chart(nodes: AtlasNode[], edges: Edge[], s: State, db: Map<strin
             visibleRelations.add(key);
             const r = relations[key];
             const faded = near && (!near.has(e.from) || !near.has(e.to));
-            const opacity = faded ? .075 : .22 + .53 * e.weight;
-            lines.push(`<path class="edge relation" data-from="${html(e.from)}" data-to="${html(e.to)}" style="stroke:${r.color}" stroke-dasharray="${r.dash || 'none'}" opacity="${opacity}" d="M${a.x} ${a.y}L${b.x} ${b.y}" marker-end="url(#arrow-${key})"><title>${html(e.musicology_note)}</title></path>`);
+            const opacity = !graph
+                ? (e.from === s.selected || e.to === s.selected ? .68 : .09)
+                : faded ? .06 : .15 + .36 * e.weight;
+            const pathD = !graph
+                ? `M${a.x} ${a.y} Q${+((a.x + b.x) / 2).toFixed(1)} ${+(Math.min(a.y, b.y) - Math.min(28, Math.abs(b.x - a.x) * 0.08)).toFixed(1)} ${b.x} ${b.y}`
+                : `M${a.x} ${a.y}L${b.x} ${b.y}`;
+            const markerAttr = graph ? ` marker-end="url(#arrow-${key})"` : '';
+            lines.push(`<path class="edge relation" data-from="${html(e.from)}" data-to="${html(e.to)}" style="stroke:${r.color}" stroke-dasharray="${r.dash || 'none'}" opacity="${opacity}" d="${pathD}"${markerAttr}><title>${html(e.musicology_note)}</title></path>`);
         }
     }
     const markers = Object.entries(relations).map(([key,r]) =>
-        `<marker id="arrow-${key}" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${r.color}"/></marker>`).join('');
+        `<marker id="arrow-${key}" viewBox="0 0 10 10" refX="18" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 1.2L9 5L0 8.8Z" fill="${r.color}"/></marker>`).join('');
     const dots = pts.map(p => {
         const n = db.get(p.id)!;
-        const leader = !graph && Math.hypot(p.ax-p.x,p.ay-p.y)>6 ? `<g class="positionLeader"><circle cx="${p.ax}" cy="${p.ay}" r="1.9" fill="var(--muted)"/><path class="leader" d="M${p.ax} ${p.ay}L${p.x} ${p.y}"/></g>` : '';
+        const leader = !graph && Math.hypot(p.ax-p.x,p.ay-p.y)>6 ? `<g class="positionLeader"><circle cx="${p.ax}" cy="${p.ay}" r="1.4" fill="var(--muted)"/><path class="leader" d="M${p.ax} ${p.ay}L${p.x} ${p.y}"/></g>` : '';
         const primary = displayTitle(n);
         const title = html(n.kind === 'album' ? primary + ' · ' + n.year : primary + ' · ' + n.en + ' · ' + n.year);
         return leader + `<g class="mark" opacity="${near && !near.has(p.id) ? .2 : 1}" data-node="${html(p.id)}" tabindex="0" role="button" aria-label="${title}" transform="translate(${p.x} ${p.y})">` +
-            (p.id===s.selected ? `<circle class="selectedRing" r="${mobile ? 14 : 10}"/>` : '') + `<circle r="${mobile ? 18 : 8}" fill="transparent"/>` + glyph(n,mobile ? 9 : sample ? 6.2 : 5.5) + '</g>';
+            (p.id===s.selected ? `<circle class="selectedRing" r="${mobile ? 13 : 9.2}"/>` : '') + `<circle r="${mobile ? 18 : 8}" fill="transparent"/>` + glyph(n,mobile ? 8.2 : sample ? 5.2 : 4.2) + '</g>';
     }).join('');
     const bounds = labelBounds(s.view);
     const focusedOnly = !!near && near.size<=18 && !sample;
     const captions = sample || focusedOnly ? sampleCaptions(pts,db,edges,s.selected,s.view,near,focusedOnly,mobile) :
-        labels(pts,db,s.selected,22,near).filter(l=>inside(l,bounds)).map(l =>
-            `<text class="nodeLabel" data-node="${html(l.id)}" x="${l.x+2}" y="${l.y+18}" textLength="${l.w-4}" lengthAdjust="spacingAndGlyphs">${html(l.text)}</text>`).join('');
+        labels(pts,db,s.selected,22,near).filter(l=>inside(l,bounds)).map(l => {
+            const pt = by.get(l.id)!;
+            const maxW = Math.max(16, l.w - 5);
+            const realW = textWidth(l.text, fullLabelFont, 12.5);
+            const fitAttr = realW > maxW ? ` textLength="${maxW}" lengthAdjust="spacing"` : '';
+            const isLeft = l.x + l.w <= pt.x - 4;
+            const isRight = l.x >= pt.x + 4;
+            const tx = isLeft ? +(l.x + l.w - 2.5).toFixed(1) : isRight ? +(l.x + 2.5).toFixed(1) : +(l.x + l.w / 2).toFixed(1);
+            const anchor = isLeft ? 'end' : isRight ? 'start' : 'middle';
+            return `<text class="nodeLabel" data-node="${html(l.id)}" x="${tx}" y="${l.y+17}" text-anchor="${anchor}"${fitAttr}>${html(l.text)}</text>`;
+        }).join('');
     const base = s.view==='matrix' ? marketAxes() : s.view==='timeline' ? timeAxes() : graph ? '' : axes(mobile);
     const centroid = s.view==='quadrant' && s.scope!=='guide' ? trail(nodes,s.year) : '';
     const kinds = new Set(pts.map(p => db.get(p.id)!.kind));

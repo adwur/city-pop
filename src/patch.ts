@@ -22,7 +22,7 @@ const conf = (v: unknown) => ['verified', 'consensus', 'debatable'].includes(Str
 export function applyPatch(base: AtlasNode[], baseEdges: Edge[], raw: unknown) {
     if (!object(raw) || raw.version !== 1 || !Array.isArray(raw.nodes) || !Array.isArray(raw.edges) || !object(raw.notes))
         throw Error('需要 version、nodes、edges 与 notes。');
-    if (raw.nodes.length + base.length > 450 || raw.edges.length > 4000)
+    if (raw.nodes.length + base.length > 1200 || raw.edges.length > 4000)
         throw Error('超出离线布局容量。');
     const map = new Map(base.map(n => [n.id, n])), changed = new Set<string>();
     for (const n of raw.nodes) {

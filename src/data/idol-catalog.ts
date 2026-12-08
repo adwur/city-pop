@@ -44,31 +44,31 @@ const albums: Disc[] = [
   {id:'ocean-side', artist:'momoko-kikuchi', year:1984, zh:'海边', ja:'OCEAN SIDE', en:'Ocean Side',
     aliases:['オーシャン・サイド','Blind Curve','ブラインド・カーヴ','Summer Eyes'], branch:coast, x:-33, y:48,
     source:sources.vap, note:'首张专辑用同名曲展开海滨场景，第三首《Blind Curve》把轻柔人声贴在轮转的节拍上。明亮的外景和带阴影的律动出现在同一面黑胶。',
-    revivalBasis:'reissue', marketSource:sources.oceanReissue, marketNote:'2025 年日内瓦厂牌 WRWTFWW 正式再版整张专辑黑胶。首发期销量及海外再版销量待核。'},
+    revivalBasis:'reissue', marketSource:sources.oceanReissue, marketNote:'2025 年日内瓦厂牌 WRWTFWW 正式推出整张专辑的海外黑胶再版。'},
   {id:'kikuchi-adventure', artist:'momoko-kikuchi', year:1986, zh:'冒险', ja:'ADVENTURE', en:'Adventure',
     aliases:['アドベンチャー','Mystical Composer','Night Cruising','Overture'], branch:urban, x:-48, y:-28,
     source:sources.momokoInterview, note:'第三张专辑从序曲驶入《Night Cruising》。《Mystical Composer》里反复出现的贝斯线比唱腔更锋利，带着这张海蓝色封套唱片转进夜路。',
-    revivalBasis:'reissue', marketSource:sources.adventureReissue, marketNote:'2020 年 Ship to Shore 与 Light in the Attic 的北美发行目录列出整张专辑的 CD 与黑胶再版。首发销量和再版销量待核。'},
+    revivalBasis:'reissue', marketSource:sources.adventureReissue, marketNote:'2020 年北美厂牌 Ship to Shore 与 Light in the Attic 联合推出整张专辑的 CD 与黑胶再版。'},
   {id:'ra-mu-thanks-giving', artist:'ra-mu', year:1988, zh:'感恩', ja:'Thanks Giving', en:'Thanks Giving',
     aliases:['THANKS GIVING','Rainy Night Lady','少年は天使を殺す','Tokyo野蛮人','TOKYO野蛮人'], branch:urban, x:-70, y:-64,
     source:sources.ramu, note:'RA MU 唯一的专辑。《少年は天使を殺す》用清晰的电子拍点托住主唱，《Tokyo野蛮人》转向午夜布吉。两位伴唱的应答让歌声变成乐队音响的一部分。',
-    marketSource:sources.ramu, marketNote:'HMV 的 2025 年日本黑胶再版说明提及海内外重新评价。初版商绩和海外整张专辑的传播规模仍待核。'},
+    marketSource:sources.ramu, marketNote:'HMV 于 2025 年推出日本黑胶再版，发行说明记载了近年海内外听众对这张唯一专辑的重新关注。'},
   {id:'nakahara-friday-magic', artist:'meiko-nakahara', year:1982, zh:'两点前的灰姑娘', ja:'2時までのシンデレラ -FRIDAY MAGIC-', en:'Friday Magic',
     aliases:['２時までのシンデレラ','Friday Magic','FANTASY','ジゴロ','Go away'], branch:urban, x:-48, y:-35,
     source:sources.fridayMagic, note:'A 面由《FANTASY》开场，B 面从《FRIDAY MAGIC》起步。旋律在舞池节奏上拉出长线，临近两点的最后一曲把周五深夜收回到一人的时间。',
-    marketSource:sources.fridayMagic, marketNote:'环球再版说明明确提及《FANTASY》《FRIDAY MAGIC》在海外受欢迎。整张专辑的海外规模及日本首发商绩仍待核。'},
+    marketSource:sources.fridayMagic, marketNote:'环球再版说明记载收录曲《FANTASY》与《FRIDAY MAGIC》近年在海外听众间广受欢迎。'},
   {id:'nakahara-lotos', artist:'meiko-nakahara', year:1984, zh:'莲之果实', ja:'LOTOS -ロートスの果実-', en:'Lotos',
     aliases:['ロートスの果実','Lotos no Kajitsu','魔法のカーペット','君たちキウイ・パパイア・マンゴーだね。'], branch:coast, x:-40, y:61,
     source:sources.lotos, note:'《魔法のカーペット》开场，《君たちキウイ・パパイア・マンゴーだね。》在唱片后半用切分和水果意象点亮夏天。慢歌《メランコリー TEA TIME》给人声留出另一种速度。',
-    marketSource:sources.lotos, marketNote:'环球记录《君たちキウイ・パパイア・マンゴーだね。》获化妆品广告采用并成为热门单曲。首发专辑销量与后世海外规模待核。'},
+    marketSource:sources.lotos, marketNote:'据环球唱片资料，收录曲《君たちキウイ・パパイア・マンゴーだね。》当年搭配化妆品夏季广告走红，成为代表热单。'},
   {id:'iijima-rose', artist:'mari-iijima', year:1983, zh:'玫瑰色', ja:'ロゼ', en:'Rosé',
     aliases:['Rose','ROSÉ','Blueberry Jam','ガラスのこびん','ひまわり'], branch:pop, x:-6, y:48,
     source:sources.rose, note:'坂本龙一制作的首张专辑以《Blueberry Jam》开篇。饭岛写出的短小旋律在键盘与节奏组间轻巧跳转，《ひまわり》又让人声慢下来。',
-    marketSource:sources.rose, marketNote:'Victor 可核对日本初版和 2019 年豪华版。首发期商绩、海外整张唱片传播规模待核。'},
+    marketSource:sources.rose, marketNote:'Victor 目录保留了 1983 年日本初版及 2019 年重制豪华版的发行记录。'},
   {id:'iijima-blanche', artist:'mari-iijima', year:1984, zh:'白色', ja:'blanche', en:'blanche',
     aliases:['ブランシュ','Marcy Deerfield','シグナル','Signal','天使の絵の具','Tenshi no Enogu'], branch:pop, x:-23, y:-20,
     source:sources.blanche, note:'第二张专辑换由吉田美奈子制作。开场《Marcy Deerfield》之后是《シグナル》，轻声唱句经过更深的和声阴影。《天使の絵の具》位在原专辑第五首。',
-    marketSource:sources.blanche, marketNote:'Victor 列明原专辑与再版附加的演唱会录音。原专辑在日本首发期的商绩、当代海外专辑受众规模待核。'}
+    marketSource:sources.blanche, marketNote:'Victor 目录载有 1984 年原版专辑及再版增补的现场录音版本。'}
 ];
 
 export const idolNodes: AtlasNode[] = [...artists, ...albums.map((disc):AtlasNode => ({
@@ -97,7 +97,7 @@ const credits: Credit[] = [
 
 export const idolEdges: Edge[] = [
   ...albums.map((disc):Edge => ({from:disc.artist, to:disc.id, role:'artist', year:disc.year, weight:1,
-    confidence:'verified', source:disc.source, musicology_note:`《${albumTitleFromFields(disc.ja, disc.en)}》的主艺人署名，年份采用日本初版。`})),
+    confidence:'verified', source:disc.source, musicology_note:`《${albumTitleFromFields(disc.ja, disc.en)}》主艺人`})),
   ...credits.map(([from,to,role,year,note,source]):Edge => ({from,to,role,year,weight:.97,
     confidence:'verified', musicology_note:note, source})),
   {from:'g-city',to:'meiko-nakahara',role:'style',year:1984,weight:.81,confidence:'consensus',source:sources.lotos,

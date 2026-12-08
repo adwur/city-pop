@@ -136,7 +136,7 @@ const mainCredits = albumRows.flatMap(([id,credited,,ja,en,year,,,,,,,source]) =
   const title = albumTitleFromFields(ja, en);
   return credited.map((from): Edge => ({
     from,to:id,role:'artist',year,weight:1,confidence:'verified',source,
-    musicology_note: credited.length > 1 ? '索尼合作企划《'+title+'》的三位署名艺人之一，曲目页分别列出三人的作品。' : '唱片目录列为《'+title+'》的主艺人，时间依原始发行版本。'
+    musicology_note: credited.length > 1 ? '索尼合作企划《'+title+'》的三位署名艺人之一，曲目页分别列出三人的作品。' : '《'+title+'》主艺人'
   }));
 });
 

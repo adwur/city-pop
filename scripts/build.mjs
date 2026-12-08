@@ -12,22 +12,29 @@ function load(id){if(instances.has(id))return instances.get(id);const module=reg
 const script = boot + modules + "\nload('app');";
 const template = fs.readFileSync('ui/index.html','utf8');
 const coverSources = JSON.parse(fs.readFileSync('ui/album-art/sources.json','utf8'));
+const editionSources = JSON.parse(fs.readFileSync('ui/edition-art/sources.json','utf8'));
+const editorialSources = JSON.parse(fs.readFileSync('ui/editorial-art/sources.json','utf8'));
 const fontTemplate = fs.readFileSync('ui/fonts/title-fonts.css','utf8');
 const fontNotices = ['plus-jakarta-sans-OFL.txt','newsreader-OFL.txt','shippori-mincho-OFL.txt','noto-serif-sc-OFL.txt','ibm-plex-mono-OFL.txt']
   .map(name => '/*\n' + fs.readFileSync('ui/fonts/'+name,'utf8') + '\n*/').join('\n');
-const sheets = ['style','plot','detail'].map(name => fs.readFileSync('ui/'+name+'.css','utf8'));
+const sheets = ['style','detail'].map(name => fs.readFileSync('ui/'+name+'.css','utf8'));
 
-function stylesheet(fontURL) {
+function stylesheet(fontURL, sceneURL) {
   const fonts = fontTemplate.replace(/__FONT_([a-z0-9-]+)__/g, (_,name) => fontURL(name));
-  return [fonts,...sheets,fontNotices].join('\n');
+  const css = [fonts,...sheets,fontNotices].join('\n');
+  return css.replace(/__SCENE_([a-z0-9-]+)__/g, (_,name) => sceneURL(name));
 }
-function renderPage({head, end, coast, city, coverURL}) {
+function renderPage({head, end, coverURL, editionURL, editorialURL}) {
   const albumArt = Object.fromEntries(Object.entries(coverSources).map(([id,source]) =>
     [id, {image:coverURL(id), source}]));
+  const editionArt = Object.fromEntries(Object.entries(editionSources).map(([catalog,info]) =>
+    [catalog, editionURL(info.slug)]));
+  const editorialArt = Object.fromEntries(Object.entries(editorialSources).map(([id,info]) =>
+    [id, editorialURL(id, info.file)]));
   return template
-    .replace('src="DAYLIGHT_COAST_IMAGE"', () => coast)
-    .replace('src="TOKYO_IMAGE"', () => city)
     .replace('<!--ALBUM_ART-->', () => JSON.stringify(albumArt).replace(/</g,'\\u003c'))
+    .replace('<!--EDITION_ART-->', () => JSON.stringify(editionArt).replace(/</g,'\\u003c'))
+    .replace('<!--EDITORIAL_ART-->', () => JSON.stringify(editorialArt).replace(/</g,'\\u003c'))
     .replace('<!--CSS-->', () => head)
     .replace('<!--JS-->', () => end);
 }
@@ -45,11 +52,14 @@ function publishFile(file, data) {
 // Keep the downloadable file self-contained, including all 202 album covers.
 fs.mkdirSync('dist',{recursive:true});
 const offline = renderPage({
-  head:'<style>'+stylesheet(name=>dataURL('ui/fonts/'+name+'.woff2','font/woff2'))+'</style>',
+  head:'<style>'+stylesheet(
+    name=>dataURL('ui/fonts/'+name+'.woff2','font/woff2'),
+    name=>dataURL('ui/scene-art/'+name+'.jpg','image/jpeg')
+  )+'</style>',
   end:'<script>'+script.replace(/<\/script/gi,'<\\/script')+'</script>',
-  coast:'src="'+dataURL('ui/daylight-coast.jpg','image/jpeg')+'"',
-  city:'src="'+dataURL('ui/tokyo-night.jpg','image/jpeg')+'"',
-  coverURL:id=>dataURL('ui/album-art/'+id+'.jpg','image/jpeg')
+  coverURL:id=>dataURL('ui/album-art/'+id+'.jpg','image/jpeg'),
+  editionURL:slug=>dataURL('ui/edition-art/'+slug+'.jpg','image/jpeg'),
+  editorialURL:(_id,file)=>dataURL('ui/editorial-art/'+file,'image/jpeg'),
 });
 publishFile('dist/index.html', offline);
 
@@ -74,22 +84,17 @@ function asset(label, extension, contents) {
   else publishFile(dest, contents);
   return 'assets/'+file;
 }
-function responsivePhoto(name, widths, priority) {
-  const urls = widths.map(width => asset(name+'-'+width,'webp',
-    fs.readFileSync('ui/web-images/'+name+'-'+width+'.webp')));
-  const srcset = urls.map((url,i) => url+' '+widths[i]+'w').join(', ');
-  return 'src="'+urls[0]+'" srcset="'+srcset+'" sizes="(min-width: 1024px) 55vw, 100vw"'+
-    (priority?' fetchpriority="high"':'');
-}
-const cssURL = asset('atlas','css',stylesheet(name =>
-  './' + asset(name,'woff2',fs.readFileSync('ui/fonts/'+name+'.woff2')).slice('assets/'.length)));
+const cssURL = asset('atlas','css',stylesheet(
+  name => './' + asset(name,'woff2',fs.readFileSync('ui/fonts/'+name+'.woff2')).slice('assets/'.length),
+  name => './' + asset('scene-'+name,'jpg',fs.readFileSync('ui/scene-art/'+name+'.jpg')).slice('assets/'.length)
+));
 const scriptURL = asset('atlas','js',script);
 const online = renderPage({
   head:'<link rel="stylesheet" href="'+cssURL+'"><script defer src="'+scriptURL+'"></script>',
   end:'',
-  coast:responsivePhoto('daylight-coast',[480,960,1440],true),
-  city:responsivePhoto('tokyo-night',[480,960,1400],false),
-  coverURL:id=>asset(id,'jpg',fs.readFileSync('ui/album-art/'+id+'.jpg'))
+  coverURL:id=>asset(id,'jpg',fs.readFileSync('ui/album-art/'+id+'.jpg')),
+  editionURL:slug=>asset('ed-'+slug,'jpg',fs.readFileSync('ui/edition-art/'+slug+'.jpg')),
+  editorialURL:(id,file)=>asset('art-'+id,'jpg',fs.readFileSync('ui/editorial-art/'+file)),
 });
 writeCompressed(onlineDir+'/index.html',online);
 for (const entry of fs.readdirSync(onlineDir+'/assets')) {

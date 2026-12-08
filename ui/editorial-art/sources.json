@@ -1,0 +1,57 @@
+{
+  "walkman-tps-l2": {
+    "file": "walkman-tps-l2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Walkman_TPS-L2.jpg",
+    "bytes": 57771
+  },
+  "sony-cdp-101": {
+    "file": "sony-cdp-101.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lettore_CD_Sony_CDP-101_-_Museo_della_Scienza_e_della_Tecnologia_Leonardo_da_Vinci.jpg",
+    "bytes": 57404
+  },
+  "fender-rhodes": {
+    "file": "fender-rhodes.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fender_Rhodes.jpg",
+    "bytes": 157885
+  },
+  "silk-degrees": {
+    "file": "silk-degrees.jpg",
+    "source": "https://music.apple.com/us/album/silk-degrees/196871291903",
+    "bytes": 71563
+  },
+  "yamaha-dx7": {
+    "file": "yamaha-dx7.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:YAMAHA_DX7.jpg",
+    "bytes": 90721
+  },
+  "niagara-song-book": {
+    "file": "niagara-song-book.jpg",
+    "source": "https://musicbrainz.org/release-group/9e439565-c1af-4ad6-a761-329242dd39da",
+    "bytes": 80235
+  },
+  "maxell-ud2": {
+    "file": "maxell-ud2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Maxell_UDII_1988-1989_Japanese_market_(2).jpg",
+    "bytes": 163142
+  },
+  "yoshimura-green": {
+    "file": "yoshimura-green.jpg",
+    "source": "https://music.apple.com/us/album/green/1500456926",
+    "bytes": 63843
+  },
+  "8cm-cd-single": {
+    "file": "8cm-cd-single.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:8cm_CD_single_jacket.jpg",
+    "bytes": 92074
+  },
+  "oda-oh-yeah": {
+    "file": "oda-oh-yeah.jpg",
+    "source": "https://music.apple.com/jp/album/oh-yeah-love-story-wa-totsuzen-ni-single/1536000000",
+    "bytes": 42430
+  },
+  "roland-jupiter-8": {
+    "file": "roland-jupiter-8.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Roland_Jupiter-8_Synth,_1983_(white_bg).jpg",
+    "bytes": 96061
+  }
+}

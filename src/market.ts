@@ -30,8 +30,10 @@ export function matrix(nodes: AtlasNode[]) {
     });
 }
 export function marketAxes() {
-    return '<text class="axisTitle" x="24" y="32">专辑再发现的资料类型</text><text class="axisTitle" x="465" y="520">日本发行期商绩</text>' +
-        levels.map((v, i) => '<text class="laneLabel" x="' + x(i) + '" y="489" text-anchor="middle">' + markets[v] +
-            '</text><text class="laneLabel" x="18" y="' + (y(i) + 4) + '">' + revivalLabels[evidenceRows[i]] +
-            '</text><path class="grid" d="M' + (x(i) - 81) + ' 64V474 M118 ' + (y(i) + 41) + 'H934"/>').join('');
+    return '<text class="axisTitle" x="18" y="34">再发现记录类型</text>' +
+        '<path class="axis" d="M118 474H940"/>' +
+        levels.map((v, i) => '<text class="laneLabel" x="' + x(i) + '" y="497" text-anchor="middle">' + markets[v] + '</text>').join('') +
+        evidenceRows.map((row, i) => '<text class="laneLabel" x="18" y="' + (y(i) + 4) + '">' + revivalLabels[row] +
+            '</text>' + (i < evidenceRows.length - 1 ? '<path class="grid" d="M118 ' + (y(i) - 41) + 'H940"/>' : '')).join('') +
+        '<text class="laneLabel" x="529" y="521" text-anchor="middle">日本初版发行期成绩 →</text>';
 }

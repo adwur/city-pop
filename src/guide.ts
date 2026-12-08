@@ -16,12 +16,12 @@ export const guides: Readonly<Record<string, Guide>> = {
         ids: ['hayashi', 'miki', 'pocket-park', 'omega-tribe', 'aqua-city', 'anri', 'timely']
     },
     timeline: {
-        title: '唱片年表，1971–2024',
+        title: '唱片年表（1971–2024）',
         selected: 'kazemachi-roman',
         ids: ['kazemachi-roman','for-you','variety','camera-talk','long-season','city-dive','shinbangumi']
     },
     matrix: {
-        title: '唱片的首发与再发现',
+        title: '首发成绩与当代回流',
         selected: 'reflections',
         ids: ['reflections','hosono-house','fantasma','sunshower','pocket-park','for-you']
     }

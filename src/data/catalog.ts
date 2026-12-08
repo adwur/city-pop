@@ -9,14 +9,15 @@ import {receptionNodes, receptionEdges} from './reception-catalog';
 import {regionalNodes, regionalEdges} from './regional-catalog';
 import {domesticEvents, domesticEdges} from './domestic-compilations';
 import {citypopCoreNodes, citypopCoreEdges} from './citypop-core';
+import {expandedNodes, expandedEdges} from './expanded-catalog';
 
 export const nodes = [
     ...people, ...records, ...genres, ...womenNodes, ...eraNodes, ...studioNodes,
     ...idolNodes, ...collectorNodes, ...receptionNodes, ...regionalNodes, ...domesticEvents,
-    ...citypopCoreNodes
+    ...citypopCoreNodes, ...expandedNodes
 ];
 export const edges = [
     ...peopleEdges, ...recordEdges, ...womenEdges, ...eraEdges, ...studioEdges,
     ...idolEdges, ...collectorEdges, ...receptionEdges, ...regionalEdges, ...domesticEdges,
-    ...citypopCoreEdges
+    ...citypopCoreEdges, ...expandedEdges
 ];

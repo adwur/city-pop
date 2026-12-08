@@ -17,11 +17,11 @@ export interface CrateOptions {
 }
 
 export const crateFilters: ReadonlyArray<{ id: CrateFilter; label: string }> = [
-    { id: 'all', label: '全部唱片' },
-    { id: 'golden', label: '黄金核心 76–88' },
-    { id: 'coast', label: '日间派 · 海岸' },
-    { id: 'night', label: '夜间派 · 都会' },
-    { id: 'lineage', label: '前史与 90s+ 延续' },
+    { id: 'all', label: '全部' },
+    { id: 'golden', label: '1976–88 黄金期' },
+    { id: 'coast', label: '日间海岸' },
+    { id: 'night', label: '夜间都会' },
+    { id: 'lineage', label: '前史与 90s 后' },
 ];
 
 export const subgenreFilters: ReadonlyArray<{ id: SubgenreFilter; label: string }> = [
@@ -30,16 +30,16 @@ export const subgenreFilters: ReadonlyArray<{ id: SubgenreFilter; label: string 
     { id: 'surf', label: '冲浪与和声' },
     { id: 'funk', label: 'Funk / Boogie' },
     { id: 'fusion', label: '融合爵士' },
-    { id: 'tropical', label: '热带 / 拉丁' },
-    { id: 'synth', label: '合成器新浪潮' },
+    { id: 'tropical', label: '热带与拉丁' },
+    { id: 'synth', label: '合成器与新浪潮' },
 ];
 
 export const crateSorts: ReadonlyArray<{ id: CrateSort; label: string }> = [
-    { id: 'canonical', label: '经典优先' },
+    { id: 'canonical', label: '代表作优先' },
     { id: 'year-asc', label: '发行年 ↑' },
     { id: 'year-desc', label: '发行年 ↓' },
     { id: 'coast-night', label: '日间 → 夜间' },
-    { id: 'west-east', label: '洋乐 → 歌谣' },
+    { id: 'west-east', label: '欧美 → 歌谣' },
 ];
 
 // Curated City Pop canon ordering so the default LP Wall opens directly on iconic pressings.
@@ -177,16 +177,27 @@ export function renderCrateGrid(
 }
 
 function atmosphereTag(album: AtlasNode) {
-    if (album.y >= 20) return '海岸日景';
-    if (album.y <= -20) return '东京夜色';
+    if (album.y >= 20) return '日间海岸';
+    if (album.y <= -20) return '夜间都会';
     return '昼夜之间';
 }
 
+const commercialSummary: Record<string, string> = {
+    exceptional: '本土现象级畅销',
+    high: '本土榜单热销',
+    medium: '本土中坚成绩',
+    limited: '初版流传有限',
+};
+
 function archivalStatus(album: AtlasNode) {
     const parts: string[] = [];
-    if (album.commercial && album.commercial !== 'unknown') parts.push('首发·' + markets[album.commercial]);
-    if (album.revival_basis && album.revival_basis !== 'unknown') parts.push(revivalLabels[album.revival_basis]);
-    return parts.length ? parts.join(' / ') : '—';
+    if (album.commercial && album.commercial !== 'unknown') {
+        parts.push(commercialSummary[album.commercial] ?? markets[album.commercial]);
+    }
+    if (album.revival_basis && album.revival_basis !== 'unknown') {
+        parts.push(revivalLabels[album.revival_basis]);
+    }
+    return parts.length ? parts.join(' ／ ') : '—';
 }
 
 export function renderCrateTable(
@@ -213,8 +224,8 @@ export function renderCrateTable(
             '<td class="colStatus">' + html(archivalStatus(album)) + '</td>' +
             '</tr>';
     }).join('');
-    return '<div class="crateTableWrap" role="region" aria-label="黑胶目录索引">' +
+    return '<div class="crateTableWrap" role="region" aria-label="唱片目录索引">' +
         '<table class="crateTable">' +
-        '<thead><tr><th scope="col" class="colNum">#</th><th scope="col" class="colYear">年份</th><th scope="col" class="colTitle">唱片名</th><th scope="col" class="colArtist">主艺人</th><th scope="col" class="colBranch">分支</th><th scope="col" class="colMood">氛围</th><th scope="col" class="colStatus">发行 / 再发现</th></tr></thead>' +
+        '<thead><tr><th scope="col" class="colNum">#</th><th scope="col" class="colYear">年份</th><th scope="col" class="colTitle">唱片名</th><th scope="col" class="colArtist">音乐人</th><th scope="col" class="colBranch">脉络</th><th scope="col" class="colMood">氛围</th><th scope="col" class="colStatus">发行与再发现</th></tr></thead>' +
         '<tbody>' + rows + '</tbody></table></div>';
 }

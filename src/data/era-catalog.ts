@@ -157,7 +157,7 @@ const relations: Relation[] = [
 export const eraEdges: Edge[] = [
   ...albums.map(([to, from, title, , , year, , , , , , source]): Edge => ({
     from, to, role: 'artist', year, weight: 1, confidence: 'verified',
-    musicology_note: '原版《' + title + '》的主艺人署名和发行年见所引唱片档案。', source,
+    musicology_note: '《' + title + '》主艺人', source,
   })),
   ...relations.map(([from, to, role, year, weight, confidence, note, source]): Edge => ({
     from, to, role, year, weight, confidence, musicology_note: note, source,

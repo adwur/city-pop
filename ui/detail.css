@@ -1,179 +1,206 @@
 /* ==========================================================================
-   VINYL INSPECTION SHEET, OBI THEATER, BOOKLET TABS & COMPARISON DESK
+   TOP-LAYER RECORD DRAWER, COMPARISON DESK & COLOPHON DIALOG
    ========================================================================== */
 @layer dialogs {
-  #detail,
-  #chartDetail,
-  #comparisonDesk {
-    --record-accent: var(--accent);
-    --record-serif: var(--serif);
-    color: var(--ink);
-    overflow-wrap: anywhere;
+  dialog:modal {
+    overscroll-behavior: contain;
   }
 
-  /* Unified Full-Booklet Scroll inside Inspector Dialog (Zero Cramped 220px Nested Box) */
-  #inspectorDialog > #detail {
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: transparent;
+    transition: background-color 0.24s ease, display 0.24s, overlay 0.24s;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog[open]:where(:not([data-closing]))::backdrop {
+    background: var(--backdrop-veil);
+
+    @starting-style {
+      background: transparent;
+    }
+  }
+
+  /* During View Transitions, inspectorDialog::backdrop renders at final veil immediately
+     so ::view-transition-old/new(root) cross-fade the scrim smoothly without any snap. */
+  :root.vt-drawer .inspectorDialog[open]::backdrop,
+  :root:active-view-transition .inspectorDialog[open]::backdrop {
+    background: var(--backdrop-veil) !important;
+    transition: none !important;
+  }
+
+  .sheetDialog {
+    margin: 0;
+    margin-inline-start: auto;
+    padding: 0;
+    inline-size: min(620px, 96vw);
+    max-inline-size: 100vw;
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    border: 0;
+    border-inline-start: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--elevated-shadow);
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.22s ease-out, transform 0.28s var(--ease), display 0.26s, overlay 0.26s;
+    transition-behavior: allow-discrete;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateX(36px);
+    }
+  }
+
+  .sheetDialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sheetDialog[open]:where(:not([data-closing])) {
+    opacity: 1;
+
+    @starting-style { opacity: 0; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateX(0);
+      @starting-style { transform: translateX(36px); }
+    }
+  }
+
+  .compareDialog {
+    inline-size: min(920px, 96vw);
+  }
+
+  .colophonDialog {
+    inline-size: min(500px, 96vw);
+  }
+
+  .drawerHost {
+    display: flex;
+    flex-direction: column;
     flex: 1 1 0;
     min-block-size: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-gutter: stable;
-    padding: 0 0 32px;
-    background: var(--surface);
   }
 
-  /* Sticky Top Navigation & Stepping Bar inside Inspector Dialog */
-  .drawerTopBar {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 6;
+  .drawerTopBar,
+  .dialogBar {
+    flex: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    padding: 12px 26px;
+    gap: 12px;
+    padding: 14px 28px;
     border-block-end: 1px solid var(--line);
-    background: color-mix(in oklab, var(--surface) 92%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: var(--surface);
+  }
+
+  .dialogBar h3 {
+    font: 600 1.15rem/1.2 var(--serif);
   }
 
   .drawerTopLeft,
   .drawerTopRight {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     min-inline-size: 0;
   }
 
-  .drawerTopBar button {
-    padding: 4px 10px;
-    font-size: 0.78rem;
-    background: var(--bg);
-    color: var(--ink);
+  .drawerCounter {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .drawerNavBtn,
+  .drawerStepBtn,
+  .drawerCloseBtn,
+  .dialogClose {
+    padding: 4px 8px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 520;
     white-space: nowrap;
   }
 
-  .drawerTopBar button:hover:not(:disabled) {
-    border-color: var(--ink);
+  .drawerCloseBtn,
+  .dialogClose {
+    color: var(--ink);
+  }
+
+  .drawerNavBtn:hover,
+  .drawerStepBtn:hover,
+  .drawerCloseBtn:hover,
+  .dialogClose:hover {
     background: var(--panel);
     color: var(--ink);
   }
 
-  .drawerCounter {
-    font: 500 0.74rem/1 var(--mono);
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+  .drawerScrollBody,
+  .dialogScroll {
+    flex: 1 1 0;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
   }
 
-  #closeDrawer {
-    border-color: var(--ink);
-    font-weight: 560;
+  .dialogScroll {
+    padding: 24px 28px 36px;
   }
 
-  .record-back {
-    padding: 12px 26px 0;
-  }
-
-  #chartDetail .record-back,
-  #chartDetail .record-pin-line {
-    padding-inline: 0;
-  }
-
-  #recordBack {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 3px 0;
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    font-size: 0.82rem;
-    text-decoration: underline;
-    text-underline-offset: 0.22em;
-  }
-
-  #recordBack:hover:not(:disabled) {
-    color: var(--accent);
-  }
-
-  /* Cover-Tinted Ambient Vinyl Theater Header */
-  .record-file {
-    min-inline-size: 0;
-  }
-
-  .record-file p,
-  .record-file dl {
-    margin: 0;
-  }
-
-  .record-file h4 {
-    margin: 0 0 8px;
-    color: var(--muted);
-    font: 500 0.72rem/1.3 var(--mono);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  #inspectorDialog .record-header {
-    padding: 20px 26px 22px;
+  /* Drawer Header with Subtle Cover Tint */
+  .drawerHeader {
+    padding: 24px 28px 22px;
     background:
-      radial-gradient(circle at 26% 36%, color-mix(in oklab, var(--sleeve-tint, var(--panel)) 30%, transparent) 0%, transparent 66%),
-      linear-gradient(180deg, color-mix(in oklab, var(--sleeve-tint, var(--panel)) 18%, var(--surface)) 0%, var(--surface) 100%);
-    border-block-end: 1px solid var(--rule-subtle);
+      radial-gradient(circle at 22% 34%, color-mix(in oklab, var(--sleeve-tint, var(--panel)) 24%, transparent) 0%, transparent 68%),
+      linear-gradient(180deg, color-mix(in oklab, var(--sleeve-tint, var(--panel)) 12%, var(--surface)) 0%, var(--surface) 100%);
+    border-block-end: 1px solid var(--line);
   }
 
-  #chartDetail .record-header,
-  #comparisonDesk .record-header {
-    padding: 8px 0 16px;
-    border-block-start: 2px solid var(--ink);
-  }
-
-  .record-meta {
+  .drawerKicker {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 4px 12px;
-    font: 500 0.72rem/1.3 var(--mono);
-    letter-spacing: 0.1em;
+    gap: 6px 12px;
+    font-size: 0.78rem;
     color: var(--muted);
-    font-variant-numeric: tabular-nums;
-    margin-block-end: 14px;
+    margin-block-end: 16px;
   }
 
-  .record-meta > span:first-child {
-    color: var(--gold);
+  .drawerKicker span:first-child {
+    color: var(--ink);
     font-weight: 600;
   }
 
-  .record-identity {
+  .drawerIdentity {
     display: grid;
-    grid-template-columns: clamp(148px, 34%, 196px) minmax(0, 1fr);
+    grid-template-columns: 196px minmax(0, 1fr);
+    gap: 24px;
     align-items: center;
-    gap: 18px 22px;
   }
 
-  #chartDetail .record-identity,
-  .record-file--compact .record-identity {
-    grid-template-columns: clamp(92px, 32%, 132px) minmax(0, 1fr);
-    align-items: center;
-    gap: 16px;
+  .drawerHeader:not(.has-cover) .drawerIdentity {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Pure Unobstructed 1:1 Archival Sleeve Frame */
-  .record-artwork {
+  .drawerCoverFrame {
     position: relative;
     inline-size: 100%;
     aspect-ratio: 1 / 1;
+    border-radius: var(--radius-sm);
     overflow: hidden;
-    border-radius: var(--radius-sharp);
     background: var(--panel);
-    box-shadow: var(--sleeve-shadow), 0 0 0 1px color-mix(in oklab, var(--ink) 12%, transparent);
+    box-shadow: var(--sleeve-shadow), 0 0 0 1px rgb(17 17 17 / 10%);
   }
 
-  .record-cover {
+  .drawerCoverImg {
     position: absolute;
     inset: 0;
     inline-size: 100%;
@@ -181,534 +208,474 @@
     object-fit: cover;
   }
 
-  .record-title-block {
+  .drawerTitleCol {
     min-inline-size: 0;
   }
 
-  .record-header h3 {
-    color: var(--ink);
-    font: 500 clamp(1.7rem, 1.3rem + 1.2vw, 2.35rem)/1.14 var(--record-serif);
-    font-variant-numeric: lining-nums tabular-nums;
+  .drawerHeader h2 {
+    font: 600 clamp(1.55rem, 1.25rem + 1vw, 2.2rem)/1.14 var(--serif);
     letter-spacing: -0.015em;
-    text-wrap: balance;
+    color: var(--ink);
   }
 
-  #chartDetail .record-header h3,
-  .record-file--compact .record-header h3 {
-    font-size: clamp(1.38rem, 1.15rem + 0.7vw, 1.85rem);
-  }
-
-  .record-header h3:lang(ja),
-  .credit-line .record-node:lang(ja) {
-    font-family: var(--serif-ja);
-  }
-
-  .record-names {
+  .drawerAltNames {
     margin-block-start: 6px;
+    font: 400 0.86rem/1.45 var(--serif);
     color: var(--muted);
-    font: 400 0.88rem/1.45 var(--record-serif);
-    font-style: italic;
   }
 
-  .record-byline {
+  .drawerByline {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 4px 10px;
-    padding-block-start: 8px;
+    gap: 4px 8px;
+    margin-block-start: 10px;
     font-size: 0.92rem;
   }
 
-  .record-byline > span {
-    font: 500 0.72rem/1 var(--mono);
-    letter-spacing: 0.08em;
-    color: var(--muted);
-  }
-
-  .record-byline .record-node {
-    font-weight: 600;
-  }
-
-  button.record-node {
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    color: var(--record-accent);
-    text-align: start;
-    line-height: inherit;
-    text-decoration: underline;
-    text-decoration-color: color-mix(in oklab, currentColor 42%, transparent);
-    text-underline-offset: 0.22em;
-  }
-
-  button.record-node:hover:not(:disabled) {
-    color: var(--ink);
-    text-decoration-color: currentColor;
-  }
-
-  /* Inline Editorial Tabs */
-  .record-tabs {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 2px 22px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    border-block-start: 1px solid var(--ink);
-    border-block-end: 1px solid var(--line);
-    background: var(--surface);
-  }
-
-  #inspectorDialog .record-tabs {
-    padding-inline: 26px;
-  }
-
-  .record-tabs::-webkit-scrollbar {
-    display: none;
-  }
-
-  .record-tabs > button[role="tab"] {
-    position: relative;
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    min-block-size: 42px;
-    padding: 8px 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    color: var(--muted);
-    font-size: 0.85rem;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-
-  .record-tabs > button[role="tab"]:hover:not(:disabled),
-  .record-tabs > button[role="tab"][aria-selected="true"] {
-    color: var(--ink);
-  }
-
-  .record-tabs > button[role="tab"][aria-selected="true"] {
-    font-weight: 620;
-  }
-
-  .record-tabs > button[role="tab"][aria-selected="true"]::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    border-block-end: 2px solid var(--record-accent);
-  }
-
-  .record-tabs .tab-count {
-    font: 500 0.7rem/1 var(--mono);
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .record-tabs > button[role="tab"][aria-selected="true"] .tab-count {
-    color: var(--record-accent);
-  }
-
-  /* Tab Panels — Clean Unified Booklet Flow (Zero 220px Clamping in Dialog!) */
-  .record-tabpanel {
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  .record-tabpanel[hidden] {
-    block-size: 0;
-    min-block-size: 0;
-    overflow: hidden;
-  }
-
-  .record-panel-body {
-    padding: 18px 0 12px;
-  }
-
-  #inspectorDialog .record-panel-body {
-    padding: 20px 26px 14px;
-  }
-
-  .record-note,
-  .record-detail-copy,
-  .record-relations li > p {
-    font: 400 0.95rem/1.85 var(--reading);
-    max-inline-size: 46ch;
-    text-wrap: pretty;
-  }
-
-  .record-detail-copy {
-    margin-block-start: 12px;
-  }
-
-  .record-caveat {
-    color: var(--muted);
-    font-size: 0.86rem;
-  }
-
-  .record-debate {
-    display: inline-block;
-    margin-block-start: 8px;
-    padding: 2px 7px;
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    font: 500 0.72rem/1.3 var(--mono);
-  }
-
-  /* Vintage Hi-Fi Balance Sliders (Listening Axes) */
-  .record-axes {
-    margin-block-start: 18px;
-    padding-block-start: 16px;
-    border-block-start: 1px solid var(--rule-subtle);
-  }
-
-  .record-scale {
-    margin-block: 10px;
-  }
-
-  .record-scale > div {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 8px;
+  .drawerByline > span {
     font-size: 0.78rem;
     color: var(--muted);
   }
 
-  .record-scale > div span:last-child {
-    text-align: end;
-  }
-
-  .record-scale > div b {
-    color: var(--record-accent);
-    font: 500 0.76rem/1 var(--mono);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .record-scale > i {
-    position: relative;
-    display: block;
-    block-size: 1px;
-    margin-block: 9px;
-    background: var(--line);
-  }
-
-  .record-scale > i::before,
-  .record-scale > i > b {
-    position: absolute;
-    inset-block-start: 50%;
-    inset-inline-start: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  .record-scale > i::before {
-    content: "";
-    block-size: 9px;
-    inline-size: 1px;
-    background: var(--muted);
-  }
-
-  .record-scale > i > b {
-    inline-size: 8px;
-    block-size: 8px;
-    background: var(--record-accent);
-    transform: translate(-50%, -50%) rotate(45deg);
-  }
-
-  .record-scale-caption {
-    margin-block-start: 8px;
-    font-size: 0.76rem;
-    color: var(--muted);
-  }
-
-  .record-axis-words,
-  .record-market dl {
-    font-size: 0.87rem;
-    line-height: 1.6;
-  }
-
-  .record-axis-words > div,
-  .record-market dl > div {
-    display: grid;
-    grid-template-columns: 8em minmax(0, 1fr);
-    gap: 10px;
-    padding-block: 5px;
-    border-block-end: 1px solid var(--rule-subtle);
-  }
-
-  .record-axis-words dt,
-  .record-market dt {
-    color: var(--muted);
-    font-size: 0.8rem;
-  }
-
-  .record-works {
-    margin-block-start: 16px;
-    padding-block-start: 14px;
-    border-block-start: 1px solid var(--rule-subtle);
-  }
-
-  .record-works > div {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 8px;
-    font-size: 0.9rem;
-  }
-
-  .record-edition-link {
-    display: inline-block;
-    margin-block-start: 14px;
-    font-size: 0.9rem;
-    font-weight: 560;
-  }
-
-  /* External Listening Links */
-  .record-listen {
-    margin-block-start: 20px;
-    padding-block-start: 16px;
-    border-block-start: 1px solid var(--rule-subtle);
-  }
-
-  .record-listen-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    font: 500 0.82rem/1.5 var(--mono);
-  }
-
-  .record-listen-tip {
-    display: block;
-    margin-block-start: 8px;
-    font-size: 0.77rem;
-    line-height: 1.55;
-    color: var(--muted);
-  }
-
-  /* Typographic Credit & Relations Ledger */
-  .record-relations {
-    margin: 0;
+  .drawerEntityLink {
     padding: 0;
-    list-style: none;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font-weight: 600;
+    text-align: start;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+    text-underline-offset: 0.22em;
   }
 
-  .record-relations li {
-    padding-block: 14px;
-    border-block-end: 1px solid var(--rule-subtle);
-  }
-
-  .record-relations li:first-child {
-    padding-block-start: 2px;
-  }
-
-  .record-relations li:last-child {
-    border-block-end: 0;
-  }
-
-  .credit-line {
-    display: grid;
-    grid-template-columns: minmax(5.2em, 6.8em) minmax(0, 1fr) auto;
-    gap: 4px 10px;
-    align-items: baseline;
-  }
-
-  .credit-role {
-    font: 500 0.72rem/1.3 var(--mono);
-    color: var(--muted);
-  }
-
-  .credit-line .record-node {
-    font: 600 0.96rem/1.3 var(--record-serif);
+  .drawerEntityLink:hover {
     color: var(--ink);
   }
 
-  .credit-line time {
-    font: 400 0.74rem/1 var(--mono);
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
+  .drawerTag {
+    display: inline-block;
+    margin-block-start: 10px;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in oklab, var(--gold) 12%, var(--surface));
+    color: var(--gold);
+    font-size: 0.74rem;
+    font-weight: 560;
   }
 
-  .record-relations li > p {
-    margin-block: 8px;
-    font-size: 0.88rem;
-    line-height: 1.72;
-    color: var(--muted);
-  }
-
-  footer.credit-foot {
+  .drawerListen {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 6px 14px;
-    font-size: 0.76rem;
-    color: var(--muted);
+    gap: 8px;
+    margin-block-start: 18px;
   }
 
-  .record-confidence {
-    font: 500 0.78rem/1.3 var(--mono);
-    color: var(--muted);
-    margin-block-end: 10px;
+  .listenPill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 520;
+    text-decoration: none;
   }
 
-  .record-sources {
+  .listenPill:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+
+  .drawerTip {
     margin-block-start: 10px;
+    font-size: 0.78rem;
+    line-height: 1.58;
+    color: var(--muted);
   }
 
-  .record-sources a {
+  /* Drawer Sections */
+  .drawerBlock {
+    padding: 22px 28px;
+    border-block-end: 1px solid var(--rule-subtle);
+  }
+
+  .drawerBlockTitle {
+    font: 600 0.84rem/1.3 var(--reading);
+    color: var(--muted);
+    margin-block-end: 14px;
+  }
+
+  .drawerProse {
+    font-size: 0.96rem;
+    line-height: 1.88;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  .drawerSubProse {
+    margin-block-start: 12px;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--ink);
+  }
+
+  .drawerSubProse.is-muted {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* Sound Tendency Hairlines */
+  .drawerTendency {
+    margin-block-start: 18px;
+    padding-block-start: 14px;
+    border-block-start: 1px solid var(--rule-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tendencyRow > div {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.77rem;
+    color: var(--muted);
+  }
+
+  .tendencyRow > i {
+    position: relative;
     display: block;
-    inline-size: fit-content;
-    margin-block: 5px;
+    block-size: 2px;
+    margin-block-start: 7px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+
+  .tendencyRow > i::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block-start: 50%;
+    inline-size: 1px;
+    block-size: 8px;
+    transform: translate(-50%, -50%);
+    background: var(--muted);
+    opacity: 0.5;
+  }
+
+  .tendencyRow > i > b {
+    position: absolute;
+    inset-block-start: 50%;
+    inline-size: 9px;
+    block-size: 9px;
+    border-radius: 50%;
+    background: var(--ink);
+    transform: translate(-50%, -50%);
+  }
+
+  /* Metrics Grid */
+  .drawerMetrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .drawerMetrics > div {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--panel);
+  }
+
+  .drawerMetrics dt {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .drawerMetrics dd {
+    margin-block-start: 4px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Mini Cover Grids inside Drawer (Artist Discography & Related Albums) */
+  .miniCoverGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 12px;
+  }
+
+  .miniCoverCard {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: start;
+    min-inline-size: 0;
+  }
+
+  .miniCoverCard img {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 3px;
+    box-shadow: 0 4px 12px rgb(17 17 17 / 12%);
+    transition: transform 0.22s var(--ease);
+  }
+
+  .miniCoverCard:hover img {
+    transform: translateY(-3px);
+  }
+
+  .miniCoverCard strong {
+    font: 600 0.8rem/1.28 var(--serif);
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .miniCoverCard:hover strong {
+    color: var(--accent);
+  }
+
+  .miniCoverCard span,
+  .miniCoverCard time {
+    font-size: 0.72rem;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Credit Ledger */
+  .creditLedger {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .creditRow {
+    padding-block: 12px;
+    border-block-end: 1px solid var(--rule-subtle);
+  }
+
+  .creditRow:first-child { padding-block-start: 0; }
+  .creditRow:last-child { border-block-end: 0; }
+
+  .creditHead {
+    display: grid;
+    grid-template-columns: 5.5em minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .creditRole {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .creditHead time {
+    font: 400 0.74rem/1 var(--mono);
+    color: var(--muted);
+  }
+
+  .creditRow p {
+    margin-block-start: 6px;
+    font-size: 0.85rem;
+    line-height: 1.68;
+    color: var(--muted);
+  }
+
+  .creditFoot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-block-start: 4px;
+    font-size: 0.76rem;
+  }
+
+  .creditDebate {
+    color: var(--gold);
+  }
+
+  /* Sources & Action Bar */
+  .sourceList {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-block-start: 10px;
     font-size: 0.84rem;
   }
 
-  .record-host {
-    font: 400 0.73rem/1 var(--mono);
+  .sourceHost {
+    font: 400 0.74rem/1 var(--mono);
     color: var(--muted);
     margin-inline-start: 4px;
   }
 
-  /* Quiet Bottom Action Bar (Compare / Locate in Atlas) */
-  .record-pin-line {
+  .drawerActionBar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 14px;
-    padding: 16px 26px 0;
-    margin-block-start: 10px;
-    border-block-start: 1px solid var(--line);
+    gap: 12px 18px;
+    padding: 18px 28px 30px;
   }
 
-  .record-pin-line button,
-  #pathMode {
-    padding: 7px 14px;
-    border: 1px solid var(--ink);
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 0.82rem;
-    font-weight: 540;
-  }
-
-  .record-pin-line #pinCurrent[aria-pressed="true"],
-  .record-pin-line #pinCurrent[aria-pressed="true"]:hover:not(:disabled) {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--on-accent);
-  }
-
-  .record-pin-line #jumpCompare,
-  .record-pin-line #locateInAtlas {
-    border: 0;
-    background: transparent;
-    padding-inline: 2px;
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 0.22em;
-  }
-
-  .record-pin-line .pin-hint {
+  /* Comparison Modal */
+  .compareEmpty {
+    font-size: 0.9rem;
+    line-height: 1.78;
     color: var(--muted);
-    font-size: 0.76rem;
   }
 
-  /* Comparison Desk inside #compareDialog */
-  #comparisonDesk .compareGrid {
+  .compareGrid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0;
+    gap: 24px;
+    padding-block-end: 24px;
     border-block-end: 1px solid var(--line);
   }
 
-  #comparisonDesk .compareGrid > article {
-    min-inline-size: 0;
-    padding: 6px clamp(14px, 2vw, 26px) 20px;
-  }
-
-  #comparisonDesk .compareGrid > article + article {
-    border-inline-start: 1px solid var(--line);
-  }
-
-  #comparisonDesk .compareGrid > article:only-child {
-    grid-column: 1 / -1;
-    max-inline-size: 42rem;
-  }
-
-  #comparisonDesk .compare-remove {
-    margin-block-start: 12px;
-    border: 0;
-    padding: 4px 0;
-    color: var(--muted);
-    font-size: 0.8rem;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  #comparisonDesk .compare-remove:hover:not(:disabled) {
-    color: var(--gold);
-  }
-
-  #comparisonDesk .pathPanel {
-    margin-block-start: 18px;
-    padding-block-start: 16px;
-  }
-
-  #comparisonDesk .pathPanel summary {
+  .compareCard {
     display: flex;
-    align-items: baseline;
-    gap: 10px;
-    list-style: none;
-    font: 600 1.05rem/1.3 var(--record-serif);
-    margin-block-end: 10px;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--bg);
   }
 
-  #comparisonDesk .pathPanel summary::-webkit-details-marker {
-    display: none;
+  .compareCardHead {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
   }
 
-  #comparisonDesk .pathList {
-    margin: 10px 0 0;
-    padding-inline-start: 1.5rem;
+  .compareCardHead img {
+    inline-size: 92px;
+    block-size: 92px;
+    border-radius: 3px;
+    object-fit: cover;
+  }
+
+  .compareCardMeta {
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  .compareCardHead h4 {
+    margin-block-start: 4px;
+    font: 600 1.2rem/1.2 var(--serif);
+  }
+
+  .compareCardArtist {
+    margin-block-start: 3px;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .compareCardNote {
+    font-size: 0.88rem;
+    line-height: 1.74;
+  }
+
+  .comparePath {
+    margin-block-start: 22px;
+  }
+
+  .comparePathHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-block-end: 12px;
+  }
+
+  .comparePathHead h4 {
+    font: 600 1.05rem/1.3 var(--serif);
+  }
+
+  .pathSteps {
+    margin: 0;
+    padding-inline-start: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     font-size: 0.88rem;
   }
 
-  #comparisonDesk .pathList li {
-    padding-block: 5px;
-  }
-
-  #comparisonDesk .pathList small {
+  .pathSteps small {
+    display: block;
+    font-size: 0.76rem;
     color: var(--muted);
   }
 
+  .coverage h4 {
+    font: 600 1.04rem/1.3 var(--serif);
+    margin-block-end: 12px;
+  }
+
+  .coverage p {
+    font-size: 0.9rem;
+    line-height: 1.82;
+    color: var(--muted);
+    margin-block-end: 12px;
+  }
+
   @media (max-width: 680px) {
+    .sheetDialog {
+      inline-size: 100vw;
+      margin-inline-start: 0;
+      margin-block-start: auto;
+      block-size: min(92dvh, 92vh);
+      border-inline-start: 0;
+      border-block-start: 1px solid var(--line);
+      border-radius: 14px 14px 0 0;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(36px);
+      }
+    }
+
+    .sheetDialog[open]:where(:not([data-closing])) {
+      @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(0);
+        @starting-style { transform: translateY(36px); }
+      }
+    }
+
     .drawerTopBar,
-    #inspectorDialog .record-header,
-    #inspectorDialog .record-tabs,
-    #inspectorDialog .record-panel-body,
-    .record-pin-line,
-    .record-back,
     .dialogBar,
+    .drawerHeader,
+    .drawerBlock,
+    .drawerActionBar,
     .dialogScroll {
       padding-inline: 18px;
     }
 
-    .record-identity {
-      grid-template-columns: clamp(112px, 34vw, 148px) minmax(0, 1fr);
-      gap: 14px 16px;
+    .drawerIdentity {
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 14px;
     }
 
-    .credit-line {
-      grid-template-columns: minmax(0, 1fr) auto;
+    .miniCoverGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .credit-role {
-      grid-column: 1 / -1;
-    }
-    #comparisonDesk .compareGrid {
+
+    .compareGrid {
       grid-template-columns: minmax(0, 1fr);
-    }
-    #comparisonDesk .compareGrid > article + article {
-      border-inline-start: 0;
-      border-block-start: 1px solid var(--ink);
-      padding-block-start: 18px;
     }
   }
 }

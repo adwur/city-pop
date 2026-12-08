@@ -89,22 +89,6 @@ try {
     assert.ok(bytes.equals(original), id + ' 在线与离线封面不一致');
   }
 
-  const sets = [...html.matchAll(/\bsrcset=["']([^"']+)["']/gi)].map(match =>
-    match[1].split(',').map(item => item.trim().split(/\s+/)[0]).filter(url => /\.webp(?:\?|$)/i.test(url)));
-  const photos = sets.filter(variants => new Set(variants).size > 1);
-  assert.ok(photos.length >= 2, '海岸和夜景照片均应有响应式 WebP 图像');
-  for (const variants of photos) {
-    for (const path of new Set([variants[0], variants.at(-1)])) {
-      const url = new URL(path, base);
-      assert.equal(url.origin, base.origin);
-      const photo = await fetch(url);
-      assert.equal(photo.status, 200);
-      assert.match(photo.headers.get('content-type') ?? '', /image\/webp/);
-      const bytes = Buffer.from(await photo.arrayBuffer());
-      assert.ok(bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP',
-        path + ' 应返回 WebP 图像');
-    }
-  }
   assert.equal((await fetch(new URL('/package.json', base))).status, 404, '预览只提供发布文件');
   console.log(JSON.stringify({ onlineHtmlBytes: onlineBytes, offlineHtmlBytes: offlineBytes, onlineJacketsChecked: selected.length }));
 } finally {

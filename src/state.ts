@@ -17,10 +17,10 @@ export interface State extends Filters {
 }
 
 export const views: Record<string, string> = {
-    quadrant: '听感地图',
+    quadrant: '听感坐标',
     graph: '幕后关系',
     timeline: '音乐年表',
-    matrix: '唱片流传',
+    matrix: '首发与再发现',
 };
 
 export const initial: State = {

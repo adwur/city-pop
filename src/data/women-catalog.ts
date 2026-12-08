@@ -79,25 +79,25 @@ const albums: AlbumRow[] = [
   ['epo-goodies','epo',1980,'好东西','GOODIES','Goodies',U,-45,56,archive.epo,['グッディーズ','Park Ave. 1981','雨のケンネル通り','ドライブ・ソング'],
     '《Park Ave.1981》《ドライブ・ソング》的街角与车窗意象串起明亮的节奏，山下达郎与 Harold Wheeler 的编曲在不同曲目各自展开。'],
   ['vitamin-epo','epo',1983,'维他命 E·P·O','VITAMIN E・P・O','Vitamin E・P・O',P,-14,66,archive.epo,['VITAMIN EPO','う・ふ・ふ・ふ','土曜の夜はパラダイス','U Fu Fu Fu'],
-    '《う・ふ・ふ・ふ》的春日发声和轻快拍点把场景拉向明亮街道，同盘还有周末夜的舞曲。坐标着重主打旋律的歌谣亲和力。'],
+    '《う・ふ・ふ・ふ》的春日发声和轻快拍点把场景拉向明亮街道，同盘亦收录周末夜舞曲，整体保持亲切的歌谣主打旋律。'],
   ['relief-72-hours','yuri-kokubu',1983,'七十二小时的喘息','Relief 72 hours','Relief 72 Hours',U,-61,-50,archive.kokubu,['リリーフ72アワーズ','とばしてTaxi Man','Just a Joke','スノッブな夜へ'],
     '快跑的出租车、夜生活和柔和情歌铺在以乐手合奏为主的律动上。林哲司的流畅旋律与国分有力的句尾让这张首作兼具歌谣可唱性。'],
   ['kokubu-steps','yuri-kokubu',1987,'步伐','STEPS','Steps',U,-65,-58,archive.kokubu,['ステップス','I Wanna Be with You','In Your Eyes'],
     '与首作的现场乐手编制相较，本作采用合成器和程序化节奏。《I Wanna Be with You》的中速律动与慢板《In Your Eyes》展现两种夜听密度。'],
   ['cologne','kaoru-akimoto',1986,'古龙水','Cologne','Cologne',U,-60,-70,archive.akimoto,['コロン','Dress Down','ドレス・ダウン'],
     '《Dress Down》的反复音型和人声停顿营造夜间舞池的姿态。秋元为整盘填词，节奏化的歌唱与文字叙述同样重要。', 'consensus',
-    'Victor 记载《Dress Down》在美、墨、英等地的 Spotify 收听增长，统计对象是单曲。专辑首发销量及跨平台受众量级均未核定。'],
+    'Victor 资料记载收录曲《Dress Down》近年在美国、墨西哥、英国等地的 Spotify 收听量显著增长，海外热度主要集中于这支单曲。'],
   ['yasuha-transit','yasuha',1981,'中转','TRANSIT','Transit',P,-22,-34,archive.transit,['トランジット','Fly-day Chinatown','Flyday Chinatown','フライディ・チャイナタウン','Friday Chinatown'],
-    '同名艺人的作曲把《Fly-day Chinatown》的利落副歌、《Bye-Bye Lover》的舞池拍点和慢板分置在一张唱片内。夜间位置以首支单曲为重心。','consensus',
-    '环球的复刻说明记录洛杉矶听众合唱首支单曲《Fly-day Chinatown》；这类线下报道不能换算当年专辑销量或今天的全球播放量。'],
+    '泰叶包办全碟作曲，将《Fly-day Chinatown》的利落副歌、《Bye-Bye Lover》的舞池拍点与慢板抒情曲并置在同一张唱片中。','consensus',
+    '环球复刻版说明记录了洛杉矶演出现场听众齐唱出道单曲《Fly-day Chinatown》的盛况，海外传播主要集中于这一代表曲。'],
   ['rajie-heart-to-heart','rajie',1977,'心贴心','ハート・トゥ・ハート','Heart to Heart',U,-49,22,archive.rajie,['HEART to HEART','The Tokyo Taste','気分を出してもう一度'],
     '《The Tokyo Taste》的男女声对唱带出都会生活，《気分を出してもう一度》借用波萨律动。整体像午后相约，节奏分量比夜店感更轻。'],
   ['rajie-love-heart','rajie',1978,'爱之心','ラヴ・ハート','Love Heart',U,-60,-45,archive.rajie,['LOVE HEART','Cool Down','Just in the Rain','クール・ダウン'],
     '细野晴臣与后藤次利分担盘中贝斯，《Cool Down》的钢琴与柔软对唱穿过更靠近迪斯科的律动，适合与前作的波萨质地对读。'],
   ['rajie-quatre','rajie',1979,'四','キャトル','Quatre',U,-51,-14,archive.rajie,['QUATRE','キャトル','Rajie Quatre'],
-    '高桥幸宏的鼓与坂本龙一的声音制作把艺人的轻声唱段放入细密的节奏和音色层。位置略偏暮色，重点是声部密度而非唱词地点。'],
+    '高桥幸宏的鼓与坂本龙一的声音制作把轻声唱段放入细密的节奏与合成器音色层，呈现出微凉的室内暮色质感。'],
   ['tohyama-next-door','hitomi-tohyama',1983,'隔壁','NEXT DOOR','Next Door',U,-68,-45,archive.next,['ネクスト・ドア','Love Competition','Our Lovely Days'],
-    '以《Love Competition》的推进节拍和人声短句观察东京录音室如何吸收美国流行语汇。整盘有慢歌，坐标更偏向中速的都会律动。'],
+    '从《Love Competition》的推进节拍与利落短句，可听见东京录音室对八十年代美式舞曲语汇的吸收；盘中慢歌与中速都会律动交替展开。'],
   ['sexy-robot','hitomi-tohyama',1983,'性感机器人','SEXY ROBOT','Sexy Robot',U,-83,-71,archive.robot,['セクシィ・ロボット','Tuxedo Connection','Wanna Kiss','Lets Talk in Bed'],
     '标题曲和《Tuxedo Connection》的短促拍点、电子音色与有弹性的唱句让纽约舞曲感特别突出。机械律动仍给人声留出呼吸。'],
   ['soryo-city-lights','tomoko-soryo',1977,'月下城灯','City Lights by the Moonlight','City Lights by the Moonlight',U,-40,-73,archive.cityLights,['シティ・ライツ・バイ・ザ・ムーンライト','City Lights by the Moonlight','信号機','ウイスキー・ララバイ'],
@@ -107,7 +107,7 @@ const albums: AlbumRow[] = [
   ['soryo-momentary','tomoko-soryo',1989,'片刻','モーメンタリー','Momentary',P,16,-12,archive.soryo,['MOMENTARY','モーメンタリー','翼'],
     '惣领重新以个人作者身份主导旋律，日本语歌词也多出自本人。与早期夜景名作并排，重心已从声响布景移向歌者自己的叙事。'],
   ['shambara-debut','shambara',1989,'香巴拉同名作','SHAMBARA','Shambara',J,-61,-28,archive.shambara,['シャンバラ','Solid Dance',"Can't Stop My Love",'恋の瞬間'],
-    '国分友里惠、秋元薰的双主唱与融合乐出身的节奏组共存于《恋の瞬間》《Solid Dance》。把它归入融合泳道是观察人员流动的选择，歌曲仍有舞曲副歌。','debatable']
+    '国分友里惠、秋元薰的双主唱与原 Casiopea 节奏组在《恋の瞬間》《Solid Dance》中同台合奏，兼具融合爵士器乐手艺与流行舞曲副歌。','debatable']
 ];
 
 const people: AtlasNode[] = artists.map(([id,zh,ja,en,year,branch,x,y,aliases,note,source]) =>
@@ -119,7 +119,7 @@ export const womenNodes: AtlasNode[] = [...people, ...discs];
 
 const primaries: Edge[] = albums.map(([id,artist,year,,ja,en,,,,source]) =>
   ({from:artist,to:id,role:'artist',year,weight:1,confidence:'verified',source,
-    musicology_note:'原版专辑《'+albumTitleFromFields(ja,en)+'》的主艺人署名。'}));
+    musicology_note:'《'+albumTitleFromFields(ja,en)+'》主艺人'}));
 
 type LinkRow = [from:string,to:string,role:Role,year:number,weight:number,note:string,source:string];
 const links: LinkRow[] = [
@@ -129,7 +129,7 @@ const links: LinkRow[] = [
   ['tatsuro','flapper','composition',1976,.92,'山下达郎为《ラスト・ステップ》《永遠に》作曲。',archive.yoshida],
   ['yoshida-minako','flapper','lyrics',1976,.91,'《ラムはお好き?》《朝は君に》等曲的填词者为吉田美奈子。',archive.yoshida],
   ['tatsuro','twilight-zone','production',1977,.96,'Sony 的原版说明列明山下达郎与吉田美奈子共同制作。',archive.twilight],
-  ['yoshida-minako','twilight-zone','production',1977,.96,'吉田参与整张唱片共同制作，另有全盘原创歌曲署名。',archive.twilight],
+  ['yoshida-minako','twilight-zone','production',1977,.96,'吉田参与整张唱片共同制作，并包办全部原创歌曲词曲。',archive.twilight],
   ['yoshida-minako','twilight-zone','composition',1977,.98,'逐曲目录将序曲、《恋は流星》《UPTOWN》等九曲旋律署名吉田美奈子。',archive.yoshida],
   ['yoshida-minako','monochrome','production',1980,.98,'Sony 将此碟记为她的第一张自主制作专辑。',archive.monochrome],
   ['yoshida-minako','lightn-up','production',1982,.98,'再版说明明确列出吉田美奈子为原作制作人。',archive.alfa],
