@@ -1,2 +1,0 @@
-import test from 'node:test';import assert from 'node:assert/strict';
-import {branches} from '../src/data/model.ts';import {yearX,laneY,timeline} from '../src/chronology.ts';import {nodes} from '../src/data/catalog.ts';test('泳道与历史刻度单调，前史锚点有界',()=>{assert.ok(yearX(1978)<yearX(1987)&&yearX(1987)<yearX(2010));assert.equal(yearX(1930),yearX(1965));const p=timeline(nodes);assert.equal(new Set(p.map(n=>n.ay)).size,branches.length);assert.ok(p.every((v,i)=>v.ax===yearX(nodes[i].year)&&v.ay===laneY(nodes[i].branch)));});

@@ -1,6 +1,6 @@
 # City Pop 图谱研究底稿
 
-本目录保留 2026 年 12 月 3 日项目核查中，在当前应用之外仍有参考价值的工作记录。音乐数据以根目录的 `src/data/catalog.ts` 及它导入的目录为准，证据对象、收录规模和局限见 [RESEARCH_AUDIT.md](../../RESEARCH_AUDIT.md)。正文所说的工程路径均相对于仓库根目录。
+本目录保留 2026 年 12 月 3 日初版（136 张专辑基线）项目核查中，在当前应用之外仍有参考价值的工作记录。现行完整音乐数据（286 张专辑）以根目录的 `src/data/catalog.ts` 及它导入的目录为准，证据对象、收录规模和局限见 [RESEARCH_AUDIT.md](../../RESEARCH_AUDIT.md)。正文所说的工程路径均相对于仓库根目录。
 
 ## 唱片、传播与封套
 
@@ -21,9 +21,9 @@
 
 另外两份是当时保留下来的候选署名原稿。一份记录镰仓稻村崎的海岸照片，另一份记录三张角岛大桥公路照片。[稻村崎备选摄影说明](design/kamakura-alternative-credit.txt) · [角岛大桥备选摄影说明](design/tsunoshima-bridge-credit.txt)
 
-**当前首页摄影。** 海岸入口使用 663highland 的宫古岛与那霸前滨照片，许可 CC BY 2.5；夜色入口使用 Insightwm 的东京日本桥照片，许可 CC BY-SA 4.0。页面页脚保留署名及缩放、裁切说明。早期首页曾采用镰仓夕照，也曾尝试把两张原版唱片封面用作双入口。当前页面代码见 `ui/index.html`，历次决定在 `ITERATION_LOG.md` 中有日期顺序。[宫古岛原图](https://commons.wikimedia.org/wiki/File:Yonahamaehama_Miyakojima_Okinawa_Japan02bs3s4592.jpg) · [日本桥原图](https://commons.wikimedia.org/wiki/File:Traffic_in_Nihonbashi_at_Night.jpg)
+**初版首页摄影（历史记录）。** 2026 年 12 月 3 日初版首页的海岸入口曾使用 663highland 的宫古岛与那霸前滨照片（`ui/daylight-coast.jpg`，CC BY 2.5），夜色入口曾使用 Insightwm 的东京日本桥照片（`ui/tokyo-night.jpg`，CC BY-SA 4.0）；更早期也曾采用镰仓夕照或两张原版唱片封面作为双入口。现行版本（2026-12-09）已改用 `ui/scene-art/day-coast.jpg`（逗子海滨）与 `ui/scene-art/night-tokyo.jpg`（东京湾彩虹大桥）作为日/夜主题顶部淡出实景底图，历次变更详见 [ITERATION_LOG.md](../../ITERATION_LOG.md) 与 [图像原稿索引](../artwork/README.md)。[宫古岛原图](https://commons.wikimedia.org/wiki/File:Yonahamaehama_Miyakojima_Okinawa_Japan02bs3s4592.jpg) · [日本桥原图](https://commons.wikimedia.org/wiki/File:Traffic_in_Nihonbashi_at_Night.jpg)
 
-**编辑设计参考。** 《POPEYE》第 914 期用于研究双页插画的左右呼应，Art Platform Japan 藏品页用于研究题名、时间和作者的层次，Light in the Attic 的唱片页用于研究选曲列表。Smithsonian Folkways 是曲序与延伸说明的参考，W3C 提供对话框交互依据。相应设计决定和网页链接已写入 [ITERATION_LOG.md](../../ITERATION_LOG.md)，原参考页面截图保存在 [research/design-references/](../design-references/README.md)。[POPEYE](https://popeyemagazine.jp/post-161614/) · [Art Platform Japan](https://artplatform.go.jp/ja/collections/W762914) · [Pacific Breeze](https://lightintheattic.net/products/pacific-breeze-japanese-city-pop-aor-boogie-1976-1986) · [Smithsonian Folkways](https://folkways.si.edu/classic-folk-music-from-folkways-recordings/american-folk/music/album/smithsonian) · [W3C](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
+**编辑设计参考。** 《POPEYE》第 914 期用于研究双页插画的左右呼应，Art Platform Japan 藏品页用于研究题名、时间和作者的层次，Light in the Attic 的唱片页用于研究选曲列表。Smithsonian Folkways 是曲序与延伸说明的参考，W3C 提供对话框交互依据。相应设计决定和网页链接已写入 [ITERATION_LOG.md](../../ITERATION_LOG.md)（早期参考站点截图已清理，保留原链接供回查）。[POPEYE](https://popeyemagazine.jp/post-161614/) · [Art Platform Japan](https://artplatform.go.jp/ja/collections/W762914) · [Pacific Breeze](https://lightintheattic.net/products/pacific-breeze-japanese-city-pop-aor-boogie-1976-1986) · [Smithsonian Folkways](https://folkways.si.edu/classic-folk-music-from-folkways-recordings/american-folk/music/album/smithsonian) · [W3C](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 
 ## 记录边界说明
 

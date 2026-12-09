@@ -49,7 +49,7 @@ function publishFile(file, data) {
   fs.renameSync(temporaryFile, file);
 }
 
-// Keep the downloadable file self-contained, including all 202 album covers.
+// Keep the downloadable file self-contained, including all album, edition, editorial, and scene assets.
 fs.mkdirSync('dist',{recursive:true});
 const offline = renderPage({
   head:'<style>'+stylesheet(

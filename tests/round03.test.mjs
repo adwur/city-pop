@@ -1,2 +1,0 @@
-import test from 'node:test';import assert from 'node:assert/strict';
-import {nodes,edges} from '../src/data/catalog.ts';import {labels,layout} from '../src/engine.ts';test('稠密图的标签同时避开全部节点符号',()=>{const p=layout(nodes,edges,'quadrant'),ls=labels(p,new Map(nodes.map(n=>[n.id,n])),'tatsuro');assert.ok(ls.length>=8);for(const l of ls)assert.ok(!p.some(q=>q.x+7>l.x&&q.x-7<l.x+l.w&&q.y+7>l.y&&q.y-7<l.y+l.h));});

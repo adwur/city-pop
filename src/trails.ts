@@ -1,8 +1,7 @@
-import type { AtlasNode, Edge } from './data/model';
+import type { AlbumCover, AtlasNode, Edge } from './data/model';
 import { editions } from './data/listening-index';
-import { html } from './chart';
+import { esc as html } from './ui/helpers';
 import { displayTitle, isJapaneseTitledAlbum } from './titles';
-import type { AlbumCover } from './detail';
 
 export interface TrailKeyTrack {
     title: string;

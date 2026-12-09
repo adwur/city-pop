@@ -1,6 +1,5 @@
 import { nodes, edges } from './data/catalog';
-import type { AtlasNode } from './data/model';
-import type { AlbumCover } from './detail';
+import type { AlbumCover, AtlasNode } from './data/model';
 import { createIndex, query } from './engine';
 import { themes } from './theme';
 import { displayTitle } from './titles';
@@ -182,9 +181,6 @@ function syncPressedCards() {
     const active = inspectorDialog.open ? state.selected : '';
     el('appMain').querySelectorAll<HTMLElement>('[data-open-record][aria-pressed]').forEach(btn => {
         btn.setAttribute('aria-pressed', String(btn.dataset.openRecord === active));
-    });
-    el('appMain').querySelectorAll<HTMLTableRowElement>('tr.catalogRow[data-open-record]').forEach(row => {
-        row.classList.toggle('is-selected', row.dataset.openRecord === active);
     });
 }
 

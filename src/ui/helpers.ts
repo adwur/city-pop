@@ -1,6 +1,5 @@
-import type { AtlasNode, Edge } from '../data/model';
+import type { AlbumCover, AtlasNode, Edge } from '../data/model';
 import { displayTitle, isJapaneseTitledAlbum } from '../titles';
-import type { AlbumCover } from '../detail';
 
 export function esc(v: unknown): string {
     return String(v).replace(/[&<>"']/g, c => ({

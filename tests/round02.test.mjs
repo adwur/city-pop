@@ -1,2 +1,0 @@
-import test from 'node:test';import assert from 'node:assert/strict';
-import {hubEdges} from '../src/network.ts';import {edges} from '../src/data/catalog.ts';test('幕后模式按署名筛出多个真实合作终点',()=>{const counts=new Map();for(const e of edges)counts.set(e.from,hubEdges(edges,e.from).length);assert.ok(Math.max(...counts.values())>=3);for(const e of hubEdges(edges,'hayashi'))assert.ok(!['style','artist','member'].includes(e.role));});

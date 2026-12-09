@@ -1,6 +1,6 @@
 import type {AtlasNode} from './data/model';
 import {editions} from './data/listening-index';
-import {html} from './chart';
+import {esc as html} from './ui/helpers';
 import {norm} from './engine';
 
 // Search aliases can denote collaborators and associated records. Only spellings of

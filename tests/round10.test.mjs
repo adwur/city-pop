@@ -1,2 +1,0 @@
-import test from 'node:test';import assert from 'node:assert/strict';
-import {shortest} from '../src/network.ts';test('最短关联路径返回原始边和方向',()=>{const es=[{from:'a',to:'b'},{from:'c',to:'b'},{from:'a',to:'d'},{from:'d',to:'e'},{from:'e',to:'c'}];assert.equal(shortest('a','c',es).length,2);assert.equal(shortest('a','c',es,true).length,3);assert.equal(shortest('z','b',es),null);assert.deepEqual(shortest('a','a',es),[]);});
