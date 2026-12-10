@@ -29,11 +29,11 @@
 | ザ・スクェア《TRUTH》 | [truth.jpg](album-covers/truth.jpg) | 1594 × 1594 | [T-SQUARE 官网](https://www.tsquare.jp/feature/history) |
 | ラ・ムー《Thanks Giving》 | [ra-mu-thanks-giving.jpg](album-covers/ra-mu-thanks-giving.jpg) | 400 × 400 | [VAP](https://www.vap.co.jp/momoko_subscription/) |
 
-## 现行页面图版与实景底图（2026-12-09）
+## 现行页面图版与实景底图
 
-除下方保留的 22 张初版高分辨率原稿外，现行应用共使用四组位于 `ui/` 下的交付图版：
+除上方保留的 22 张初版高分辨率原稿外，现行应用共使用四组位于 `ui/` 下的交付图版：
 
-- **286 张专辑封面（`ui/album-art/`）**：全部 286 张收录专辑的 1:1 封套图版，逐张来源页索引见 [`ui/album-art/sources.json`](../../ui/album-art/sources.json)。
+- **321 张专辑封面（`ui/album-art/`）**：全部 321 张收录专辑的 1:1 封套图版，逐张来源页索引见 [`ui/album-art/sources.json`](../../ui/album-art/sources.json)。
 - **10 张实体合辑封面（`ui/edition-art/`）**：用于「专题与选集 → 经典合辑」试听台与封面货架，逐张来源页见 [`ui/edition-art/sources.json`](../../ui/edition-art/sources.json)。
 - **11 张专题历史器物与影像配图（`ui/editorial-art/`）**：包括 Walkman TPS-L2、Sony CDP-101、Fender Rhodes、Roland Jupiter-8、Yamaha DX7、Maxell UDII 磁带、8cm 短册 CD 等，逐张来源页见 [`ui/editorial-art/sources.json`](../../ui/editorial-art/sources.json)。
 - **2 张日/夜顶部实景淡出底图（`ui/scene-art/`）**：日间模式使用逗子海滨实景 `ui/scene-art/day-coast.jpg`，夜间模式使用东京湾彩虹大桥夜景 `ui/scene-art/night-tokyo.jpg`，在 `ui/style.css` 中以双层预解码透明度交叉淡入，并通过渐变遮罩自然融入页面底色。

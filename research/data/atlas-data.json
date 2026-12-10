@@ -10933,11 +10933,10 @@
       "x": -49,
       "y": -21,
       "confidence": "verified",
-      "commercial": "high",
+      "commercial": "unknown",
       "revival_basis": "unknown",
       "musicology_note": "1986 Omega Tribe 的第二张录音室专辑，1987 年 2 月 4 日由 VAP 发行。Carlos Toshiki 的明亮声线仍在，歌词从度假场景转向都市生活；船山基纪编曲的《Counterlight》和新川博编曲的《Super Chance》把舞曲节拍推到前景。",
-      "market_note": "日本年度唱片统计回顾将本作列为 1987 年专辑销量第 20 位，合计 CD、LP 与磁带。VAP 于 2023 年 11 月 22 日推出《Crystal Night +5》重制版。",
-      "commercial_source": "https://wagamamakorin.client.jp/87-03.html",
+      "market_note": "VAP 于 2023 年 11 月 22 日推出《Crystal Night +5》数字重制版，在原版九曲之外追加五首同期单曲与收录曲。",
       "market_source": "https://store.vap.co.jp/syousai.asp?item=VPCC-86464",
       "source": "https://www.vap.co.jp/topics/articles/gkvdcch20fvh1ont.html",
       "revival": "unknown"
@@ -10993,7 +10992,7 @@
       "market_note": "Oricon 记录本作最高第 2 位、在榜 18 周。VAP 于 2022 年 6 月 29 日推出 35 周年重制版。",
       "commercial_source": "https://www.oricon.co.jp/prof/224480/rank/album/",
       "market_source": "https://store.vap.co.jp/syousai.asp?item=VPCC-86401",
-      "source": "https://sugiyamakiyotaka.jp/release-archives/#outline_1__56",
+      "source": "https://sugiyamakiyotaka.jp/release-archives/#outline_1__1_56",
       "revival": "unknown"
     }
   ],
@@ -18616,7 +18615,7 @@
       "weight": 1,
       "confidence": "verified",
       "musicology_note": "主艺人正式发行专辑。",
-      "source": "https://sugiyamakiyotaka.jp/release-archives/#outline_1__56"
+      "source": "https://sugiyamakiyotaka.jp/release-archives/#outline_1__1_56"
     },
     {
       "from": "hosono",
