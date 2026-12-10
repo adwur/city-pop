@@ -1,17 +1,18 @@
 # City Pop 与 AOR 图谱数据字典
 
-`atlas-data.json` 是当前应用正式目录的 UTF-8 快照（对应提交 `c2018f4`，最近核对日期 2026-12-09）。研究年表止于 2025 年，Last.fm 专辑页观察日期为 2026-12-03。跨环境编辑请从项目的 `src/data/` TypeScript 原件入手，再运行 `npm run refresh:data` 生成 JSON。历史候选底稿用于追查线索，采纳状态以正式目录和核查记录 `RESEARCH_AUDIT.md` 为准。
+`atlas-data.json` 是当前应用正式目录的 UTF-8 快照。研究年表止于 2025 年，Last.fm 专辑页观察日期为 2026-12-03。编辑请从项目的 `src/data/` TypeScript 原件入手，再运行 `npm run refresh:data` 生成 JSON。历史候选底稿用于追查线索，收录状态以正式目录为准。
 
 ## 数据入口
 
 | JSON 字段 | 内容 | 项目内编辑源或依据 |
 | --- | --- | --- |
-| `nodes` | 466 个节点，含 139 个艺人、团体与幕后人物，286 张专辑，21 个流派参照，20 项传播事件 | `src/data/catalog.ts` 汇集的 12 组领域模块（含 `citypop-core.ts` 与 `expanded-catalog.ts`） |
-| `edges` | 752 条有方向、年份、角色及权重的关系 | 同上 |
+| `nodes` | 514 个节点，含 152 个艺人、团体与幕后人物，321 张专辑，21 个流派参照，20 项传播事件 | `src/data/catalog.ts` 汇集的 12 组领域模块（含 `citypop-core.ts` 与 `expanded-catalog.ts`） |
+| `edges` | 894 条有方向、年份、角色及权重的关系 | 同上 |
 | `editions` | 10 个具体选集版本、143 条按曲序排列的录音署名；同曲在不同版本出现时各占一个位置 | `src/data/listening-index.ts` |
 | `editionLinks` | 以厂牌目录号索引选集对应的图谱事件与逐曲艺人档案链接 | `src/directory.ts` 的逐曲艺人匹配结果与 `research/data/verify.mjs` 的事件来源关联 |
 | `audienceEvidence` | 31 条有观测日期的专辑平台样本，同时出现在对应节点的 `platform_audience` | `src/data/market-evidence.ts` |
-| `albumArt` | 286 张专辑的封面项目相对路径与图源页 | `ui/album-art/sources.json` 与同目录 JPG |
+| `listenLinks` | 以专辑 ID 索引的 YouTube Music、Spotify、Apple Music 与 Discogs 直达链接；未核实的渠道省略，可附版本或地区备注 | `src/data/listen-links.ts` |
+| `albumArt` | 321 张专辑的封面项目相对路径与图源页 | `ui/album-art/sources.json` 与同目录 JPG |
 | `guides` | 四种分析视图的精选节点、默认选择、标题 | `src/guide.ts` |
 | `vocabulary` | 8 条泳道、15 种关系角色、市场分档、传播证据标签、缺测说明 | `src/data/model.ts` |
 | `serialization` | 快照版本以及原对象显式含有 `undefined` 的 88 个 JSON Pointer 路径 | 可用随附脚本恢复 JavaScript 对象 |
@@ -30,9 +31,9 @@
 
 | 字段 | 如何使用 |
 | --- | --- |
-| `commercial`、`commercial_source` | 日本发行期成绩的量级及其出处；当前 97 张专辑有可分档记录。榜位、首发销量与多年累计的时间窗口写在 `market_note` 中。 |
-| `revival` | 专辑全球回流热度量级。当前 286 张均为 `unknown`，分析时作缺证处理。 |
-| `revival_basis`、`market_source` | 当前 91 张有整碟再发行、收藏、评论重听或致敬的可归类材料。传播规模须有另行计量的支持。 |
+| `commercial`、`commercial_source` | 日本发行期成绩的量级及其出处。榜位、首发销量与多年累计的时间窗口见 `market_note`。 |
+| `revival` | 专辑全球回流热度量级。当前均为 `unknown`，分析时作缺证处理。 |
+| `revival_basis`、`market_source` | 整碟再发行、收藏、评论重听或致敬的依据及出处。传播规模须有另行计量的支持。 |
 | `market_note` | 保存对应专辑可查到的对象、时期、证据局限和缺测原因。单曲、艺人和整张唱片分别核对。 |
 | `platform_audience` | 指定 Last.fm 专辑页在 `observed_on` 当日的累计独立听众。分档 `limited` 为不足 1 万，`medium` 为 1 万至不足 10 万，`high` 为至少 10 万。各国、各年份与同名不同版本的统计口径需另行核对。 |
 
@@ -40,7 +41,7 @@
 
 `editions[].catalog` 保存厂牌原目录号，包括空格和复合编号。`name`、`year`、`label`、`source` 标定具体版本；另有 `trackSource` 时，它提供补核曲序的材料。`tracks` 每项严格保留为 `[发行目录上的艺人署名, 曲名]`；数组下标加一即该版本曲序。`editionLinks[catalog].eventId` 指向该选集的事件，`performerIds` 与曲序一一对齐，保留联名。当前 46 个曲位有至少一个可点击艺人档案；空数组表示此次应用匹配未建立链接，原始署名仍在 `tracks` 中。
 
-`albumArt[albumId].image` 从项目根目录定位 `ui/album-art/<id>.jpg`，`source` 为可核对的封面页面。有些图片来自同专辑再版。图像二进制随项目资源保存。节点、关系、版本、平台记录与封面中的 `source` 等出处字段共涉及 539 个不同 URL。此次导出核对引用结构并保留原链接；各站点的内容核查范围详见 `RESEARCH_AUDIT.md`。
+`albumArt[albumId].image` 从项目根目录定位 `ui/album-art/<id>.jpg`，`source` 为可核对的封面页面。有些图片来自同专辑再版。图像二进制随项目资源保存。导出校验核对链接格式与引用结构；历史内容核查范围详见 `RESEARCH_AUDIT.md`。
 
 ## 校验与再生成
 

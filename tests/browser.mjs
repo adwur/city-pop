@@ -338,13 +338,13 @@ try {
   await waitFor("document.getElementById('inspectorDialog').open && document.getElementById('drawerRecordTitle')?.textContent.trim()==='For You'", '点击专辑封面应打开 For You 档案抽屉');
   await waitFor("!!document.getElementById('inspectorDialog').style.getPropertyValue('--sleeve-tint').trim()", '抽屉应注入封面环境色调');
   const drawerCheck = await js(`(() => ({
-    listenLinks: document.querySelectorAll('#detail .drawerListen a').length,
+    listenHrefs: [...document.querySelectorAll('#detail .drawerListen a')].map(a => a.href),
     hasTip: !!document.querySelector('#detail .drawerTip'),
     relatedCount: document.querySelectorAll('#detail .miniCoverCard').length,
     text: document.getElementById('detail').innerText,
   }))()`);
-  assert.equal(drawerCheck.listenLinks, 4, '专辑抽屉应提供 4 个试听与检索入口');
-  assert.ok(drawerCheck.hasTip && drawerCheck.relatedCount >= 4, '抽屉应包含延伸聆听封面推荐');
+  assert.deepEqual(drawerCheck.listenHrefs, ['https://www.discogs.com/master/351396'], 'For You 应显示实体发行页');
+  assert.ok(drawerCheck.hasTip && drawerCheck.relatedCount >= 4, '未上架流媒体的专辑应保留状态提示与延伸聆听封面推荐');
   for (const bad of bannedAiPhrases) {
     assert.ok(!drawerCheck.text.includes(bad), '抽屉不应含后台术语或 AI 套话：' + bad);
   }
@@ -352,6 +352,9 @@ try {
   // Step next / ArrowLeft inside drawer
   await clickVisible('#drawerNext');
   await waitFor("/A Long Vacation/i.test(document.getElementById('drawerRecordTitle').textContent)", '下一张按钮应步进至 A Long Vacation');
+  const nextDrawerHrefs = await js(`[...document.querySelectorAll('#detail .drawerListen a')].map(a => a.href)`);
+  assert.ok(nextDrawerHrefs.length >= 2, '已上架专辑应展示多个精确直达渠道: ' + JSON.stringify(nextDrawerHrefs));
+  assert.ok(nextDrawerHrefs.every(u => !/\/search\b|[?&](?:q|term)=/i.test(u)), '渠道按钮严禁出现搜索链: ' + JSON.stringify(nextDrawerHrefs));
   await send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'ArrowLeft', code: 'ArrowLeft', windowsVirtualKeyCode: 37 }, session);
   await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowLeft', code: 'ArrowLeft', windowsVirtualKeyCode: 37 }, session);
   await waitFor("/For You/i.test(document.getElementById('drawerRecordTitle').textContent)", '左方向键应回到 For You');

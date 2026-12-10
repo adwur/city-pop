@@ -31,9 +31,9 @@ function restoreUndefined(data) {
 async function sourceData(root) {
   const load = relative => import(pathToFileURL(resolve(root, relative)).href);
   await load('scripts/register.mjs');
-  const [{nodes, edges}, {editions}, {evidence}, {guides}, vocab, {directory}] = await Promise.all([
+  const [{nodes, edges}, {editions}, {evidence}, {listenLinks}, {guides}, vocab, {directory}] = await Promise.all([
     'src/data/catalog.ts','src/data/listening-index.ts','src/data/market-evidence.ts',
-    'src/guide.ts','src/data/model.ts','src/directory.ts'
+    'src/data/listen-links.ts','src/guide.ts','src/data/model.ts','src/directory.ts'
   ].map(load));
   const sources = JSON.parse(await readFile(resolve(root,'ui/album-art/sources.json'),'utf8'));
   const albumArt = Object.fromEntries(Object.entries(sources).map(([id,source]) =>
@@ -51,7 +51,7 @@ async function sourceData(root) {
     assert.equal(performerIds.length,edition.tracks.length);
     return [edition.catalog, {eventId:events[0].id, performerIds}];
   }));
-  const contents = {nodes,edges,editions,editionLinks,audienceEvidence:evidence,albumArt,guides,vocabulary:{...vocab}};
+  const contents = {nodes,edges,editions,editionLinks,audienceEvidence:evidence,listenLinks,albumArt,guides,vocabulary:{...vocab}};
   return {...contents,serialization:{version:1,undefinedPaths:undefinedPaths(contents)}};
 }
 
@@ -63,7 +63,7 @@ assert.doesNotMatch(text,/data:(?:image|audio|video|font)\/[^,]*;base64/i);
 const snapshot = restoreUndefined(JSON.parse(text));
 if (current) assert.deepStrictEqual(snapshot,current,'JSON 回读后与应用运行时数据不同');
 
-const {nodes,edges,editions,editionLinks,audienceEvidence,albumArt,guides,vocabulary} = snapshot;
+const {nodes,edges,editions,editionLinks,audienceEvidence,listenLinks={},albumArt,guides,vocabulary} = snapshot;
 const byId = new Map(nodes.map(n=>[n.id,n]));
 assert.equal(byId.size,nodes.length);
 const touched = new Set();
@@ -117,9 +117,27 @@ for(const guide of Object.values(guides)) {
 }
 assert.deepEqual(audienceEvidence.map(e=>e.id).sort(),albums.filter(n=>n.platform_audience).map(n=>n.id).sort());
 for(const e of audienceEvidence) assert.deepEqual(e.platform_audience, byId.get(e.id).platform_audience);
+const directPatterns = {
+  youtubeMusic: /^https:\/\/music\.youtube\.com\/(?:playlist\?list=OLAK5uy_[A-Za-z0-9_-]+|browse\/MPREb_[A-Za-z0-9_-]+)$/,
+  spotify: /^https:\/\/open\.spotify\.com\/album\/[A-Za-z0-9]{22}$/,
+  apple: /^https:\/\/music\.apple\.com\/[a-z]{2}\/album\/(?:[^/?#]+\/)?\d+$/,
+  discogs: /^https:\/\/www\.discogs\.com\/(?:master|release)\/\d+$/,
+};
+let listenLinkCount = 0;
+for(const [id, entry] of Object.entries(listenLinks)) {
+  assert.equal(byId.get(id)?.kind, 'album', '渠道链接指向非专辑节点 ' + id);
+  for(const [k, re] of Object.entries(directPatterns)) {
+    const u = entry[k];
+    if(!u) continue;
+    assert.match(u, re, `${id}.${k} 须为精确直达页: ${u}`);
+    assert.doesNotMatch(u, /\/search\b|[?&](?:q|term)=/i, `${id}.${k} 禁止搜索链: ${u}`);
+    source(u);
+    listenLinkCount++;
+  }
+}
 const kinds = Object.fromEntries(['artist','album','genre','event'].map(k=>[k,nodes.filter(n=>n.kind===k).length]));
 console.log(JSON.stringify({nodes:nodes.length,kinds,edges:edges.length,editions:editions.length,
   trackEntries:editions.reduce((sum,ed)=>sum+ed.tracks.length,0),tracksWithArtistLinks:Object.values(editionLinks).flatMap(e=>e.performerIds).filter(ids=>ids.length).length,
-  audienceObservations:audienceEvidence.length,covers:Object.keys(albumArt).length,guides:Object.keys(guides).length,
+  audienceObservations:audienceEvidence.length,listenLinkAlbums:Object.keys(listenLinks).length,listenLinkCount,covers:Object.keys(albumArt).length,guides:Object.keys(guides).length,
   distinctSourceURLs:urls.size,explicitUndefined:snapshot.serialization.undefinedPaths.length,sourceDeepEqual:current ? true : null,
   coverFilesChecked:project?Object.keys(albumArt).length:0},null,2));

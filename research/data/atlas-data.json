@@ -7368,6 +7368,7 @@
       "en": "realtime to paradise",
       "aliases": [
         "リアルタイム・トゥ・パラダイス",
+        "The Dream",
         "最後のHoly Night",
         "水の中のAnswer"
       ],
@@ -7376,8 +7377,8 @@
       "x": -38,
       "y": 52,
       "confidence": "consensus",
-      "musicology_note": "杉山清贵单飞后 1987 年推出的畅销专辑，收录《最後のHoly Night》与《水の中のAnswer》，用干净的数字合成器层次衬托高亢嗓音。",
-      "source": "https://musicbrainz.org/release-group/e07402ee-1c39-434b-9fff-47243dcfa3a7",
+      "musicology_note": "杉山清贵 1987 年 3 月 21 日发行的第二张个人专辑，同名开场曲与《THE DREAM》展现他的西海岸 AOR 取向。《最後のHoly Night》是首发 CD／磁带加曲，《水の中のAnswer》则见于 2022 年重制版。",
+      "source": "https://store.vap.co.jp/syousai.asp?item=VPCC-86400",
       "commercial": "unknown",
       "revival": "unknown",
       "market_note": "缺少可核对的日本发行期专辑成绩与整张专辑的再发现记录。"
@@ -8056,6 +8057,250 @@
       "confidence": "verified",
       "musicology_note": "七十年代后期新音乐与电影配乐界的松弛低音女声，1977 年《気まぐれ》集结井上阳水、细野晴臣与矢野诚等一众名家。",
       "source": "https://musicbrainz.org/release-group/3147b97f-2948-49b6-92d5-229f56217031"
+    },
+    {
+      "id": "ayumi-ishida",
+      "kind": "artist",
+      "zh": "石田步美",
+      "ja": "いしだあゆみ",
+      "en": "Ayumi Ishida",
+      "aliases": [
+        "いしだあゆみ",
+        "石田步",
+        "Ishida Ayumi"
+      ],
+      "year": 1964,
+      "branch": "歌谣与主流",
+      "x": 18,
+      "y": -32,
+      "confidence": "verified",
+      "musicology_note": "以《ブルー・ライト・ヨコハマ》成名的昭和歌谣与影视名家，1977 年联手 Tin Pan Alley Family 录制的《アワー・コネクション》成为歌谣与都会律动交汇的历史坐标。",
+      "source": "https://musicbrainz.org/release-group/d55b121a-16a1-4207-b6a5-48ede2fe3065"
+    },
+    {
+      "id": "haruko-kuwana",
+      "kind": "artist",
+      "zh": "桑名晴子",
+      "ja": "桑名晴子",
+      "en": "Haruko Kuwana",
+      "aliases": [
+        "桑名晴子",
+        "HALKO",
+        "Kuwana Haruko"
+      ],
+      "year": 1978,
+      "branch": "海岸与度假",
+      "x": -44,
+      "y": 54,
+      "confidence": "verified",
+      "musicology_note": "大阪出身的灵魂与西海岸摇滚唱作女声，1978 年首专《Million Stars》横跨夏威夷与洛杉矶录音，是七十年代末海风都会灵魂乐的重要一脉。",
+      "source": "https://music.apple.com/jp/album/million-stars/381037358"
+    },
+    {
+      "id": "rie-nakahara",
+      "kind": "artist",
+      "zh": "中原理惠",
+      "ja": "中原理恵",
+      "en": "Rie Nakahara",
+      "aliases": [
+        "中原理恵",
+        "Nakahara Rie"
+      ],
+      "year": 1978,
+      "branch": "歌谣与主流",
+      "x": 16,
+      "y": -44,
+      "confidence": "verified",
+      "musicology_note": "1978 年凭《東京ららばい》走红的都会派女歌手，早期专辑一边承接松本隆与筒美京平的歌谣结构，一边吸纳山下达郎、吉田美奈子、坂本龙一与小林泉美的都市编配。",
+      "source": "https://musicbrainz.org/release-group/0775eacd-3369-4d43-bca9-caa83eaff83c"
+    },
+    {
+      "id": "hiromi-iwasaki",
+      "kind": "artist",
+      "zh": "岩崎宏美",
+      "ja": "岩崎宏美",
+      "en": "Hiromi Iwasaki",
+      "aliases": [
+        "岩崎宏美",
+        "Iwasaki Hiromi"
+      ],
+      "year": 1975,
+      "branch": "歌谣与主流",
+      "x": 24,
+      "y": 18,
+      "confidence": "verified",
+      "musicology_note": "以清亮高音与精准唱功闻名的实力派歌手，1980 年携筒美京平远赴洛杉矶录制的《Wish》成为主流歌谣拥抱西海岸 AOR 班底的典范。",
+      "source": "https://musicbrainz.org/release-group/69c3f22e-2cda-4f20-80a6-0a03a713afbc"
+    },
+    {
+      "id": "takao-kisugi",
+      "kind": "artist",
+      "zh": "来生孝夫",
+      "ja": "来生たかお",
+      "en": "Takao Kisugi",
+      "aliases": [
+        "来生たかお",
+        "来生孝夫",
+        "Kisugi Takao",
+        "矢倉銀"
+      ],
+      "year": 1976,
+      "branch": "歌谣与主流",
+      "x": 20,
+      "y": -14,
+      "confidence": "verified",
+      "musicology_note": "与姐姐来生えつこ长期搭档词曲的都会抒情唱作名家，除个人专辑《Sparkle》外，更为松田圣子、大桥纯子与中森明菜等谱写大批经典旋律。",
+      "source": "https://musicbrainz.org/release-group/9327ecfa-80b6-4474-a559-079a92125fb0"
+    },
+    {
+      "id": "kengo-kurozumi",
+      "kind": "artist",
+      "zh": "黑住宪五",
+      "ja": "黒住憲五",
+      "en": "Kengo Kurozumi",
+      "aliases": [
+        "黒住憲五",
+        "Kurozumi Kengo"
+      ],
+      "year": 1973,
+      "branch": "都会与律动",
+      "x": -36,
+      "y": -38,
+      "confidence": "verified",
+      "musicology_note": "被誉为日本 AOR 代表声线的唱作人，1982 年与松原正树共同制作的《Again》集结林立夫、青山纯与佐藤准等乐手，在海外再发现与黑胶复刻中热度持续走高。",
+      "source": "https://musicbrainz.org/release-group/50198b85-9cec-4a32-823b-82660721fa2c"
+    },
+    {
+      "id": "kenji-ozawa",
+      "kind": "artist",
+      "zh": "小泽健二",
+      "ja": "小沢健二",
+      "en": "Kenji Ozawa",
+      "aliases": [
+        "小沢健二",
+        "Ozawa Kenji",
+        "オザケン"
+      ],
+      "year": 1989,
+      "branch": "涩谷与独立",
+      "x": -26,
+      "y": -12,
+      "confidence": "verified",
+      "musicology_note": "原 Flipper’s Guitar 主创之一，单飞后以 1994 年《LIFE》将灵魂乐管弦、说唱律动与东京都市日常熔为一炉，衔接涩谷系与九十年代之后的新都会流行。",
+      "source": "https://musicbrainz.org/release-group/b5ee4d46-1ebd-449e-ae21-139cf61e96b6"
+    },
+    {
+      "id": "nobuyuki-shimizu",
+      "kind": "artist",
+      "zh": "清水信之",
+      "ja": "清水信之",
+      "en": "Nobuyuki Shimizu",
+      "aliases": [
+        "清水信之",
+        "Shimizu Nobuyuki"
+      ],
+      "year": 1977,
+      "branch": "都会与律动",
+      "x": -34,
+      "y": -28,
+      "confidence": "verified",
+      "musicology_note": "师从松冈直也的全能键盘手与金牌编曲家，自 1980 年首专《Corner Top》与 EPO《DOWN TOWN》起，为竹内玛莉亚、大贯妙子、安部恭弘与药师丸博子等塑造了精致明快的八十年代都会律动。",
+      "source": "https://music.apple.com/us/album/corner-top/1746492858"
+    },
+    {
+      "id": "hideki-saijo",
+      "kind": "artist",
+      "zh": "西城秀树",
+      "ja": "西城秀樹",
+      "en": "Hideki Saijo",
+      "aliases": [
+        "西城秀樹",
+        "Saijo Hideki",
+        "ヒデキ"
+      ],
+      "year": 1972,
+      "branch": "歌谣与主流",
+      "x": 22,
+      "y": -38,
+      "confidence": "verified",
+      "musicology_note": "七十年代家喻户晓的昭和歌谣巨星，1985 年起主动转型专辑路线，携手角松敏生、吉田美奈子与芳野藤丸打造《TWILIGHT MADE…HIDEKI》等浓烈黑人灵魂与都会放克大碟。",
+      "source": "https://www.110107.com/s/oto/page/hideki_50th"
+    },
+    {
+      "id": "sumiko-yamagata",
+      "kind": "artist",
+      "zh": "やまがたすみこ",
+      "ja": "やまがたすみこ",
+      "en": "Sumiko Yamagata",
+      "aliases": [
+        "山県寿美子",
+        "山形澄子",
+        "Yamagata Sumiko",
+        "やまがたすみこ"
+      ],
+      "year": 1973,
+      "branch": "民谣与新音乐",
+      "x": -6,
+      "y": 28,
+      "confidence": "verified",
+      "musicology_note": "以清澈透明嗓音著称的七十年代唱作女声，后期由抒情民谣转向轻快柔和的都市波萨诺瓦与 Light Mellow 风格，与松本隆、铃木茂及惣领泰则留下多张名盘。",
+      "source": "https://columbia.jp/artist-info/yamagatasumiko/discography/COCP-40587.html"
+    },
+    {
+      "id": "junko-hirotani",
+      "kind": "artist",
+      "zh": "广谷顺子",
+      "ja": "広谷順子",
+      "en": "Junko Hirotani",
+      "aliases": [
+        "広谷順子",
+        "Hirotani Junko",
+        "木戸順子"
+      ],
+      "year": 1979,
+      "branch": "都会与律动",
+      "x": -16,
+      "y": -16,
+      "confidence": "verified",
+      "musicology_note": "活跃于七八十年代的东京唱作人与录音室和声名家，1980 年二专《Blendy》包办全碟作曲并融合桑巴、爵士与清雅都会流行，后成为松任谷由实与松田圣子等人的御用和声与作曲人。",
+      "source": "https://record.ponycanyon.co.jp/product/572"
+    },
+    {
+      "id": "hiroko-yakushimaru",
+      "kind": "artist",
+      "zh": "药师丸博子",
+      "ja": "薬師丸ひろ子",
+      "en": "Hiroko Yakushimaru",
+      "aliases": [
+        "薬師丸ひろ子",
+        "Yakushimaru Hiroko"
+      ],
+      "year": 1981,
+      "branch": "歌谣与主流",
+      "x": 26,
+      "y": -10,
+      "confidence": "verified",
+      "musicology_note": "八十年代影视歌三栖代表人物，清澈克制的声线吸引竹内玛莉亚、大贯妙子、大泷咏一、南佳孝、井上鉴与清水信之等顶级词曲编曲家倾力护航。",
+      "source": "https://www.universal-music.co.jp/yakushimaru-hiroko/products/upjy-9195/"
+    },
+    {
+      "id": "sentimental-city-romance",
+      "kind": "artist",
+      "zh": "Sentimental City Romance",
+      "ja": "センチメンタル・シティ・ロマンス",
+      "en": "Sentimental City Romance",
+      "aliases": [
+        "センチメンタル・シティ・ロマンス",
+        "センチ",
+        "SCR"
+      ],
+      "year": 1973,
+      "branch": "民谣与新音乐",
+      "x": -42,
+      "y": 42,
+      "confidence": "verified",
+      "musicology_note": "1973 年成军于名古屋且从未解散的日本西海岸摇滚长青乐队，以爽朗双吉他、踏板钢吉他与密实和声闻名，既获细野晴臣盛赞，亦长期担任竹内玛莉亚等人的录音室与巡演班底。",
+      "source": "https://www.sentimental-city-romance.com/discography/%E3%82%BB%E3%83%B3%E3%83%81%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%BB%E3%82%B7%E3%83%86%E3%82%A3%E3%83%BB%E3%83%AD%E3%83%9E%E3%83%B3%E3%82%B9"
     },
     {
       "id": "boku-no-naka-no-shounen",
@@ -9862,6 +10107,894 @@
       "source": "https://musicbrainz.org/release-group/3147b97f-2948-49b6-92d5-229f56217031",
       "revival": "unknown",
       "market_note": "缺少可核对的日本发行期专辑成绩与整张专辑的再发现记录。"
+    },
+    {
+      "id": "komorebi-dori-nite",
+      "kind": "album",
+      "zh": "木洩陽通りにて",
+      "ja": "木洩陽通りにて",
+      "en": "At Komorebi St.",
+      "aliases": [
+        "Komorebi Dori Nite",
+        "木泄阳通",
+        "今夜も君にテレフォンコール",
+        "木洩陽の季節",
+        "Lamp"
+      ],
+      "year": 2005,
+      "branch": "涩谷与独立",
+      "x": -34,
+      "y": -12,
+      "confidence": "verified",
+      "commercial": "limited",
+      "revival_basis": "reception",
+      "musicology_note": "Lamp 第三张录音室专辑，以精致七十年代柔和灵魂乐、巴西和声与室内爵士编配描绘东京街角春日与夜风，《今夜も君にテレフォンコール》《木洩陽の季節》在 RYM 等海外乐迷社区稳居 City Pop 历史前五。",
+      "source": "https://musicbrainz.org/release-group/b2fb2ace-7665-495c-9abf-e4bdec8855a5",
+      "revival": "unknown",
+      "market_note": "缺少可核对的日本发行期专辑成绩与整张专辑的再发现记录。"
+    },
+    {
+      "id": "saravah",
+      "kind": "album",
+      "zh": "Saravah!",
+      "ja": "サラヴァ!",
+      "en": "Saravah!",
+      "aliases": [
+        "サラヴァ",
+        "Elastic Dummy",
+        "La Rosa",
+        "Volare",
+        "高桥幸宏"
+      ],
+      "year": 1978,
+      "branch": "都会与律动",
+      "x": -48,
+      "y": -34,
+      "confidence": "verified",
+      "commercial": "limited",
+      "revival_basis": "reissue",
+      "musicology_note": "高桥幸宏在 YMO 正式录音前夕发表的首张个人专辑，与坂本龙一共同制作编曲，并集结细野晴臣、铃木茂、高中正义、加藤和彦、山下达郎与吉田美奈子，将法式沙龙香颂、波萨诺瓦与都会迪斯科熔于一炉。",
+      "market_note": "1978 年原版于 King / Seven Seas 发行；2018 年推出四十周年全曲重录主唱版《Saravah Saravah!》，并由法国厂牌 Wewantsounds 在海外复刻黑胶。",
+      "source": "https://musicbrainz.org/release-group/c7b7d203-30b0-355e-851d-686fec0b0991",
+      "revival": "unknown"
+    },
+    {
+      "id": "our-connection",
+      "kind": "album",
+      "zh": "アワー・コネクション",
+      "ja": "アワー・コネクション",
+      "en": "Our Connection",
+      "aliases": [
+        "Our Connection",
+        "私自身",
+        "六本木ララバイ",
+        "バイ・バイ・ジェット",
+        "いしだあゆみ"
+      ],
+      "year": 1977,
+      "branch": "歌谣与主流",
+      "x": -8,
+      "y": -42,
+      "confidence": "verified",
+      "commercial": "limited",
+      "revival_basis": "reissue",
+      "musicology_note": "石田步美与细野晴臣、铃木茂、林立夫等 Tin Pan Alley 班底合作的 1977 年跨界杰作，佐藤博、山下达郎与吉田美奈子客席助阵，清冷低语式歌谣唱腔与松弛都会放克律动碰撞出罕见化学反应。",
+      "market_note": "1977 年由日本哥伦比亚发行初版黑胶（PX-7023），近年多次推出 UHQCD 与 2025 年纪念黑胶复刻（COJA-9564）。",
+      "source": "https://musicbrainz.org/release-group/d55b121a-16a1-4207-b6a5-48ede2fe3065",
+      "revival": "unknown"
+    },
+    {
+      "id": "tea-for-tears",
+      "kind": "album",
+      "zh": "Tea For Tears",
+      "ja": "TEA FOR TEARS",
+      "en": "Tea For Tears",
+      "aliases": [
+        "テレフォン・ナンバー",
+        "Telephone Number",
+        "56709",
+        "大桥纯子"
+      ],
+      "year": 1981,
+      "branch": "都会与律动",
+      "x": -32,
+      "y": -44,
+      "confidence": "verified",
+      "commercial": "medium",
+      "revival_basis": "reissue",
+      "musicology_note": "大桥纯子解散美乃家中央车站后回归个人的首张大碟，全碟由三浦德子作词、佐藤健与安部恭弘等作曲，收录后来在全球网络爆红的招牌放克曲目《テレフォン・ナンバー（Telephone Number）》。",
+      "market_note": "1981 年由日本 Phonogram / Philips 发行，2022 年入选环球音乐《CITY POP Selections》再版并多次推出彩胶复刻。",
+      "source": "https://musicbrainz.org/release-group/becd68a5-c39d-4255-b366-320ba1ed21f7",
+      "revival": "unknown"
+    },
+    {
+      "id": "matenro-no-heroine",
+      "kind": "album",
+      "zh": "摩天楼のヒロイン",
+      "ja": "摩天楼のヒロイン",
+      "en": "Matenrō no Heroine",
+      "aliases": [
+        "摩天楼的女主角",
+        "おいらぎゃんぐだぞ",
+        "南佳孝"
+      ],
+      "year": 1973,
+      "branch": "民谣与新音乐",
+      "x": -12,
+      "y": -62,
+      "confidence": "verified",
+      "commercial": "limited",
+      "revival_basis": "reissue",
+      "musicology_note": "松本隆在 Happy End 解散后首度担纲制作并执笔大部分词作的概念首专，由矢野诚编曲、细野晴臣与铃木茂和林立夫演奏，以电影感管弦与冷峻东京夜景确立早期都会流行审美原型。",
+      "market_note": "1973 年 9 月 21 日作为 SHOW BOAT 厂牌首波作品发行（3A-1005），2018 年发行 45 周年豪华再版。",
+      "source": "https://musicbrainz.org/release-group/93b51803-869e-4fa8-8696-1f211c933ff6",
+      "revival": "unknown"
+    },
+    {
+      "id": "gardenia",
+      "kind": "album",
+      "zh": "ガーディニア",
+      "ja": "ガーディニア",
+      "en": "Gardenia",
+      "aliases": [
+        "栀子花",
+        "Today",
+        "気分を出してもう一度",
+        "加藤和彦"
+      ],
+      "year": 1978,
+      "branch": "海岸与度假",
+      "x": -24,
+      "y": 48,
+      "confidence": "verified",
+      "commercial": "limited",
+      "revival_basis": "reissue",
+      "musicology_note": "加藤和彦携手安井かずみ在东京完成的巴西爵士与波萨诺瓦概念名盘，坂本龙一负责弦乐管乐编曲，高桥幸宏、铃木茂与笠井纪美子参演，以轻盈洒脱的箱庭度假气质开启其欧洲三部曲前奏。",
+      "source": "https://music.apple.com/jp/album/%E3%82%AC%E3%83%BC%E3%83%87%E3%82%A3%E3%83%8B%E3%82%A2/720317917",
+      "revival": "unknown",
+      "market_note": "缺少可核对的日本发行期专辑成绩与整张专辑的再发现记录。"
+    },
+    {
+      "id": "canary",
+      "kind": "album",
+      "zh": "Canary",
+      "ja": "Canary",
+      "en": "Canary",
+      "aliases": [
+        "カナリー",
+        "瞳はダイアモンド",
+        "蒼いフォトグラフ",
+        "Private School",
+        "松田圣子"
+      ],
+      "year": 1983,
+      "branch": "歌谣与主流",
+      "x": 18,
+      "y": -18,
+      "confidence": "verified",
+      "commercial": "exceptional",
+      "revival_basis": "reception",
+      "musicology_note": "松田圣子第八张原创专辑，松本隆包办全碟歌词，汇集松任谷由实（吴田轻穗）、林哲司、来生孝夫作曲与大村雅朗、井上鉴、松任谷正隆编曲，收有《瞳はダイアモンド》《蒼いフォトグラフ》等成熟都会抒情佳作。",
+      "market_note": "1983 年 12 月发行，收录大热双 A 面单曲《瞳はダイアモンド / 蒼いフォトグラフ》，并入选栗本齐《「シティポップの基本」がこの100枚でわかる！》黎明期 20 强。",
+      "source": "https://musicbrainz.org/release-group/932e0ea7-3aa0-4808-bacd-e92a827d6e7d",
+      "revival": "unknown"
+    },
+    {
+      "id": "sea-flight",
+      "kind": "album",
+      "zh": "Sea Flight",
+      "ja": "SEA FLIGHT",
+      "en": "Sea Flight",
+      "aliases": [
+        "シーフライト",
+        "Concrete Wave",
+        "Naze",
+        "小林泉美",
+        "Flying Mimi Band"
+      ],
+      "year": 1978,
+      "branch": "融合与器乐",
+      "x": -58,
+      "y": 62,
+      "confidence": "verified",
+      "commercial": "limited",
+      "revival_basis": "reissue",
+      "musicology_note": "小林泉美率领清水靖晃、土方隆行等 Flying Mimi Band 于 1978 年推出的第二张专辑，融合夏威夷度假气息、拉丁放克与锋利融合爵士律动，成为七十年代末海滨融合器乐与都会流行的收藏名盘。",
+      "market_note": "1978 年由 Philips 发行原版黑胶（S-7050），2021 年经环球音乐重制并附赠 5 首曲目再版，2024 年再度复刻黑胶。",
+      "source": "https://music.apple.com/jp/album/sea-flight-5/1594120999",
+      "revival": "unknown"
+    },
+    {
+      "id": "killing-me",
+      "kind": "album",
+      "zh": "KILLING ME",
+      "ja": "KILLING ME",
+      "en": "Killing Me",
+      "aliases": [
+        "東京ららばい",
+        "ディスコ・レディー",
+        "ドリーミング・ラブ",
+        "個室",
+        "中原理惠"
+      ],
+      "year": 1978,
+      "branch": "歌谣与主流",
+      "x": 4,
+      "y": -46,
+      "confidence": "verified",
+      "commercial": "high",
+      "revival_basis": "reissue",
+      "musicology_note": "中原理惠 1978 年第二张专辑，结构鲜明：A 面由山下达郎、吉田美奈子、坂本龙一、清水靖晃与小林泉美打造尖端都会灵魂乐，B 面收齐松本隆与筒美京平谱写的大热单曲《東京ららばい》《ディスコ・レディー》。",
+      "source": "https://musicbrainz.org/release-group/0775eacd-3369-4d43-bca9-caa83eaff83c",
+      "revival": "unknown",
+      "market_note": "缺少可核对的日本发行期专辑成绩与整张专辑的再发现记录。"
+    },
+    {
+      "id": "million-stars",
+      "kind": "album",
+      "zh": "MILLION STARS",
+      "ja": "MILLION STARS",
+      "en": "Million Stars",
+      "aliases": [
+        "ミリオン・スターズ",
+        "あこがれのSUNDOWN",
+        "Sure Thing",
+        "桑名晴子"
+      ],
+      "year": 1978,
+      "branch": "海岸与度假",
+      "x": -46,
+      "y": 58,
+      "confidence": "verified",
+      "commercial": "limited",
+      "revival_basis": "reissue",
+      "musicology_note": "桑名晴子 1978 年个人出道专辑，A 面赴夏威夷由 Kalapana 成员 Mackey Feary 制作，B 面赴洛杉矶由 Little Feat 的 Bill Payne 操刀，《あこがれのSUN DOWN》等曲以清透漂浮的海风灵魂律动著称。",
+      "market_note": "1978 年于 Philips 发行初版黑胶（S-7043），经金泽寿和《Light Mellow》系列与黑胶复刻在海内外广受推崇。",
+      "source": "https://music.apple.com/jp/album/million-stars/381037358",
+      "revival": "unknown"
+    },
+    {
+      "id": "wish-iwasaki",
+      "kind": "album",
+      "zh": "Wish",
+      "ja": "Wish",
+      "en": "Wish",
+      "aliases": [
+        "ウィッシュ",
+        "Street Dancer",
+        "女優",
+        "Kiss Again",
+        "岩崎宏美"
+      ],
+      "year": 1980,
+      "branch": "歌谣与主流",
+      "x": 8,
+      "y": 24,
+      "confidence": "verified",
+      "commercial": "medium",
+      "revival_basis": "reissue",
+      "musicology_note": "岩崎宏美首次赴洛杉矶录制的第九张原创专辑，全碟由筒美京平作曲并与后藤次利分担编曲，邀得 Carlos Vega、Vinnie Colaiuta 等西海岸一流乐手，《Street Dancer》《Kiss Again》兼具醇厚嗓音与 AOR 弛放律动。",
+      "market_note": "1980 年 8 月由 Victor 发行（SJX-30016），2025 年随 City Pop 再评价热潮推出复刻黑胶（NJS-812）。",
+      "source": "https://musicbrainz.org/release-group/69c3f22e-2cda-4f20-80a6-0a03a713afbc",
+      "revival": "unknown"
+    },
+    {
+      "id": "sparkle-kisugi",
+      "kind": "album",
+      "zh": "Sparkle",
+      "ja": "Sparkle",
+      "en": "Sparkle",
+      "aliases": [
+        "Goodbye Day",
+        "Easy Drive",
+        "たそがれの苺",
+        "来生たかお",
+        "来生孝夫"
+      ],
+      "year": 1981,
+      "branch": "都会与律动",
+      "x": 14,
+      "y": -10,
+      "confidence": "verified",
+      "commercial": "medium",
+      "revival_basis": "reissue",
+      "musicology_note": "来生孝夫首张自我制作专辑，由姐姐来生えつこ包办歌词，并与松任谷正隆、杉真理分担编曲与和声，铃木茂与林立夫助阵演奏，收录招牌都会抒情名曲《Goodbye Day》与清爽驾车曲《Easy Drive》。",
+      "source": "https://musicbrainz.org/release-group/9327ecfa-80b6-4474-a559-079a92125fb0",
+      "revival": "unknown",
+      "market_note": "缺少可核对的日本发行期专辑成绩与整张专辑的再发现记录。"
+    },
+    {
+      "id": "again-kurozumi",
+      "kind": "album",
+      "zh": "Again",
+      "ja": "Again",
+      "en": "Again",
+      "aliases": [
+        "アゲイン",
+        "My Sweet Lady",
+        "Rainy 246",
+        "Pastel Love",
+        "黑住宪五"
+      ],
+      "year": 1982,
+      "branch": "都会与律动",
+      "x": -38,
+      "y": -34,
+      "confidence": "verified",
+      "commercial": "limited",
+      "revival_basis": "reissue",
+      "musicology_note": "黑住宪五 1982 年首张个人专辑，与松原正树共同制作，林立夫、青山纯、佐藤准与齐藤诺布等顶级乐手云集，《My Sweet Lady》《Rainy 2•4•6》精准勾勒出八十年代初东京 AOR 的轻盈与微凉。",
+      "market_note": "1982 年由 TDK Records 发行初版黑胶（T28A-1008），经《Light Mellow 和モノ》引介及 2017 年激光复刻黑胶在海内外重新走红。",
+      "source": "https://musicbrainz.org/release-group/50198b85-9cec-4a32-823b-82660721fa2c",
+      "revival": "unknown"
+    },
+    {
+      "id": "life-ozawa",
+      "kind": "album",
+      "zh": "LIFE",
+      "ja": "LIFE",
+      "en": "LIFE",
+      "aliases": [
+        "ラブリー",
+        "今夜はブギー・バック",
+        "ぼくらが旅に出る理由",
+        "愛し愛されて生きるのさ",
+        "小泽健二"
+      ],
+      "year": 1994,
+      "branch": "涩谷与独立",
+      "x": -24,
+      "y": -14,
+      "confidence": "verified",
+      "commercial": "exceptional",
+      "revival_basis": "reception",
+      "musicology_note": "小泽健二 1994 年第二张个人专辑，以华丽管弦灵魂乐、放克吉他与说唱跨界（《今夜はブギー・バック》）谱写九十年代东京青春图景，被公认为衔接七八十年代都会流行与次世代日系流行的里程碑。",
+      "market_note": "1994 年发行后长销并登上日本 Oricon 专辑榜第 5 名，2024 年推出三十周年重制黑胶与数字重制版。",
+      "source": "https://musicbrainz.org/release-group/b5ee4d46-1ebd-449e-ae21-139cf61e96b6",
+      "revival": "unknown"
+    },
+    {
+      "id": "radio-days-suzuki",
+      "kind": "album",
+      "zh": "Radio Days",
+      "ja": "Radio Days",
+      "en": "Radio Days",
+      "aliases": [
+        "ラジオ・デイズ",
+        "Guilty",
+        "Misty Mauve",
+        "For Your Love",
+        "おやすみロージー",
+        "铃木雅之"
+      ],
+      "year": 1988,
+      "branch": "都会与律动",
+      "x": -26,
+      "y": -48,
+      "confidence": "verified",
+      "commercial": "high",
+      "revival_basis": "reception",
+      "musicology_note": "铃木雅之第二张个人大碟，由山下达郎（搭档竹内玛莉亚填词，操刀《Guilty》《Misty Mauve》《おやすみロージー》）与赴洛杉矶录制的佐藤博分担半壁江山，堪称八十年代末都会当代灵魂乐与黑人抒情教科书。",
+      "market_note": "1988 年 4 月 21 日由 EPIC/SONY 发行，日本 Oricon 专辑榜最高第 12 位，其后《Guilty》亦于同年 7 月抽出发行单曲。",
+      "source": "https://www.kiokunokiroku.jp/artist/000067",
+      "revival": "unknown"
+    },
+    {
+      "id": "corner-top",
+      "kind": "album",
+      "zh": "Corner Top",
+      "ja": "コーナー・トップ",
+      "en": "Corner Top",
+      "aliases": [
+        "Corner Top",
+        "こぬか雨",
+        "Silver Spot",
+        "清水信之"
+      ],
+      "year": 1980,
+      "branch": "融合与器乐",
+      "x": -46,
+      "y": -32,
+      "confidence": "verified",
+      "commercial": "limited",
+      "revival_basis": "reissue",
+      "musicology_note": "年仅 19 岁的编曲奇才清水信之 1980 年首张个人大碟，邀得村上“Ponta”秀一、大村宪司、樱井哲夫、松武秀树等名家，融汇疾走风琴融合爵士、轻盈拉丁律动及 EPO 与竹内玛莉亚助阵和声的《こぬか雨》。",
+      "market_note": "1980 年 1 月由 King Records 发行初版黑胶（SKS-103），2013 年经 Light Mellow × Tower Records 复刻 CD，2024 年由 King Records 和モノ秘藏名盘企划正式上线流媒体。",
+      "source": "https://music.apple.com/us/album/corner-top/1746492858",
+      "revival": "unknown"
+    },
+    {
+      "id": "yogensha-no-yume",
+      "kind": "album",
+      "zh": "予言者の夢",
+      "ja": "予言者の夢",
+      "en": "Prophetic Dream",
+      "aliases": [
+        "PROPHETIC DREAM",
+        "予言者之梦",
+        "Gravitations",
+        "Double-Crossing",
+        "バルトークの影",
+        "井上鉴"
+      ],
+      "year": 1982,
+      "branch": "融合与器乐",
+      "x": -54,
+      "y": -26,
+      "confidence": "verified",
+      "commercial": "medium",
+      "revival_basis": "reissue",
+      "musicology_note": "井上鉴在《A Long Vacation》《Reflections》大获成功后推出的首张个人概念专辑，以十位历史与虚构人物为题，集结今刚、松原正树、野吕一生、铃木茂与林立夫等顶配班底，融汇精密电子合成器、AOR 与现代融合爵士。",
+      "market_note": "1982 年 3 月 1 日由东芝 EMI / Express 发行（ETP-90147），最高登上 Oricon 第 24 位；2017 年推出 SHM-CD 再版，2022 年由环球音乐限量复刻黑胶。",
+      "source": "https://www.universal-music.co.jp/inoue-akira/products/upcy-7340/",
+      "revival": "unknown"
+    },
+    {
+      "id": "planetarium-sudo",
+      "kind": "album",
+      "zh": "PLANETARIUM",
+      "ja": "PLANETARIUM",
+      "en": "Planetarium",
+      "aliases": [
+        "プラネタリウム",
+        "フロントガラス越しに",
+        "いつかこの都会で",
+        "悲しき恋のマンデイ",
+        "心の中のプラネタリウム",
+        "须藤薰"
+      ],
+      "year": 1983,
+      "branch": "都会与律动",
+      "x": 6,
+      "y": -22,
+      "confidence": "verified",
+      "commercial": "medium",
+      "revival_basis": "reissue",
+      "musicology_note": "须藤薰第四张个人专辑，几乎全碟由田口俊作词、杉真理作曲、松任谷正隆包办编曲，把美式复古少女流行与八十年代东京都市怀旧感打磨得晶莹剔透，收有《フロントガラス越しに》《いつかこの都会で》等佳作。",
+      "market_note": "1983 年 3 月 21 日由 CBS/Sony 发行（28AH-1510），Oricon 最高第 48 位，2007 年推出附赠现场曲目的纸套再版并入选多部 City Pop 名盘导览。",
+      "source": "https://www.kiokunokiroku.jp/artist/000267",
+      "revival": "unknown"
+    },
+    {
+      "id": "twilight-made",
+      "kind": "album",
+      "zh": "TWILIGHT MADE…HIDEKI",
+      "ja": "TWILIGHT MADE…HIDEKI",
+      "en": "Twilight Made... Hideki",
+      "aliases": [
+        "トワイライトまで",
+        "Until Twilight",
+        "BEAT STREET",
+        "SWEET SURRENDER",
+        "HALATION",
+        "西城秀树"
+      ],
+      "year": 1985,
+      "branch": "都会与律动",
+      "x": -24,
+      "y": -56,
+      "confidence": "verified",
+      "commercial": "limited",
+      "revival_basis": "reissue",
+      "musicology_note": "西城秀树告别纯单曲歌谣路线、迈向成熟都会专辑艺人的转折力作，邀得角松敏生作曲编曲、吉田美奈子填词与和声编排并由芳野藤丸携 AB’S 班底助阵，《BEAT STREET》《SWEET SURRENDER》尽显浓烈八十年代黑人放克与 AOR 魅力。",
+      "market_note": "1985 年 7 月 21 日由 RCA 发行（RHL-8414），随海外网络与 City Pop 再评价热潮声望飙升，2024 年 9 月入选 Sony Music 专辑复刻系列第八弹再版。",
+      "source": "https://www.110107.com/s/oto/page/hideki_50th",
+      "revival": "unknown"
+    },
+    {
+      "id": "emerald-shower",
+      "kind": "album",
+      "zh": "エメラルド・シャワー",
+      "ja": "エメラルド・シャワー",
+      "en": "Emerald Shower",
+      "aliases": [
+        "Emerald Shower",
+        "翡翠阵雨",
+        "ほろ酔いイヴ",
+        "あの日のように微笑んで",
+        "雨上がりのサンバ",
+        "やまがたすみこ"
+      ],
+      "year": 1978,
+      "branch": "海岸与度假",
+      "x": -12,
+      "y": 36,
+      "confidence": "verified",
+      "commercial": "limited",
+      "revival_basis": "reissue",
+      "musicology_note": "やまがたすみこ在日本哥伦比亚时期的收官原创专辑，全碟由惣领泰则编曲、井上鉴担纲全部键盘，来生姐弟亦有供曲，《ほろ酔いイヴ》《あの日のように微笑んで》以清透女声与松弛波萨诺瓦律动成为七十年代 Light Mellow 标杆。",
+      "market_note": "1978 年 2 月 25 日由 Blow Up / 日本哥伦比亚发行（LX-7036），2018 年入选金泽寿和监修《Light Mellow’s selection》再版，2020 年加推 7 寸单曲，2026 年推出透明绿胶复刻（COJA-9590）。",
+      "source": "https://columbia.jp/artist-info/yamagatasumiko/discography/COCP-40587.html",
+      "revival": "unknown"
+    },
+    {
+      "id": "blendy-hirotani",
+      "kind": "album",
+      "zh": "Blendy",
+      "ja": "Blendy",
+      "en": "Blendy",
+      "aliases": [
+        "ブレンディー",
+        "Day Dreamin’",
+        "水色の街",
+        "ブルー・レイニイ・ステイション",
+        "ピリオド",
+        "广谷顺子"
+      ],
+      "year": 1980,
+      "branch": "都会与律动",
+      "x": -20,
+      "y": -12,
+      "confidence": "verified",
+      "commercial": "limited",
+      "revival_basis": "reissue",
+      "musicology_note": "广谷顺子 1980 年第二张个人大碟，全碟十曲均由本人作曲、佐藤健编曲，今刚、鸟山雄司与佐藤准等乐手助阵，《Day Dreamin’》《ブルー・レイニイ・ステイション》《水色の街》兼备桑巴节奏与优雅都市抒情。",
+      "market_note": "1980 年由 Canyon / F-Label 发行（C25A-0085），2016 年由 Pony Canyon《Light Mellow 和モノ》推出附 5 首珍贵单曲/未发表曲的 UHQCD，2024 年再推透明粉彩胶复刻。",
+      "source": "https://record.ponycanyon.co.jp/product/572",
+      "revival": "unknown"
+    },
+    {
+      "id": "frame-of-mind",
+      "kind": "album",
+      "zh": "FRAME OF MIND",
+      "ja": "FRAME OF MIND",
+      "en": "Frame of Mind",
+      "aliases": [
+        "KISS MARK",
+        "CLOSE YOUR EYES",
+        "LADY",
+        "Steppin’",
+        "黄昏",
+        "安部恭弘"
+      ],
+      "year": 1985,
+      "branch": "都会与律动",
+      "x": -30,
+      "y": -44,
+      "confidence": "verified",
+      "commercial": "medium",
+      "revival_basis": "reissue",
+      "musicology_note": "安部恭弘 1985 年第四张个人专辑，携手清水信之等编曲班底，以精致清爽的合成器与铜管编配托举《KISS MARK》《CLOSE YOUR EYES》《Steppin’》等成熟都市情歌，展现八十年代中期东芝 EMI 都会 AOR 的典雅水准。",
+      "market_note": "1985 年 11 月 1 日由东芝 EMI / Express 发行（ETP-90358），2019 年与 2023 年分别推出纸套 SHM-CD 与出道 40 周年 UHQCD 再版。",
+      "source": "https://www.universal-music.co.jp/abe-yasuhiro/products/upcy-9897/",
+      "revival": "unknown"
+    },
+    {
+      "id": "painted-woman",
+      "kind": "album",
+      "zh": "Painted Woman",
+      "ja": "Painted Woman",
+      "en": "Painted Woman",
+      "aliases": [
+        "Silly Crush",
+        "Night Scanners",
+        "Sky High",
+        "松原正树"
+      ],
+      "year": 1983,
+      "branch": "融合与器乐",
+      "x": -64,
+      "y": -16,
+      "confidence": "verified",
+      "commercial": "limited",
+      "revival_basis": "reissue",
+      "musicology_note": "参与过逾万首录音的日本传奇吉他手松原正树 1983 年第四张个人大碟，邀得 AOR 名唱将 Eric Tagg 献声，携岛村英二、新川博、齐藤诺布等录就，《Silly Crush》《Night Scanners》以丝滑放克吉他和西海岸都会灵魂律动在海外流媒体持续走红。",
+      "market_note": "1983 年 11 月由 Canyon / AGHARTA 发行（C28Y-0059），《Silly Crush》在海外流媒体播放逾数百万次，2024 年 8 月与《SNIPER》同步由 Pony Canyon 限量复刻黑胶（PCJA-00140）。",
+      "source": "https://music.apple.com/us/album/painted-woman/294774467",
+      "revival": "unknown"
+    },
+    {
+      "id": "studio-cat",
+      "kind": "album",
+      "zh": "STUDIO CAT",
+      "ja": "STUDIO CAT",
+      "en": "Studio Cat",
+      "aliases": [
+        "Studio Cat",
+        "Agatha",
+        "Zig-Zag",
+        "Think About The Good Times",
+        "今刚"
+      ],
+      "year": 1980,
+      "branch": "融合与器乐",
+      "x": -60,
+      "y": 8,
+      "confidence": "verified",
+      "commercial": "limited",
+      "revival_basis": "reissue",
+      "musicology_note": "PARACHUTE 吉他名手今刚在录制《Reflections》前夕远赴洛杉矶录制的传奇首专，由林立夫担纲制作，携 Mike Dunn、Robert Brill 与 Mark Jordan 仅用一周完成，《Agatha》《Zig-Zag》兼具西海岸 AOR 爽朗与炉火纯青的吉他律动。",
+      "market_note": "1980 年 7 月 21 日由 Canyon / AGHARTA 发行（C25A-0107），其后相隔近 29 年才发表第二张个人专辑，2014 年由 Pony Canyon 推出 HQCD 重制再版。",
+      "source": "https://music.apple.com/us/album/studio-cat-tsuyoshi-kon/784375642",
+      "revival": "unknown"
+    },
+    {
+      "id": "kokinshu",
+      "kind": "album",
+      "zh": "古今集",
+      "ja": "古今集",
+      "en": "Kokinshuu",
+      "aliases": [
+        "古今集",
+        "元気を出して",
+        "探偵物語",
+        "すこしだけやさしく",
+        "白い散歩道",
+        "药师丸博子"
+      ],
+      "year": 1984,
+      "branch": "歌谣与主流",
+      "x": 24,
+      "y": -14,
+      "confidence": "verified",
+      "commercial": "exceptional",
+      "revival_basis": "reissue",
+      "musicology_note": "药师丸博子的首张原创专辑，以竹内玛莉亚为她写的《元気を出して》开场，另有大贯妙子、南佳孝、井上鉴与清水信之参与。初回特别盘加收大泷咏一与松本隆联手创作的《探偵物語》，以及来生孝夫作曲的《セーラー服と機関銃》重编版。",
+      "market_note": "1984 年 2 月 14 日由东芝 EMI 发行，空降日本 Oricon 专辑榜冠军并售出逾 47 万张，2021 年出道 40 周年由环球音乐复刻 2LP 黑胶（UPJY-9195）。",
+      "source": "https://www.universal-music.co.jp/yakushimaru-hiroko/products/upjy-9195/",
+      "revival": "unknown"
+    },
+    {
+      "id": "sentimental-city-romance-debut",
+      "kind": "album",
+      "zh": "センチメンタル・シティ・ロマンス",
+      "ja": "センチメンタル・シティ・ロマンス",
+      "en": "Sentimental City Romance",
+      "aliases": [
+        "Sentimental City Romance",
+        "うちわもめ",
+        "うん、と僕は",
+        "暖時",
+        "あの娘の窓灯り"
+      ],
+      "year": 1975,
+      "branch": "民谣与新音乐",
+      "x": -44,
+      "y": 46,
+      "confidence": "verified",
+      "commercial": "limited",
+      "revival_basis": "reissue",
+      "musicology_note": "Sentimental City Romance 1975 年同名处女作，原定由细野晴臣制作，但细野惊叹其编排已浑然天成而改署“Chief Audience”；爽利双吉他、踏板钢吉他与清澈和声将美式西海岸摇滚转化为日系都会乡愁，与同年《SONGS》《BAND WAGON》并立为 1975 黄金年名盘。",
+      "market_note": "1975 年 8 月 21 日由 CBS/Sony 发行（SOPN-153），近年随 Sony Music 黑胶复刻企划推出重制黑胶（MHJL-253）。",
+      "source": "https://www.sentimental-city-romance.com/discography/%E3%82%BB%E3%83%B3%E3%83%81%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%BB%E3%82%B7%E3%83%86%E3%82%A3%E3%83%BB%E3%83%AD%E3%83%9E%E3%83%B3%E3%82%B9",
+      "revival": "unknown"
+    },
+    {
+      "id": "over-off-course",
+      "kind": "album",
+      "zh": "over",
+      "ja": "over",
+      "en": "over",
+      "aliases": [
+        "オーバー",
+        "言葉にできない",
+        "愛の中へ",
+        "心 はなれて",
+        "メインストリートをつっ走れ",
+        "Off Course"
+      ],
+      "year": 1981,
+      "branch": "民谣与新音乐",
+      "x": 16,
+      "y": -22,
+      "confidence": "verified",
+      "commercial": "exceptional",
+      "revival_basis": "reception",
+      "musicology_note": "Off Course 1981 年第九张原创大碟，续聘美国混音大师 Bill Schnee 操刀，标题与前作连读隐含“We are over”告别暗语，收录《言葉にできない》《愛の中へ》等澄澈而深沉的日语 AOR 经典。",
+      "market_note": "1981 年 12 月 1 日由东芝 EMI / Express 发行（ETP-90150），登顶日本 Oricon 专辑榜冠军并位列 1982 年度年榜第 5 名，为 Off Course 原创专辑最畅销之作。",
+      "source": "https://sp.universal-music.co.jp/offcourse/disco/album/toct-95044",
+      "revival": "unknown"
+    },
+    {
+      "id": "i-love-you-off-course",
+      "kind": "album",
+      "zh": "I LOVE YOU",
+      "ja": "I LOVE YOU",
+      "en": "I LOVE YOU",
+      "aliases": [
+        "YES-YES-YES",
+        "素敵なあなた",
+        "愛のゆくえ",
+        "哀しき街",
+        "Off Course"
+      ],
+      "year": 1982,
+      "branch": "民谣与新音乐",
+      "x": 14,
+      "y": -26,
+      "confidence": "verified",
+      "commercial": "exceptional",
+      "revival_basis": "reception",
+      "musicology_note": "Off Course 五人黄金编制的最后一张原创大碟，邀 Bill Schnee 亲赴东京混音，与前两作组成“We are / over / I LOVE YOU”告别三部曲，《YES-YES-YES》《素敵なあなた》及重录版《I LOVE YOU》凝结出极致精致的八十年代初期都会摇滚质感。",
+      "market_note": "1982 年 7 月 1 日（日本武道馆十连演次日）发行（ETP-90180），空降日本 Oricon 专辑榜冠军并位列 1982 年度年榜第 8 名，2023 年推出 45 转双黑胶与 SACD 复刻。",
+      "source": "https://music.apple.com/us/album/i-love-you/720530324",
+      "revival": "unknown"
+    },
+    {
+      "id": "im-not-in-love-piper",
+      "kind": "album",
+      "zh": "I'm Not In Love",
+      "ja": "I'M NOT IN LOVE",
+      "en": "I'm Not In Love",
+      "aliases": [
+        "恋なんて",
+        "アイム・ノット・イン・ラヴ",
+        "Lavender Trips",
+        "Far Away",
+        "Lovely Night",
+        "Piper"
+      ],
+      "year": 1981,
+      "branch": "海岸与度假",
+      "x": -44,
+      "y": 44,
+      "confidence": "verified",
+      "commercial": "limited",
+      "revival_basis": "reissue",
+      "musicology_note": "山本圭右领衔的 Piper 以五人乐队编制发表的 1981 年处女作，由井上鉴担纲六曲编曲并邀得今刚、齐藤诺布与 Mike Dunn 等 PARACHUTE 班底助阵，在转向夏日电子鼓度假路线前展现醇厚清爽的初期 AOR 乐队律动。",
+      "market_note": "1981 年由 Yupiteru Records 发行初版黑胶（YV27-1001），2018 年由 Vivid Sound 首次 CD 化（RATCD-4407），2021 年由美国厂牌 Ship To Shore 复刻限量白胶。",
+      "source": "https://musicbrainz.org/release-group/261b885e-2c35-4110-9803-38b867e642cf",
+      "revival": "unknown"
+    },
+    {
+      "id": "lovers-logic-piper",
+      "kind": "album",
+      "zh": "LOVERS LOGIC",
+      "ja": "LOVERS LOGIC",
+      "en": "Lovers Logic",
+      "aliases": [
+        "ラヴァーズ・ロジック",
+        "Starlight Ballet",
+        "Trade Wind",
+        "New York-Review",
+        "Photograph",
+        "Piper"
+      ],
+      "year": 1985,
+      "branch": "海岸与度假",
+      "x": -48,
+      "y": 52,
+      "confidence": "verified",
+      "commercial": "limited",
+      "revival_basis": "reissue",
+      "musicology_note": "Piper 移籍 MOON Records 后推出的第五张也是八十年代压轴大碟，胞弟山本耕右正式入团，并续由村田和人与小板桥博司献声清凉和声，《Starlight Ballet》《Trade Wind》《New York-Review》将海滨微风升级为流光溢彩的八十年代中期都会布吉。",
+      "market_note": "1985 年 10 月 25 日由 MOON Records 发行（MOON-28029），2019 年由 Vivid Sound 推出附 8 首加曲的 SHM-CD 重制版（RATCD-4413），2022 年“唱片之日”限量复刻黑胶。",
+      "source": "https://music.apple.com/us/album/lovers-logic-remastered/1478429275",
+      "revival": "unknown"
+    },
+    {
+      "id": "drops-sudo",
+      "kind": "album",
+      "zh": "DROPS",
+      "ja": "DROPS",
+      "en": "Drops",
+      "aliases": [
+        "ドロップス",
+        "真夜中の主人公",
+        "日曜日の御趣味は？",
+        "雨の中の噴水",
+        "心の背景",
+        "LITTLE SHORT ON LOVE",
+        "须藤薰"
+      ],
+      "year": 1983,
+      "branch": "都会与律动",
+      "x": -8,
+      "y": -30,
+      "confidence": "verified",
+      "commercial": "medium",
+      "revival_basis": "reissue",
+      "musicology_note": "须藤薰 1983 年 11 月发表的第五张个人专辑，由松任谷正隆制作并编曲前八曲、林哲司包办最后两曲作编，汇聚杉真理、来生孝夫、泷泽洋一供曲与林立夫、青山纯、伊藤广规、松原正树、今刚演奏，《真夜中の主人公》《日曜日の御趣味は？》《雨の中の噴水》尽显成熟醇美的八十年代都会情调。",
+      "market_note": "1983 年 11 月 21 日由 CBS/Sony 发行（28AH-1581），日本 Oricon 专辑榜最高第 49 位，收录于《Light Mellow 和モノ 669》与《Japanese City Pop》导览并多次再版 CD。",
+      "source": "https://music.apple.com/us/album/drops/1536717198",
+      "revival": "unknown"
+    },
+    {
+      "id": "never-ending-summer",
+      "kind": "album",
+      "zh": "NEVER ENDING SUMMER",
+      "ja": "NEVER ENDING SUMMER",
+      "en": "Never Ending Summer",
+      "aliases": [
+        "ネバー・エンディング・サマー",
+        "ネヴァー・エンディング・サマー",
+        "Misty Night Cruising",
+        "Riverside Hotel",
+        "Never Ending Summer I"
+      ],
+      "year": 1984,
+      "branch": "海岸与度假",
+      "x": -41,
+      "y": 67,
+      "confidence": "verified",
+      "commercial": "unknown",
+      "revival_basis": "unknown",
+      "musicology_note": "杉山清贵 & Omega Tribe 的第三张录音室专辑，1984 年 12 月 21 日由 VAP 发行。A 面以杉山清贵作曲的《Misty Night Cruising》开场，穿插林哲司作曲的单曲《Riverside Hotel》；B 面是林哲司作曲、秋元康作词的四段组曲，开篇主题在末段重现。",
+      "market_note": "VAP 于 2022 年 9 月 28 日推出 40 周年企划混音版，重新混音原版九曲，并加收《Never Ending Summer I Ballade Version》。",
+      "market_source": "https://www.vap.co.jp/sugiyamaomega_40th_anniversary/disc/never-ending-summer.html",
+      "source": "https://music.apple.com/jp/album/never-ending-summer/678067366",
+      "revival": "unknown"
+    },
+    {
+      "id": "crystal-night",
+      "kind": "album",
+      "zh": "Crystal Night",
+      "ja": "Crystal Night",
+      "en": "Crystal Night",
+      "aliases": [
+        "クリスタル・ナイト",
+        "クリスタルナイト",
+        "Counterlight",
+        "Super Chance",
+        "Ipanema Rain"
+      ],
+      "year": 1987,
+      "branch": "都会与律动",
+      "x": -49,
+      "y": -21,
+      "confidence": "verified",
+      "commercial": "high",
+      "revival_basis": "unknown",
+      "musicology_note": "1986 Omega Tribe 的第二张录音室专辑，1987 年 2 月 4 日由 VAP 发行。Carlos Toshiki 的明亮声线仍在，歌词从度假场景转向都市生活；船山基纪编曲的《Counterlight》和新川博编曲的《Super Chance》把舞曲节拍推到前景。",
+      "market_note": "日本年度唱片统计回顾将本作列为 1987 年专辑销量第 20 位，合计 CD、LP 与磁带。VAP 于 2023 年 11 月 22 日推出《Crystal Night +5》重制版。",
+      "commercial_source": "https://wagamamakorin.client.jp/87-03.html",
+      "market_source": "https://store.vap.co.jp/syousai.asp?item=VPCC-86464",
+      "source": "https://www.vap.co.jp/topics/articles/gkvdcch20fvh1ont.html",
+      "revival": "unknown"
+    },
+    {
+      "id": "beyond-sugiyama",
+      "kind": "album",
+      "zh": "beyond...",
+      "ja": "beyond...",
+      "en": "beyond...",
+      "aliases": [
+        "beyond…",
+        "ビヨンド",
+        "さよならのオーシャン",
+        "ocean",
+        "one more night",
+        "illusionを消した夜"
+      ],
+      "year": 1986,
+      "branch": "海岸与度假",
+      "x": -37,
+      "y": 64,
+      "confidence": "verified",
+      "commercial": "unknown",
+      "revival_basis": "unknown",
+      "musicology_note": "杉山清贵于 1986 年 7 月 2 日发行的个人首张专辑，由他本人制作。开场曲《ocean》是出道单曲《さよならのオーシャン》的专辑版本；松下诚编曲的《illusionを消した夜》和《long time ago》则把这张海滨 AOR 唱片带入夜色。",
+      "market_note": "VAP 于 2022 年 6 月 29 日推出 35 周年重制版，同时收录《ocean》的 LP 版和 CD 版。",
+      "market_source": "https://store.vap.co.jp/syousai.asp?item=VPCC-86399",
+      "source": "https://www.kiokunokiroku.jp/artist/000263/archive/004040",
+      "revival": "unknown"
+    },
+    {
+      "id": "kona-weather",
+      "kind": "album",
+      "zh": "kona weather",
+      "ja": "kona weather",
+      "en": "kona weather",
+      "aliases": [
+        "コナ・ウェザー",
+        "KONA WIND",
+        "ダブル・レインボウ",
+        "DOUBLE RAINBOW",
+        "HEARTBREAK CITY"
+      ],
+      "year": 1987,
+      "branch": "海岸与度假",
+      "x": -46,
+      "y": 78,
+      "confidence": "verified",
+      "commercial": "high",
+      "revival_basis": "unknown",
+      "musicology_note": "杉山清贵第三张个人录音室专辑，1987 年 12 月 19 日发行，原版黑胶九首均由他作曲。《KONA WIND》用舒展的和声开场，芳野藤丸编曲的《DOUBLE RAINBOW》和松下诚编曲的《HEARTBREAK CITY》则带出更鲜明的吉他律动。",
+      "market_note": "Oricon 记录本作最高第 2 位、在榜 18 周。VAP 于 2022 年 6 月 29 日推出 35 周年重制版。",
+      "commercial_source": "https://www.oricon.co.jp/prof/224480/rank/album/",
+      "market_source": "https://store.vap.co.jp/syousai.asp?item=VPCC-86401",
+      "source": "https://sugiyamakiyotaka.jp/release-archives/#outline_1__56",
+      "revival": "unknown"
     }
   ],
   "edges": [
@@ -15353,7 +16486,7 @@
       "weight": 1,
       "confidence": "verified",
       "musicology_note": "《realtime to paradise》主艺人",
-      "source": "https://musicbrainz.org/release-group/e07402ee-1c39-434b-9fff-47243dcfa3a7"
+      "source": "https://store.vap.co.jp/syousai.asp?item=VPCC-86400"
     },
     {
       "from": "jadoes",
@@ -17126,6 +18259,366 @@
       "source": "https://musicbrainz.org/release-group/3147b97f-2948-49b6-92d5-229f56217031"
     },
     {
+      "from": "lamp",
+      "to": "komorebi-dori-nite",
+      "role": "artist",
+      "year": 2005,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://musicbrainz.org/release-group/b2fb2ace-7665-495c-9abf-e4bdec8855a5"
+    },
+    {
+      "from": "takahashi",
+      "to": "saravah",
+      "role": "artist",
+      "year": 1978,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://musicbrainz.org/release-group/c7b7d203-30b0-355e-851d-686fec0b0991"
+    },
+    {
+      "from": "ayumi-ishida",
+      "to": "our-connection",
+      "role": "artist",
+      "year": 1977,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://musicbrainz.org/release-group/d55b121a-16a1-4207-b6a5-48ede2fe3065"
+    },
+    {
+      "from": "tin-pan-alley",
+      "to": "our-connection",
+      "role": "artist",
+      "year": 1977,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://musicbrainz.org/release-group/d55b121a-16a1-4207-b6a5-48ede2fe3065"
+    },
+    {
+      "from": "junko-ohashi",
+      "to": "tea-for-tears",
+      "role": "artist",
+      "year": 1981,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://musicbrainz.org/release-group/becd68a5-c39d-4255-b366-320ba1ed21f7"
+    },
+    {
+      "from": "yoshitaka-minami",
+      "to": "matenro-no-heroine",
+      "role": "artist",
+      "year": 1973,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://musicbrainz.org/release-group/93b51803-869e-4fa8-8696-1f211c933ff6"
+    },
+    {
+      "from": "kazuhiko-kato",
+      "to": "gardenia",
+      "role": "artist",
+      "year": 1978,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://music.apple.com/jp/album/%E3%82%AC%E3%83%BC%E3%83%87%E3%82%A3%E3%83%8B%E3%82%A2/720317917"
+    },
+    {
+      "from": "seiko-matsuda",
+      "to": "canary",
+      "role": "artist",
+      "year": 1983,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://musicbrainz.org/release-group/932e0ea7-3aa0-4808-bacd-e92a827d6e7d"
+    },
+    {
+      "from": "izumi-kobayashi",
+      "to": "sea-flight",
+      "role": "artist",
+      "year": 1978,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://music.apple.com/jp/album/sea-flight-5/1594120999"
+    },
+    {
+      "from": "rie-nakahara",
+      "to": "killing-me",
+      "role": "artist",
+      "year": 1978,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://musicbrainz.org/release-group/0775eacd-3369-4d43-bca9-caa83eaff83c"
+    },
+    {
+      "from": "haruko-kuwana",
+      "to": "million-stars",
+      "role": "artist",
+      "year": 1978,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://music.apple.com/jp/album/million-stars/381037358"
+    },
+    {
+      "from": "hiromi-iwasaki",
+      "to": "wish-iwasaki",
+      "role": "artist",
+      "year": 1980,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://musicbrainz.org/release-group/69c3f22e-2cda-4f20-80a6-0a03a713afbc"
+    },
+    {
+      "from": "takao-kisugi",
+      "to": "sparkle-kisugi",
+      "role": "artist",
+      "year": 1981,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://musicbrainz.org/release-group/9327ecfa-80b6-4474-a559-079a92125fb0"
+    },
+    {
+      "from": "kengo-kurozumi",
+      "to": "again-kurozumi",
+      "role": "artist",
+      "year": 1982,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://musicbrainz.org/release-group/50198b85-9cec-4a32-823b-82660721fa2c"
+    },
+    {
+      "from": "kenji-ozawa",
+      "to": "life-ozawa",
+      "role": "artist",
+      "year": 1994,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://musicbrainz.org/release-group/b5ee4d46-1ebd-449e-ae21-139cf61e96b6"
+    },
+    {
+      "from": "masayuki-suzuki",
+      "to": "radio-days-suzuki",
+      "role": "artist",
+      "year": 1988,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://www.kiokunokiroku.jp/artist/000067"
+    },
+    {
+      "from": "nobuyuki-shimizu",
+      "to": "corner-top",
+      "role": "artist",
+      "year": 1980,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://music.apple.com/us/album/corner-top/1746492858"
+    },
+    {
+      "from": "akira-inoue",
+      "to": "yogensha-no-yume",
+      "role": "artist",
+      "year": 1982,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://www.universal-music.co.jp/inoue-akira/products/upcy-7340/"
+    },
+    {
+      "from": "kaoru-sudo",
+      "to": "planetarium-sudo",
+      "role": "artist",
+      "year": 1983,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://www.kiokunokiroku.jp/artist/000267"
+    },
+    {
+      "from": "hideki-saijo",
+      "to": "twilight-made",
+      "role": "artist",
+      "year": 1985,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://www.110107.com/s/oto/page/hideki_50th"
+    },
+    {
+      "from": "sumiko-yamagata",
+      "to": "emerald-shower",
+      "role": "artist",
+      "year": 1978,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://columbia.jp/artist-info/yamagatasumiko/discography/COCP-40587.html"
+    },
+    {
+      "from": "junko-hirotani",
+      "to": "blendy-hirotani",
+      "role": "artist",
+      "year": 1980,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://record.ponycanyon.co.jp/product/572"
+    },
+    {
+      "from": "yasuhiro-abe",
+      "to": "frame-of-mind",
+      "role": "artist",
+      "year": 1985,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://www.universal-music.co.jp/abe-yasuhiro/products/upcy-9897/"
+    },
+    {
+      "from": "masaki-matsubara",
+      "to": "painted-woman",
+      "role": "artist",
+      "year": 1983,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://music.apple.com/us/album/painted-woman/294774467"
+    },
+    {
+      "from": "tsuyoshi-kon",
+      "to": "studio-cat",
+      "role": "artist",
+      "year": 1980,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://music.apple.com/us/album/studio-cat-tsuyoshi-kon/784375642"
+    },
+    {
+      "from": "hiroko-yakushimaru",
+      "to": "kokinshu",
+      "role": "artist",
+      "year": 1984,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://www.universal-music.co.jp/yakushimaru-hiroko/products/upjy-9195/"
+    },
+    {
+      "from": "sentimental-city-romance",
+      "to": "sentimental-city-romance-debut",
+      "role": "artist",
+      "year": 1975,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://www.sentimental-city-romance.com/discography/%E3%82%BB%E3%83%B3%E3%83%81%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%BB%E3%82%B7%E3%83%86%E3%82%A3%E3%83%BB%E3%83%AD%E3%83%9E%E3%83%B3%E3%82%B9"
+    },
+    {
+      "from": "off-course",
+      "to": "over-off-course",
+      "role": "artist",
+      "year": 1981,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://sp.universal-music.co.jp/offcourse/disco/album/toct-95044"
+    },
+    {
+      "from": "off-course",
+      "to": "i-love-you-off-course",
+      "role": "artist",
+      "year": 1982,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://music.apple.com/us/album/i-love-you/720530324"
+    },
+    {
+      "from": "piper",
+      "to": "im-not-in-love-piper",
+      "role": "artist",
+      "year": 1981,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://musicbrainz.org/release-group/261b885e-2c35-4110-9803-38b867e642cf"
+    },
+    {
+      "from": "piper",
+      "to": "lovers-logic-piper",
+      "role": "artist",
+      "year": 1985,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://music.apple.com/us/album/lovers-logic-remastered/1478429275"
+    },
+    {
+      "from": "kaoru-sudo",
+      "to": "drops-sudo",
+      "role": "artist",
+      "year": 1983,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://music.apple.com/us/album/drops/1536717198"
+    },
+    {
+      "from": "omega-tribe",
+      "to": "never-ending-summer",
+      "role": "artist",
+      "year": 1984,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://music.apple.com/jp/album/never-ending-summer/678067366"
+    },
+    {
+      "from": "omega-1986",
+      "to": "crystal-night",
+      "role": "artist",
+      "year": 1987,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://www.vap.co.jp/topics/articles/gkvdcch20fvh1ont.html"
+    },
+    {
+      "from": "sugiyama",
+      "to": "beyond-sugiyama",
+      "role": "artist",
+      "year": 1986,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://www.kiokunokiroku.jp/artist/000263/archive/004040"
+    },
+    {
+      "from": "sugiyama",
+      "to": "kona-weather",
+      "role": "artist",
+      "year": 1987,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://sugiyamakiyotaka.jp/release-archives/#outline_1__56"
+    },
+    {
       "from": "hosono",
       "to": "horo-kosaka",
       "role": "production",
@@ -17384,6 +18877,1066 @@
       "confidence": "verified",
       "musicology_note": "铃木茂作为 Tin Pan Alley 吉他手参与创作演奏。",
       "source": "https://musicbrainz.org/release-group/289b5ccd-141b-487a-b7e9-f1b72151684f"
+    },
+    {
+      "from": "sakamoto",
+      "to": "saravah",
+      "role": "production",
+      "year": 1978,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "坂本龙一与高桥幸宏共同制作，负责全部管弦、键盘编曲并创作《Elastic Dummy》。",
+      "source": "https://musicbrainz.org/release-group/c7b7d203-30b0-355e-851d-686fec0b0991"
+    },
+    {
+      "from": "hosono",
+      "to": "saravah",
+      "role": "bass",
+      "year": 1978,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "细野晴臣担任全碟电贝斯演奏，YMO 三人组于本碟与《はらいそ》同期合体成型。",
+      "source": "https://musicbrainz.org/release-group/c7b7d203-30b0-355e-851d-686fec0b0991"
+    },
+    {
+      "from": "suzuki",
+      "to": "saravah",
+      "role": "guitar",
+      "year": 1978,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "铃木茂担任《Volare》《C’est Si Bon》《La Rosa》等曲电吉他。",
+      "source": "https://musicbrainz.org/release-group/c7b7d203-30b0-355e-851d-686fec0b0991"
+    },
+    {
+      "from": "takanaka",
+      "to": "saravah",
+      "role": "guitar",
+      "year": 1978,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "高中正义参与《Present》电吉他演奏。",
+      "source": "https://musicbrainz.org/release-group/c7b7d203-30b0-355e-851d-686fec0b0991"
+    },
+    {
+      "from": "kazuhiko-kato",
+      "to": "saravah",
+      "role": "composition",
+      "year": 1978,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "加藤和彦谱写《La Rosa》并担任多首木吉他演奏。",
+      "source": "https://musicbrainz.org/release-group/c7b7d203-30b0-355e-851d-686fec0b0991"
+    },
+    {
+      "from": "kenji-omura",
+      "to": "saravah",
+      "role": "guitar",
+      "year": 1978,
+      "weight": 0.75,
+      "confidence": "verified",
+      "musicology_note": "大村宪司担任《La Rosa》电吉他演奏。",
+      "source": "https://musicbrainz.org/release-group/c7b7d203-30b0-355e-851d-686fec0b0991"
+    },
+    {
+      "from": "hosono",
+      "to": "our-connection",
+      "role": "composition",
+      "year": 1977,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "细野晴臣作曲并编曲半数曲目（含开场名曲《私自身》），并担纲全碟贝斯演奏。",
+      "source": "https://musicbrainz.org/release-group/d55b121a-16a1-4207-b6a5-48ede2fe3065"
+    },
+    {
+      "from": "suzuki",
+      "to": "our-connection",
+      "role": "guitar",
+      "year": 1977,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "铃木茂作为 Tin Pan Alley 成员担任全碟电吉他演奏。",
+      "source": "https://musicbrainz.org/release-group/d55b121a-16a1-4207-b6a5-48ede2fe3065"
+    },
+    {
+      "from": "tatsuo-hayashi",
+      "to": "our-connection",
+      "role": "drums",
+      "year": 1977,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "林立夫作为 Tin Pan Alley 成员担任全碟鼓手。",
+      "source": "https://musicbrainz.org/release-group/d55b121a-16a1-4207-b6a5-48ede2fe3065"
+    },
+    {
+      "from": "hiroshi-sato",
+      "to": "our-connection",
+      "role": "arrangement",
+      "year": 1977,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "佐藤博作为客座键盘手参与录音班底。",
+      "source": "https://musicbrainz.org/release-group/d55b121a-16a1-4207-b6a5-48ede2fe3065"
+    },
+    {
+      "from": "yasuhiro-abe",
+      "to": "tea-for-tears",
+      "role": "composition",
+      "year": 1981,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "安部恭弘为《Tea For Tears》贡献作曲。",
+      "source": "https://musicbrainz.org/release-group/becd68a5-c39d-4255-b366-320ba1ed21f7"
+    },
+    {
+      "from": "matsumoto",
+      "to": "matenro-no-heroine",
+      "role": "production",
+      "year": 1973,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "松本隆在 Happy End 解散后出任本碟制作人并包办几乎全部词作与概念构思。",
+      "source": "https://musicbrainz.org/release-group/93b51803-869e-4fa8-8696-1f211c933ff6"
+    },
+    {
+      "from": "matsumoto",
+      "to": "matenro-no-heroine",
+      "role": "lyrics",
+      "year": 1973,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "松本隆执笔《おいらぎゃんぐだぞ》《摩天楼のヒロイン》等全碟十首歌词。",
+      "source": "https://musicbrainz.org/release-group/93b51803-869e-4fa8-8696-1f211c933ff6"
+    },
+    {
+      "from": "hosono",
+      "to": "matenro-no-heroine",
+      "role": "bass",
+      "year": 1973,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "细野晴臣参与专辑贝斯演奏。",
+      "source": "https://musicbrainz.org/release-group/93b51803-869e-4fa8-8696-1f211c933ff6"
+    },
+    {
+      "from": "suzuki",
+      "to": "matenro-no-heroine",
+      "role": "guitar",
+      "year": 1973,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "铃木茂参与专辑电吉他演奏。",
+      "source": "https://musicbrainz.org/release-group/93b51803-869e-4fa8-8696-1f211c933ff6"
+    },
+    {
+      "from": "tatsuo-hayashi",
+      "to": "matenro-no-heroine",
+      "role": "drums",
+      "year": 1973,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "林立夫担任专辑鼓手。",
+      "source": "https://musicbrainz.org/release-group/93b51803-869e-4fa8-8696-1f211c933ff6"
+    },
+    {
+      "from": "sakamoto",
+      "to": "gardenia",
+      "role": "arrangement",
+      "year": 1978,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "坂本龙一担纲全碟弦乐、管乐编曲及键盘演奏，成为其与加藤和彦长期合作的起点。",
+      "source": "https://music.apple.com/jp/album/%E3%82%AC%E3%83%BC%E3%83%87%E3%82%A3%E3%83%8B%E3%82%A2/720317917"
+    },
+    {
+      "from": "takahashi",
+      "to": "gardenia",
+      "role": "drums",
+      "year": 1978,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "高桥幸宏担任鼓手并引荐坂本龙一加入制作团队。",
+      "source": "https://music.apple.com/jp/album/%E3%82%AC%E3%83%BC%E3%83%87%E3%82%A3%E3%83%8B%E3%82%A2/720317917"
+    },
+    {
+      "from": "suzuki",
+      "to": "gardenia",
+      "role": "guitar",
+      "year": 1978,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "铃木茂参与吉他演奏。",
+      "source": "https://music.apple.com/jp/album/%E3%82%AC%E3%83%BC%E3%83%87%E3%82%A3%E3%83%8B%E3%82%A2/720317917"
+    },
+    {
+      "from": "matsumoto",
+      "to": "canary",
+      "role": "lyrics",
+      "year": 1983,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "松本隆包办全碟十首歌词。",
+      "source": "https://musicbrainz.org/release-group/932e0ea7-3aa0-4808-bacd-e92a827d6e7d"
+    },
+    {
+      "from": "masaaki-omura",
+      "to": "canary",
+      "role": "arrangement",
+      "year": 1983,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "大村雅朗编曲《Canary》《Wing》等五首并作曲开场曲。",
+      "source": "https://musicbrainz.org/release-group/932e0ea7-3aa0-4808-bacd-e92a827d6e7d"
+    },
+    {
+      "from": "akira-inoue",
+      "to": "canary",
+      "role": "arrangement",
+      "year": 1983,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "井上鉴编曲《Private School》《LET’S BOYHUNT》并作编《Misty》。",
+      "source": "https://musicbrainz.org/release-group/932e0ea7-3aa0-4808-bacd-e92a827d6e7d"
+    },
+    {
+      "from": "hayashi",
+      "to": "canary",
+      "role": "composition",
+      "year": 1983,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "林哲司为《Private School》《LET’S BOYHUNT》谱曲。",
+      "source": "https://musicbrainz.org/release-group/932e0ea7-3aa0-4808-bacd-e92a827d6e7d"
+    },
+    {
+      "from": "arai-yumi",
+      "to": "canary",
+      "role": "composition",
+      "year": 1983,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "松任谷由实以吴田轻穗笔名谱写《瞳はダイアモンド》《蒼いフォトグラフ》。",
+      "source": "https://musicbrainz.org/release-group/932e0ea7-3aa0-4808-bacd-e92a827d6e7d"
+    },
+    {
+      "from": "matsutoya",
+      "to": "canary",
+      "role": "arrangement",
+      "year": 1983,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "松任谷正隆编曲《瞳はダイアモンド》《蒼いフォトグラフ》。",
+      "source": "https://musicbrainz.org/release-group/932e0ea7-3aa0-4808-bacd-e92a827d6e7d"
+    },
+    {
+      "from": "takao-kisugi",
+      "to": "canary",
+      "role": "composition",
+      "year": 1983,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "来生孝夫谱写《Wing》《Party’s Queen》《Silvery Moonlight》三首曲目。",
+      "source": "https://musicbrainz.org/release-group/932e0ea7-3aa0-4808-bacd-e92a827d6e7d"
+    },
+    {
+      "from": "masaki-matsubara",
+      "to": "canary",
+      "role": "guitar",
+      "year": 1983,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "松原正树担任电吉他演奏。",
+      "source": "https://musicbrainz.org/release-group/932e0ea7-3aa0-4808-bacd-e92a827d6e7d"
+    },
+    {
+      "from": "tsuyoshi-kon",
+      "to": "canary",
+      "role": "guitar",
+      "year": 1983,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "今刚担任《Private School》等曲电吉他演奏。",
+      "source": "https://musicbrainz.org/release-group/932e0ea7-3aa0-4808-bacd-e92a827d6e7d"
+    },
+    {
+      "from": "tatsuro",
+      "to": "killing-me",
+      "role": "composition",
+      "year": 1978,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "山下达郎为 A 面《個室》《ドリーミング・ラブ》作曲并编曲。",
+      "source": "https://musicbrainz.org/release-group/0775eacd-3369-4d43-bca9-caa83eaff83c"
+    },
+    {
+      "from": "yoshida-minako",
+      "to": "killing-me",
+      "role": "lyrics",
+      "year": 1978,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "吉田美奈子为《個室》《ドリーミング・ラブ》填词。",
+      "source": "https://musicbrainz.org/release-group/0775eacd-3369-4d43-bca9-caa83eaff83c"
+    },
+    {
+      "from": "sakamoto",
+      "to": "killing-me",
+      "role": "arrangement",
+      "year": 1978,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "坂本龙一参与《溶けよ夢》编曲及录音室键盘演奏。",
+      "source": "https://musicbrainz.org/release-group/0775eacd-3369-4d43-bca9-caa83eaff83c"
+    },
+    {
+      "from": "izumi-kobayashi",
+      "to": "killing-me",
+      "role": "composition",
+      "year": 1978,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "小林泉美为 A 面曲目《By Myself（わたし…）》作曲并编曲。",
+      "source": "https://musicbrainz.org/release-group/0775eacd-3369-4d43-bca9-caa83eaff83c"
+    },
+    {
+      "from": "matsumoto",
+      "to": "killing-me",
+      "role": "lyrics",
+      "year": 1978,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "松本隆包办 B 面《東京ららばい》《ディスコ・レディー》等五首歌词。",
+      "source": "https://musicbrainz.org/release-group/0775eacd-3369-4d43-bca9-caa83eaff83c"
+    },
+    {
+      "from": "suzuki",
+      "to": "killing-me",
+      "role": "arrangement",
+      "year": 1978,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "铃木茂参与《マギーへの手紙》节奏编曲。",
+      "source": "https://musicbrainz.org/release-group/0775eacd-3369-4d43-bca9-caa83eaff83c"
+    },
+    {
+      "from": "matsutoya",
+      "to": "sparkle-kisugi",
+      "role": "arrangement",
+      "year": 1981,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "松任谷正隆担纲《Goodbye Day》《Sparking head》等主力曲目编曲。",
+      "source": "https://musicbrainz.org/release-group/9327ecfa-80b6-4474-a559-079a92125fb0"
+    },
+    {
+      "from": "suzuki",
+      "to": "sparkle-kisugi",
+      "role": "guitar",
+      "year": 1981,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "铃木茂参与专辑吉他演奏。",
+      "source": "https://musicbrainz.org/release-group/9327ecfa-80b6-4474-a559-079a92125fb0"
+    },
+    {
+      "from": "tatsuo-hayashi",
+      "to": "sparkle-kisugi",
+      "role": "drums",
+      "year": 1981,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "林立夫参与专辑鼓组演奏。",
+      "source": "https://musicbrainz.org/release-group/9327ecfa-80b6-4474-a559-079a92125fb0"
+    },
+    {
+      "from": "masamichi-sugi",
+      "to": "sparkle-kisugi",
+      "role": "arrangement",
+      "year": 1981,
+      "weight": 0.75,
+      "confidence": "verified",
+      "musicology_note": "杉真理参与《たそがれの苺》《窓辺の女》和声编曲。",
+      "source": "https://musicbrainz.org/release-group/9327ecfa-80b6-4474-a559-079a92125fb0"
+    },
+    {
+      "from": "masaki-matsubara",
+      "to": "again-kurozumi",
+      "role": "production",
+      "year": 1982,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "松原正树与黑住宪五共同制作，并包办编曲与吉他演奏。",
+      "source": "https://musicbrainz.org/release-group/50198b85-9cec-4a32-823b-82660721fa2c"
+    },
+    {
+      "from": "tatsuo-hayashi",
+      "to": "again-kurozumi",
+      "role": "drums",
+      "year": 1982,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "林立夫担任专辑鼓手。",
+      "source": "https://musicbrainz.org/release-group/50198b85-9cec-4a32-823b-82660721fa2c"
+    },
+    {
+      "from": "aoyama",
+      "to": "again-kurozumi",
+      "role": "drums",
+      "year": 1982,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "青山纯参与专辑鼓组演奏。",
+      "source": "https://musicbrainz.org/release-group/50198b85-9cec-4a32-823b-82660721fa2c"
+    },
+    {
+      "from": "kenji-ozawa",
+      "to": "flippers-guitar",
+      "role": "member",
+      "year": 1989,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "小泽健二与小山田圭吾共同组建涩谷系标志性二人组 Flipper’s Guitar。",
+      "source": "https://musicbrainz.org/release-group/b5ee4d46-1ebd-449e-ae21-139cf61e96b6"
+    },
+    {
+      "from": "tatsuro",
+      "to": "radio-days-suzuki",
+      "role": "production",
+      "year": 1988,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "山下达郎制作并作编《Guilty》《Misty Mauve》《おやすみロージー》三首核心曲目。",
+      "source": "https://www.kiokunokiroku.jp/artist/000067"
+    },
+    {
+      "from": "takeuchi",
+      "to": "radio-days-suzuki",
+      "role": "lyrics",
+      "year": 1988,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "竹内玛莉亚为《Guilty》《Misty Mauve》两首代表作填词。",
+      "source": "https://www.kiokunokiroku.jp/artist/000067"
+    },
+    {
+      "from": "hiroshi-sato",
+      "to": "radio-days-suzuki",
+      "role": "arrangement",
+      "year": 1988,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "佐藤博赴洛杉矶制作并编曲《For Your Love》《Tandem Run》《微笑みを待ちながら》等半张专辑。",
+      "source": "https://www.kiokunokiroku.jp/artist/000067"
+    },
+    {
+      "from": "yasuhiro-abe",
+      "to": "radio-days-suzuki",
+      "role": "composition",
+      "year": 1988,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "安部恭弘为《微笑みを待ちながら》谱曲。",
+      "source": "https://www.kiokunokiroku.jp/artist/000067"
+    },
+    {
+      "from": "shuichi-murakami",
+      "to": "corner-top",
+      "role": "drums",
+      "year": 1980,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "村上“Ponta”秀一参与《Corner Top》鼓组演奏。",
+      "source": "https://music.apple.com/us/album/corner-top/1746492858"
+    },
+    {
+      "from": "kenji-omura",
+      "to": "corner-top",
+      "role": "guitar",
+      "year": 1980,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "大村宪司参与专辑电吉他演奏。",
+      "source": "https://music.apple.com/us/album/corner-top/1746492858"
+    },
+    {
+      "from": "sakurai",
+      "to": "corner-top",
+      "role": "bass",
+      "year": 1980,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "樱井哲夫参与专辑电贝斯演奏。",
+      "source": "https://music.apple.com/us/album/corner-top/1746492858"
+    },
+    {
+      "from": "ginji",
+      "to": "corner-top",
+      "role": "composition",
+      "year": 1980,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "专辑收录翻唱伊藤银次作曲（并与山下达郎共同作词）的《こぬか雨》。",
+      "source": "https://music.apple.com/us/album/corner-top/1746492858"
+    },
+    {
+      "from": "tatsuro",
+      "to": "corner-top",
+      "role": "lyrics",
+      "year": 1980,
+      "weight": 0.75,
+      "confidence": "verified",
+      "musicology_note": "与伊藤银次共同为专辑收录曲《こぬか雨》填词。",
+      "source": "https://music.apple.com/us/album/corner-top/1746492858"
+    },
+    {
+      "from": "nobuyuki-shimizu",
+      "to": "epo-down-town",
+      "role": "arrangement",
+      "year": 1980,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "清水信之与林哲司共同编曲主打单曲《DOWN TOWN》并参与多曲铜管与弦乐编配。",
+      "source": "https://music.apple.com/us/album/corner-top/1746492858"
+    },
+    {
+      "from": "nobuyuki-shimizu",
+      "to": "epo-goodies",
+      "role": "arrangement",
+      "year": 1980,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "清水信之编曲 B 面《PARK Ave. 1981》《ドライブ・ソング》等曲。",
+      "source": "https://music.apple.com/us/album/corner-top/1746492858"
+    },
+    {
+      "from": "nobuyuki-shimizu",
+      "to": "miss-m",
+      "role": "arrangement",
+      "year": 1980,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "清水信之参与竹内玛莉亚《Miss M》日本录音乐段编曲。",
+      "source": "https://music.apple.com/us/album/corner-top/1746492858"
+    },
+    {
+      "from": "nobuyuki-shimizu",
+      "to": "hold-me-tight",
+      "role": "arrangement",
+      "year": 1983,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "清水信之包办安部恭弘首专《Hold Me Tight》全部十首曲目编曲。",
+      "source": "https://www.universal-music.co.jp/abe-yasuhiro/products/upcy-9897/"
+    },
+    {
+      "from": "nobuyuki-shimizu",
+      "to": "copine-onuki",
+      "role": "arrangement",
+      "year": 1985,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "清水信之参与大贯妙子《Copine》编曲工作。",
+      "source": "https://music.apple.com/jp/album/%E3%82%B3%E3%83%91%E3%83%B3/1436734571"
+    },
+    {
+      "from": "tsuyoshi-kon",
+      "to": "yogensha-no-yume",
+      "role": "guitar",
+      "year": 1982,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "今刚作为 PARACHUTE 盟友担任专辑主力电吉他独奏与伴奏。",
+      "source": "https://www.universal-music.co.jp/inoue-akira/products/upcy-7340/"
+    },
+    {
+      "from": "masaki-matsubara",
+      "to": "yogensha-no-yume",
+      "role": "guitar",
+      "year": 1982,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "松原正树参与专辑电吉他演奏。",
+      "source": "https://www.universal-music.co.jp/inoue-akira/products/upcy-7340/"
+    },
+    {
+      "from": "noro",
+      "to": "yogensha-no-yume",
+      "role": "guitar",
+      "year": 1982,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "Casiopea 吉他手野吕一生受邀参与电吉他演奏。",
+      "source": "https://www.universal-music.co.jp/inoue-akira/products/upcy-7340/"
+    },
+    {
+      "from": "suzuki",
+      "to": "yogensha-no-yume",
+      "role": "guitar",
+      "year": 1982,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "铃木茂参与《Double-Crossing》等曲电吉他演奏。",
+      "source": "https://www.universal-music.co.jp/inoue-akira/products/upcy-7340/"
+    },
+    {
+      "from": "tatsuo-hayashi",
+      "to": "yogensha-no-yume",
+      "role": "drums",
+      "year": 1982,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "林立夫与山木秀夫分担全碟鼓组演奏。",
+      "source": "https://www.universal-music.co.jp/inoue-akira/products/upcy-7340/"
+    },
+    {
+      "from": "masamichi-sugi",
+      "to": "planetarium-sudo",
+      "role": "composition",
+      "year": 1983,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "杉真理谱写全碟十一曲中的十首旋律并担纲和声编排。",
+      "source": "https://www.kiokunokiroku.jp/artist/000267"
+    },
+    {
+      "from": "matsutoya",
+      "to": "planetarium-sudo",
+      "role": "arrangement",
+      "year": 1983,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "松任谷正隆包办全碟十一首曲目的编曲。",
+      "source": "https://www.kiokunokiroku.jp/artist/000267"
+    },
+    {
+      "from": "kadomatsu",
+      "to": "twilight-made",
+      "role": "composition",
+      "year": 1985,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "角松敏生为《SWEET SURRENDER》《BEAT STREET》等四首主力曲目谱曲。",
+      "source": "https://www.110107.com/s/oto/page/hideki_50th"
+    },
+    {
+      "from": "kadomatsu",
+      "to": "twilight-made",
+      "role": "arrangement",
+      "year": 1985,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "角松敏生编曲并演奏多首核心都会放克曲目，主导西城秀树 AOR 转型方向。",
+      "source": "https://www.110107.com/s/oto/page/hideki_50th"
+    },
+    {
+      "from": "yoshida-minako",
+      "to": "twilight-made",
+      "role": "lyrics",
+      "year": 1985,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "吉田美奈子为《SWEET SURRENDER》《BEAT STREET》等曲填词并负责和声编排。",
+      "source": "https://www.110107.com/s/oto/page/hideki_50th"
+    },
+    {
+      "from": "fujimaru-yoshino",
+      "to": "twilight-made",
+      "role": "composition",
+      "year": 1985,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "芳野藤丸作曲并编曲《HALATION》等曲并携 AB’S 节奏组参与录制。",
+      "source": "https://www.110107.com/s/oto/page/hideki_50th"
+    },
+    {
+      "from": "takao-kisugi",
+      "to": "emerald-shower",
+      "role": "composition",
+      "year": 1978,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "来生孝夫谱写《にせドン・ファン》《今からひとり》两首曲目。",
+      "source": "https://columbia.jp/artist-info/yamagatasumiko/discography/COCP-40587.html"
+    },
+    {
+      "from": "tsuyoshi-kon",
+      "to": "blendy-hirotani",
+      "role": "guitar",
+      "year": 1980,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "今刚参与专辑电吉他演奏。",
+      "source": "https://record.ponycanyon.co.jp/product/572"
+    },
+    {
+      "from": "nobuyuki-shimizu",
+      "to": "frame-of-mind",
+      "role": "arrangement",
+      "year": 1985,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "清水信之担纲《KISS MARK》《CLOSE YOUR EYES》等主力单曲与专辑曲目编曲。",
+      "source": "https://www.universal-music.co.jp/abe-yasuhiro/products/upcy-9897/"
+    },
+    {
+      "from": "tatsuo-hayashi",
+      "to": "studio-cat",
+      "role": "production",
+      "year": 1980,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "林立夫远赴洛杉矶出任全碟制作人并参与打击乐演奏。",
+      "source": "https://music.apple.com/us/album/studio-cat-tsuyoshi-kon/784375642"
+    },
+    {
+      "from": "takeuchi",
+      "to": "kokinshu",
+      "role": "composition",
+      "year": 1984,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "竹内玛莉亚包办词曲创作开场名曲《元気を出して》与《トライアングル》。",
+      "source": "https://www.universal-music.co.jp/yakushimaru-hiroko/products/upjy-9195/"
+    },
+    {
+      "from": "onuki",
+      "to": "kokinshu",
+      "role": "composition",
+      "year": 1984,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "大贯妙子包办词曲创作《白い散歩道》《月のオペラ》。",
+      "source": "https://www.universal-music.co.jp/yakushimaru-hiroko/products/upjy-9195/"
+    },
+    {
+      "from": "yoshitaka-minami",
+      "to": "kokinshu",
+      "role": "composition",
+      "year": 1984,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "南佳孝谱写《つぶやきの音符》《眠りの坂道》。",
+      "source": "https://www.universal-music.co.jp/yakushimaru-hiroko/products/upjy-9195/"
+    },
+    {
+      "from": "akira-inoue",
+      "to": "kokinshu",
+      "role": "arrangement",
+      "year": 1984,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "井上鉴编曲《つぶやきの音符》《眠りの坂道》及特别盘《探偵物語》等曲，并自创两首专辑曲。",
+      "source": "https://www.universal-music.co.jp/yakushimaru-hiroko/products/upjy-9195/"
+    },
+    {
+      "from": "nobuyuki-shimizu",
+      "to": "kokinshu",
+      "role": "arrangement",
+      "year": 1984,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "清水信之编曲大贯妙子提供的《白い散歩道》《月のオペラ》。",
+      "source": "https://www.universal-music.co.jp/yakushimaru-hiroko/products/upjy-9195/"
+    },
+    {
+      "from": "ohtaki",
+      "to": "kokinshu",
+      "role": "composition",
+      "year": 1984,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "大泷咏一谱写初回特别盘收录的代表曲《探偵物語》《すこしだけやさしく》。",
+      "source": "https://www.universal-music.co.jp/yakushimaru-hiroko/products/upjy-9195/"
+    },
+    {
+      "from": "matsumoto",
+      "to": "kokinshu",
+      "role": "lyrics",
+      "year": 1984,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "松本隆执笔初回特别盘收录曲《探偵物語》《すこしだけやさしく》歌词。",
+      "source": "https://www.universal-music.co.jp/yakushimaru-hiroko/products/upjy-9195/"
+    },
+    {
+      "from": "takao-kisugi",
+      "to": "kokinshu",
+      "role": "composition",
+      "year": 1984,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "来生孝夫谱写初回特别盘收录的《セーラー服と機関銃》重编版。",
+      "source": "https://www.universal-music.co.jp/yakushimaru-hiroko/products/upjy-9195/"
+    },
+    {
+      "from": "hosono",
+      "to": "sentimental-city-romance-debut",
+      "role": "production",
+      "year": 1975,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "细野晴臣受邀担任首专顾问，因乐队编排已臻成熟而署名“Chief Audience / Sentimental Romantist”。",
+      "source": "https://www.sentimental-city-romance.com/discography/%E3%82%BB%E3%83%B3%E3%83%81%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%BB%E3%82%B7%E3%83%86%E3%82%A3%E3%83%BB%E3%83%AD%E3%83%9E%E3%83%B3%E3%82%B9"
+    },
+    {
+      "from": "akira-inoue",
+      "to": "im-not-in-love-piper",
+      "role": "arrangement",
+      "year": 1981,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "井上鉴担纲《I’m Not In Love》《Funny Face》等六首曲目编曲。",
+      "source": "https://musicbrainz.org/release-group/261b885e-2c35-4110-9803-38b867e642cf"
+    },
+    {
+      "from": "tsuyoshi-kon",
+      "to": "im-not-in-love-piper",
+      "role": "guitar",
+      "year": 1981,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "今刚携 PARACHUTE 班底成员参与首专录音室吉他演奏。",
+      "source": "https://musicbrainz.org/release-group/261b885e-2c35-4110-9803-38b867e642cf"
+    },
+    {
+      "from": "matsutoya",
+      "to": "drops-sudo",
+      "role": "production",
+      "year": 1983,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "松任谷正隆共同制作《DROPS》并担纲前八首主力编曲与键盘演奏。",
+      "source": "https://music.apple.com/us/album/drops/1536717198"
+    },
+    {
+      "from": "matsutoya",
+      "to": "drops-sudo",
+      "role": "arrangement",
+      "year": 1983,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "松任谷正隆编曲《真夜中の主人公》《日曜日の御趣味は？》《噂のふたり》等前八首曲目。",
+      "source": "https://music.apple.com/us/album/drops/1536717198"
+    },
+    {
+      "from": "hayashi",
+      "to": "drops-sudo",
+      "role": "composition",
+      "year": 1983,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "林哲司作曲并编曲 B 面收官两曲《LITTLE SHORT ON LOVE》《雨の中の噴水》。",
+      "source": "https://music.apple.com/us/album/drops/1536717198"
+    },
+    {
+      "from": "hayashi",
+      "to": "drops-sudo",
+      "role": "arrangement",
+      "year": 1983,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "林哲司编曲《LITTLE SHORT ON LOVE》《雨の中の噴水》。",
+      "source": "https://music.apple.com/us/album/drops/1536717198"
+    },
+    {
+      "from": "masamichi-sugi",
+      "to": "drops-sudo",
+      "role": "composition",
+      "year": 1983,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "杉真理谱写《クリスマスの扉》《日曜日の御趣味は？》《I’M SORRY》三曲。",
+      "source": "https://music.apple.com/us/album/drops/1536717198"
+    },
+    {
+      "from": "takao-kisugi",
+      "to": "drops-sudo",
+      "role": "composition",
+      "year": 1983,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "来生孝夫谱写都市中板抒情曲《幸せの場所》。",
+      "source": "https://music.apple.com/us/album/drops/1536717198"
+    },
+    {
+      "from": "tatsuo-hayashi",
+      "to": "drops-sudo",
+      "role": "drums",
+      "year": 1983,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "林立夫担任《噂のふたり》等曲鼓手。",
+      "source": "https://music.apple.com/us/album/drops/1536717198"
+    },
+    {
+      "from": "aoyama",
+      "to": "drops-sudo",
+      "role": "drums",
+      "year": 1983,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "青山纯参与《日曜日の御趣味は？》等曲鼓组演奏。",
+      "source": "https://music.apple.com/us/album/drops/1536717198"
+    },
+    {
+      "from": "ito-koki",
+      "to": "drops-sudo",
+      "role": "bass",
+      "year": 1983,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "伊藤广规参与专辑电贝斯演奏。",
+      "source": "https://music.apple.com/us/album/drops/1536717198"
+    },
+    {
+      "from": "masaki-matsubara",
+      "to": "drops-sudo",
+      "role": "guitar",
+      "year": 1983,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "松原正树担任《噂のふたり》等曲电吉他演奏。",
+      "source": "https://music.apple.com/us/album/drops/1536717198"
+    },
+    {
+      "from": "tsuyoshi-kon",
+      "to": "drops-sudo",
+      "role": "guitar",
+      "year": 1983,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "今刚参与专辑电吉他演奏。",
+      "source": "https://music.apple.com/us/album/drops/1536717198"
+    },
+    {
+      "from": "sugiyama",
+      "to": "never-ending-summer",
+      "role": "composition",
+      "year": 1984,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "杉山清贵为 A 面除《Riverside Hotel》外的四首曲目作曲，包括开场的《Misty Night Cruising》。",
+      "source": "https://www.vap.co.jp/sugiyamaomega_40th_anniversary/special/special01.html"
+    },
+    {
+      "from": "hayashi",
+      "to": "never-ending-summer",
+      "role": "composition",
+      "year": 1984,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "林哲司为 A 面单曲《Riverside Hotel》及 B 面四段组曲《Never Ending Summer》作曲。",
+      "source": "https://www.discogs.com/release/3692719"
+    },
+    {
+      "from": "hayashi",
+      "to": "never-ending-summer",
+      "role": "arrangement",
+      "year": 1984,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "林哲司编曲《Riverside Hotel》及 B 面组曲；组曲的铜管编配另由新田一郎负责。",
+      "source": "https://www.discogs.com/release/3692719"
+    },
+    {
+      "from": "makoto-matsushita",
+      "to": "never-ending-summer",
+      "role": "arrangement",
+      "year": 1984,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "松下诚为开场曲《Misty Night Cruising》编曲。",
+      "source": "https://www.discogs.com/release/3692719"
+    },
+    {
+      "from": "motoki-funayama",
+      "to": "crystal-night",
+      "role": "arrangement",
+      "year": 1987,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "船山基纪为开场曲《Counterlight》及《Phoenix》等曲编曲。",
+      "source": "https://store.vap.co.jp/syousai.asp?item=VPCC-86464"
+    },
+    {
+      "from": "sugiyama",
+      "to": "beyond-sugiyama",
+      "role": "production",
+      "year": 1986,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "杉山清贵制作自己的首张个人专辑。",
+      "source": "https://store.vap.co.jp/syousai.asp?item=VPCC-86399"
+    },
+    {
+      "from": "sugiyama",
+      "to": "beyond-sugiyama",
+      "role": "composition",
+      "year": 1986,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "杉山清贵谱写《ocean》《one more night》《illusionを消した夜》等曲。",
+      "source": "https://www.kiokunokiroku.jp/artist/000263/archive/004040"
+    },
+    {
+      "from": "makoto-matsushita",
+      "to": "beyond-sugiyama",
+      "role": "arrangement",
+      "year": 1986,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "松下诚编曲《illusionを消した夜》和《long time ago》。",
+      "source": "https://www.kiokunokiroku.jp/artist/000263/archive/004040"
+    },
+    {
+      "from": "sugiyama",
+      "to": "kona-weather",
+      "role": "production",
+      "year": 1987,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "原版 LP 署名杉山清贵担任制作人。",
+      "source": "https://www.discogs.com/release/8709253"
+    },
+    {
+      "from": "sugiyama",
+      "to": "kona-weather",
+      "role": "composition",
+      "year": 1987,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "杉山清贵谱写原版 LP 的九首曲目，包括《KONA WIND》，也是该曲三位编曲者之一。",
+      "source": "https://store.vap.co.jp/syousai.asp?item=VPCC-86401"
+    },
+    {
+      "from": "fujimaru-yoshino",
+      "to": "kona-weather",
+      "role": "arrangement",
+      "year": 1987,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "芳野藤丸编曲《DOUBLE RAINBOW》和《あの夜の向こうに》。",
+      "source": "https://store.vap.co.jp/syousai.asp?item=VPCC-86401"
+    },
+    {
+      "from": "makoto-matsushita",
+      "to": "kona-weather",
+      "role": "arrangement",
+      "year": 1987,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "松下诚编曲《PARK SIDE ROMANCE》《HEARTBREAK CITY》和《A PRIME DAYBREAK》。",
+      "source": "https://store.vap.co.jp/syousai.asp?item=VPCC-86401"
+    },
+    {
+      "from": "suzuki",
+      "to": "kona-weather",
+      "role": "arrangement",
+      "year": 1987,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "铃木茂编曲《サンセット・ラヴソング》和《I’LL BE THERE》。",
+      "source": "https://store.vap.co.jp/syousai.asp?item=VPCC-86401"
     }
   ],
   "editions": [
@@ -18593,6 +21146,1712 @@
       }
     }
   ],
+  "listenLinks": {
+    "14th-moon": {
+      "spotify": "https://open.spotify.com/album/28VkIuu7LxHzMtfxkx4URs",
+      "apple": "https://music.apple.com/jp/album/the-14th-moon-jyuyon-banme-no-tsuki/1436012327",
+      "discogs": "https://www.discogs.com/master/945184"
+    },
+    "246-3am": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kwRFNCQDaQ6G0mu3iy6yXriTigPqrmYos",
+      "discogs": "https://www.discogs.com/master/1564627"
+    },
+    "abs-debut": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kf3xUtR0cN628JOUGTa2XgBA0LOX2Vm8k",
+      "spotify": "https://open.spotify.com/album/2mBUdCns4l6z1bjpQKiYz5",
+      "apple": "https://music.apple.com/jp/album/41295850",
+      "discogs": "https://www.discogs.com/master/522203"
+    },
+    "adventures-square": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_ndl_iYvTW6G__EHofGGay_iDwkRH5IIA0",
+      "apple": "https://music.apple.com/jp/album/adventures/1538797579",
+      "discogs": "https://www.discogs.com/master/690169"
+    },
+    "after-5-clash": {
+      "spotify": "https://open.spotify.com/album/3RCfV1eKqmDdBaWUgMB5RI",
+      "discogs": "https://www.discogs.com/master/429089"
+    },
+    "again-kurozumi": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nY16DilgDJt6b9zhEEs-4Fwa3Oau1i82k",
+      "spotify": "https://open.spotify.com/album/7G8GMBwM3LSaGW40NiFeZJ",
+      "apple": "https://music.apple.com/us/album/again/1564854939",
+      "discogs": "https://www.discogs.com/master/1273525"
+    },
+    "angel-touch-cindy": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mvEVHekvM77Vah9A041vmJIZcNH3Qwv68",
+      "spotify": "https://open.spotify.com/album/1Cm55AdMDqdZv9dxiJmB5m",
+      "apple": "https://music.apple.com/jp/album/1537152874",
+      "discogs": "https://www.discogs.com/master/1487295"
+    },
+    "another-summer": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kHj7-3uucg2zT4BKSlDrzGktQyWBBCpSo",
+      "spotify": "https://open.spotify.com/album/4S1SiPKFWUod094PNPR0IR",
+      "apple": "https://music.apple.com/jp/album/another-summer/678077944",
+      "discogs": "https://www.discogs.com/master/1365799"
+    },
+    "aqua-city": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mYMKokuoQbZdZHXMA1aeMrRxPhIT67V-0",
+      "spotify": "https://open.spotify.com/album/2O9JwQYGJh2MsNVLabR3EM",
+      "apple": "https://music.apple.com/jp/album/aqua-city/678037007",
+      "discogs": "https://www.discogs.com/master/1216896"
+    },
+    "artisan": {
+      "discogs": "https://www.discogs.com/master/1303509"
+    },
+    "aventure": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mRgSV7okwrXm6X_D7PdTTRFmz8avWw8s4",
+      "spotify": "https://open.spotify.com/album/1d26tc3DbvjrYQhrlVvZN8",
+      "apple": "https://music.apple.com/jp/album/aventure-mastered-by-bernie-grundman/1597425655",
+      "discogs": "https://www.discogs.com/master/383497"
+    },
+    "awakening": {
+      "spotify": "https://open.spotify.com/album/0bBj6hYg0NLPJtiQlKXNRd",
+      "apple": "https://music.apple.com/jp/album/1536709287",
+      "discogs": "https://www.discogs.com/master/793346"
+    },
+    "axia-saito": {
+      "spotify": "https://open.spotify.com/album/4XdO9icpMYzT163GoG5D2N",
+      "apple": "https://music.apple.com/jp/album/324501211",
+      "discogs": "https://www.discogs.com/master/1031098"
+    },
+    "b2-unit": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nzeYwt-_x666oPQ16xUbm6k5tgHMVRccU",
+      "spotify": "https://open.spotify.com/album/4YR25C97afN2M0zeHVbelI",
+      "apple": "https://music.apple.com/us/album/1479414061",
+      "discogs": "https://www.discogs.com/master/20630"
+    },
+    "baby-blue-ginji": {
+      "apple": "https://music.apple.com/jp/album/baby-blue/1536976145",
+      "appleJpOnly": true
+    },
+    "back-mirror-hayashi": {
+      "discogs": "https://www.discogs.com/release/12869676"
+    },
+    "band-wagon": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_k6BZtRVg9UYYiVtkhTLgFXXthfUAjwMJM",
+      "spotify": "https://open.spotify.com/album/50GY6D1DpjaffXS5Av5sXt",
+      "apple": "https://music.apple.com/jp/album/1481198152",
+      "discogs": "https://www.discogs.com/master/123644"
+    },
+    "before-the-daylight": {
+      "discogs": "https://www.discogs.com/master/426635"
+    },
+    "beginning-takeuchi": {
+      "spotify": "https://open.spotify.com/album/6S5tU1I2y0YhY7Oha8524M",
+      "apple": "https://music.apple.com/jp/album/beginning/1535982685",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/1391096"
+    },
+    "beyond-sugiyama": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kGnCBRGG-1P_WVtLzh9pOgP5VQho4p04U",
+      "spotify": "https://open.spotify.com/album/6bhH7DcRKTYeynMVBk4Z1g",
+      "apple": "https://music.apple.com/jp/album/beyond-35th-anniversary-edition/1630706749",
+      "discogs": "https://www.discogs.com/master/1164234",
+      "note": "流媒体为 2022 年 35 周年重制版，含加曲。"
+    },
+    "bi-ki-ni": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mOVRkNmHrXRklW9Vpm25mvYV9pZ-cZ2Co",
+      "spotify": "https://open.spotify.com/album/2ygK2uxtgO5sTZFs3ye1GT",
+      "apple": "https://music.apple.com/jp/album/bi-ki-ni/283306315",
+      "discogs": "https://www.discogs.com/master/743323"
+    },
+    "big-wave": {
+      "discogs": "https://www.discogs.com/master/742675"
+    },
+    "bitter-and-sweet": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kqNwToCRTCdd1YNTiD75xWpKNJwtl1d1A",
+      "spotify": "https://open.spotify.com/album/6ZySGnrk19iOppXvD4ZJzq",
+      "apple": "https://music.apple.com/jp/album/bitter-and-sweet-2-including-karaoke-tracks-2023/1669715417",
+      "discogs": "https://www.discogs.com/master/836620"
+    },
+    "blendy-hirotani": {
+      "spotify": "https://open.spotify.com/album/4nWhJ7XzipUZXMuK78viZv",
+      "apple": "https://music.apple.com/jp/album/blendy/1183284515",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/1198301"
+    },
+    "boku-no-naka-no-shounen": {
+      "discogs": "https://www.discogs.com/master/781161"
+    },
+    "boogie-woogie-mainland": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_khtFIAMrvOCPkK8ztgaqqPkDOZE8dQN0M",
+      "spotify": "https://open.spotify.com/album/2CVKifr1Zri3kN93o3I4or",
+      "apple": "https://music.apple.com/jp/album/boogie-woogie-mainland/824109209",
+      "discogs": "https://www.discogs.com/master/965128"
+    },
+    "bossa-nova-2001": {
+      "discogs": "https://www.discogs.com/master/124292"
+    },
+    "brasilian-skies": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_k0gwsIAss2H2Egc6s8xrBjb5gm4oHfQrQ",
+      "spotify": "https://open.spotify.com/album/0zXeZw0oFC2Db99RqlfHur",
+      "apple": "https://music.apple.com/jp/album/brasilian-skies/1444076539",
+      "discogs": "https://www.discogs.com/master/602192"
+    },
+    "bread-barbecue": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_m-rBDu4nU3ulAwRqF9hi0uCYreaNL-nTU"
+    },
+    "bread-late-late-summer": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_ndd-yeVrVeKpNL3S-6AvzPy5tyqYzwC0U",
+      "spotify": "https://open.spotify.com/album/7mmAMvs6tZsPhgXyDmSYEz",
+      "apple": "https://music.apple.com/jp/album/1536709423",
+      "discogs": "https://www.discogs.com/release/10221757"
+    },
+    "bread-monday-morning": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nWddPlUcc21cDF_7sO1r6WTIlj5vnrvDA"
+    },
+    "california-shower": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lFf1Ld2dIJcyutSm28aaBMHY8DCiSPeIs",
+      "discogs": "https://www.discogs.com/master/326406"
+    },
+    "camera-talk": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nN8PYC5WV0c9ncdlhApBCu6iwP0rJCl2o",
+      "apple": "https://music.apple.com/jp/album/camera-talk-remastered-2006/290714279",
+      "discogs": "https://www.discogs.com/master/567463"
+    },
+    "canary": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_m-g753EBXnsI6RsX15p7PUAvxPnOPmIbE",
+      "spotify": "https://open.spotify.com/album/02ZriVlkgsV0N8h3iDiWkn",
+      "apple": "https://music.apple.com/us/album/canary/1536761839",
+      "discogs": "https://www.discogs.com/master/428455"
+    },
+    "candy": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kN0Ljctx_vjCF0Kv-co5YhOfNmuQu1VkA",
+      "spotify": "https://open.spotify.com/album/0r8vewGDmke3GV1zrc169A",
+      "apple": "https://music.apple.com/jp/album/candy/1536761948",
+      "discogs": "https://www.discogs.com/master/427704"
+    },
+    "caramel-mama-tpa": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_k1WiHlFXami61PN3029bH0XNgw8bs5xy0",
+      "spotify": "https://open.spotify.com/album/5Spc2oCDj38mKA33NpsfzG",
+      "apple": "https://music.apple.com/jp/album/1404189461",
+      "discogs": "https://www.discogs.com/release/3545796"
+    },
+    "casiopea-debut": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nzQ0M9hOfK6Stcvd-vg-oQ47aSHAId-sc",
+      "spotify": "https://open.spotify.com/album/3uFgYgCEvCSACjB8XHl3hb",
+      "apple": "https://music.apple.com/jp/album/casiopea/1535034715",
+      "discogs": "https://www.discogs.com/master/851695"
+    },
+    "cassa-nova": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_m0a3hm-9Y6XDe3r_rBm7IUMxNarf4JExs",
+      "spotify": "https://open.spotify.com/album/5o6i6YQEXWa8oNy38aHrrI",
+      "apple": "https://music.apple.com/us/album/1485029674",
+      "discogs": "https://www.discogs.com/master/1432547"
+    },
+    "catch-the-nite": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_n8t8NInyhVNjbwpd44wF2XLHgfKAWdML0",
+      "spotify": "https://open.spotify.com/album/4hJYQVakN83KEqRsHD2xgZ",
+      "apple": "https://music.apple.com/jp/album/catch-the-nite/606677114",
+      "discogs": "https://www.discogs.com/master/1076923"
+    },
+    "chefs-special": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nx2cjiS8UNwwbR7frX4hB242lLJh2FkMU",
+      "apple": "https://music.apple.com/us/album/chefs-special/1536716433"
+    },
+    "circus-town": {
+      "discogs": "https://www.discogs.com/master/778495"
+    },
+    "city-dive": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_k6IVEZrdQHS-vwNrhm2m-nskcGugI6Tms",
+      "spotify": "https://open.spotify.com/album/5WwaTudrNC4VyBkAwhvsWO",
+      "apple": "https://music.apple.com/jp/album/city-dive/533777231",
+      "discogs": "https://www.discogs.com/release/10901662"
+    },
+    "cobalt-hour": {
+      "apple": "https://music.apple.com/jp/album/cobalt-hour/1436010473"
+    },
+    "coconuts-high": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nXSYY-oDjultM4iQqxjpWPc-YYew-YmNw",
+      "spotify": "https://open.spotify.com/album/06BvKeDJnspfvGrMylsYsX",
+      "apple": "https://music.apple.com/jp/album/coconuts-high-4/1594125136",
+      "discogs": "https://www.discogs.com/master/949003"
+    },
+    "cologne": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_njPJf17s4aYkeIeknRwkf3LtRNzA6mzQk",
+      "spotify": "https://open.spotify.com/album/0JBcQWgE2jz93YdFmYOA4j",
+      "apple": "https://music.apple.com/jp/album/cologne/1091191558",
+      "discogs": "https://www.discogs.com/master/446906"
+    },
+    "coool": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_km0bV-QJjcEBwasm7xrL8gdmzRd6rIndo",
+      "spotify": "https://open.spotify.com/album/2X9EFWmSWAYLjKm9y6llqL",
+      "apple": "https://music.apple.com/jp/album/coool/283307146",
+      "discogs": "https://www.discogs.com/master/1056253"
+    },
+    "copine-onuki": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lZFnU1x0K6K160mVytH8n93wg2QYn0d-g",
+      "spotify": "https://open.spotify.com/album/5bBCfJWiZe2sC98S8Ge7OP",
+      "apple": "https://music.apple.com/jp/album/%E3%82%B3%E3%83%91%E3%83%B3/1436734571",
+      "discogs": "https://www.discogs.com/master/495253"
+    },
+    "corner-top": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kqUb8XIyao2EN5s2Zt6JPxT0mvO_UH0uE",
+      "spotify": "https://open.spotify.com/album/7MSUzx9pfxiTVq3SLWiR08",
+      "apple": "https://music.apple.com/us/album/corner-top/1746492858"
+    },
+    "crimson": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_klTqhMk0lGlEoh0LN3qvuB5nrFb_IrG1o",
+      "spotify": "https://open.spotify.com/album/6QOn35uhhnotiad01xwGaN",
+      "apple": "https://music.apple.com/jp/album/crimson-1-including-karaoke-tracks-2023-lacquer-master/1682898853",
+      "discogs": "https://www.discogs.com/master/1024144"
+    },
+    "cross-point": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_knaylNWokOrtQ5EPZ4tyQTgynGe9zhakc",
+      "spotify": "https://open.spotify.com/album/0ZQShaTkPJ0eZpRf3erOrc",
+      "apple": "https://music.apple.com/jp/album/cross-point/1535039861",
+      "discogs": "https://www.discogs.com/master/697884"
+    },
+    "crystal-city": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_k8cUYsVHZMJciq5d9h_2e8CiTGns8Updc",
+      "spotify": "https://open.spotify.com/album/44YcEeRPRc1P2IlMX2g7le",
+      "apple": "https://music.apple.com/jp/album/crystal-city/1443312145",
+      "discogs": "https://www.discogs.com/master/1434326"
+    },
+    "crystal-night": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mifLyC9UvXiChJpZouwyp_KRwI9Q-ucN4",
+      "spotify": "https://open.spotify.com/album/3BWRRerE82AJKql7FlRmWU",
+      "apple": "https://music.apple.com/jp/album/crystal-night/1549816052",
+      "discogs": "https://www.discogs.com/master/1017511"
+    },
+    "cupid": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mtPhNkvGR9tNgf_h9QkUSmFJkmLKcUA88",
+      "spotify": "https://open.spotify.com/album/5SI0KqsYhvP82aOMAibAjt",
+      "apple": "https://music.apple.com/us/album/1457960890",
+      "discogs": "https://www.discogs.com/master/1328999"
+    },
+    "dadida-yuming": {
+      "spotify": "https://open.spotify.com/album/5AjaTNaot9bihqpZtnSOjl",
+      "apple": "https://music.apple.com/jp/album/da-di-da/1436013438",
+      "discogs": "https://www.discogs.com/master/813700"
+    },
+    "daydream-coast": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_niFH5Gw8DBBFBBwCb1lujuASZFxeitg18"
+    },
+    "deadly-drive": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mYkEWOvpnVXcSzGUWMwqh2kGzmmrFJoB8",
+      "apple": "https://music.apple.com/jp/album/deadly-drive-40th-anniversary-edition/1237718922",
+      "discogs": "https://www.discogs.com/release/7995510"
+    },
+    "dream-in-the-street": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mXihX9jj8p1Mgqly4h9V6lm8qY00MJR-I",
+      "spotify": "https://open.spotify.com/album/1PiaTy82mFLT9PTj2GsLuH",
+      "discogs": "https://www.discogs.com/master/833019"
+    },
+    "drops-sudo": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mNU1AACwY2Ee4L2VyiP31nSWB_UaK5Kec",
+      "spotify": "https://open.spotify.com/album/4AwOkOUqev8ndk22qocv5V",
+      "apple": "https://music.apple.com/us/album/drops/1536717198",
+      "discogs": "https://www.discogs.com/master/1159210"
+    },
+    "each-time": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_k0vvmshVGBz1xkp6eVghycAJ66Rmu_IW8",
+      "spotify": "https://open.spotify.com/album/4Es1p08bJMiSp7d4Cksm8L",
+      "apple": "https://music.apple.com/jp/album/each-time/1734731460",
+      "discogs": "https://www.discogs.com/release/5492641"
+    },
+    "emerald-shower": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kRhkvg2yw-idPAoqCDsBJYXtoa1DQchP0",
+      "spotify": "https://open.spotify.com/album/0rhiJwtDE6WtC28f7pkd8a",
+      "apple": "https://music.apple.com/us/album/emerald-shower/1499773992",
+      "discogs": "https://www.discogs.com/master/1615137"
+    },
+    "epo-down-town": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_ngvVkak_IC1pmvUS16TaNTHhQXjpgsqdo",
+      "spotify": "https://open.spotify.com/album/1N1eSro0gsmLBiQgVS7QBc",
+      "apple": "https://music.apple.com/us/album/down-town/1529003675",
+      "discogs": "https://www.discogs.com/master/1277930"
+    },
+    "epo-goodies": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_ntWSPOslN2-G-iPmMBbyyOH_KzYPJoBFU",
+      "spotify": "https://open.spotify.com/album/60OpUEpnNiPjvMM8ibV3Ur",
+      "apple": "https://music.apple.com/jp/album/goodies/1529274704",
+      "discogs": "https://www.discogs.com/master/1568603"
+    },
+    "fam-fam": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lPXdrOdthsjNUrjB9RwuyqCtZsaMAJBig",
+      "discogs": "https://www.discogs.com/release/9329472"
+    },
+    "fantasma": {
+      "spotify": "https://open.spotify.com/album/3xeNtc7YUuUF1G4gslPGrn",
+      "apple": "https://music.apple.com/jp/album/fantasma/401723540",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/95948"
+    },
+    "farewell-to-the-seashore": {
+      "discogs": "https://www.discogs.com/master/1110150"
+    },
+    "fascination-kado": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mp6unsrgvZM2oMxtfD2Gp1rz1XtFqCR8I",
+      "spotify": "https://open.spotify.com/album/1fv3PNWSmtFwA8BEO2gQoj",
+      "apple": "https://music.apple.com/jp/album/fascination/75730681",
+      "discogs": "https://www.discogs.com/master/1371698"
+    },
+    "femme-imai": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kd0wh4qtV7O80tl5QmVA_O1a4paD-MFUk",
+      "spotify": "https://open.spotify.com/album/7gbwUYizR02r5Yv5ubumq6",
+      "discogs": "https://www.discogs.com/master/1339075"
+    },
+    "first-finale": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_ldPV-AX-a01LFQZ1my7pmdz3Psw_X-59Y",
+      "spotify": "https://open.spotify.com/album/0rKp7KsPDhyl7saBEKGxE4",
+      "apple": "https://music.apple.com/jp/album/first-finale/678093493",
+      "discogs": "https://www.discogs.com/master/1232635"
+    },
+    "first-light": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nPGu_FrS7opnCD-MuA34uO_IZpDiv-8Lo",
+      "spotify": "https://open.spotify.com/album/6iHAKqapZLwgw9yIrVgsUT",
+      "apple": "https://music.apple.com/jp/album/first-light/41280051",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/593192"
+    },
+    "flapper": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kivzI7KudJt8tqARo4duFFhkwQ4Tjy2w4",
+      "spotify": "https://open.spotify.com/album/4ZWWlHpBpjsmo2QpV48e3X",
+      "apple": "https://music.apple.com/jp/album/flapper/1536910960",
+      "discogs": "https://www.discogs.com/master/916075"
+    },
+    "flying-beagle": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mVukozf_j85DY6nHfkRAH2NdkBjD77qIU",
+      "spotify": "https://open.spotify.com/album/3rtHKkpPLmiwHNiHA0Kr3d",
+      "apple": "https://music.apple.com/jp/album/flying-beagle/1770715818",
+      "discogs": "https://www.discogs.com/master/1286762"
+    },
+    "for-you": {
+      "discogs": "https://www.discogs.com/master/351396"
+    },
+    "frame-of-mind": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mdXmhAjxxmf96X3THm1U3rz7lXBJCrYAE",
+      "spotify": "https://open.spotify.com/album/2UsWx8W518j5YCfETAp49o",
+      "apple": "https://music.apple.com/us/album/frame-of-mind/720291891",
+      "discogs": "https://www.discogs.com/master/1288813"
+    },
+    "funny-walkin": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nVqgfzlgvIendIhwtr-0tXzJik9Vd9bxo",
+      "spotify": "https://open.spotify.com/album/1Kzw7ST2rFIQ2CRwvPINkV",
+      "discogs": "https://www.discogs.com/master/664560"
+    },
+    "fushigi-nakamori": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kRrKyqSB3AKUv5FGLRBNFqd8_46_ODVBs",
+      "spotify": "https://open.spotify.com/album/2JxyqqPfvJD4GchAQeAusb",
+      "apple": "https://music.apple.com/jp/album/1388989781",
+      "discogs": "https://www.discogs.com/master/1021171"
+    },
+    "fuyukukan": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_k7zgIppriMwToyyN4Axq7VPZcW8cVTiDo",
+      "spotify": "https://open.spotify.com/album/4NE28UhW41dy6KR4rVENbc",
+      "apple": "https://music.apple.com/jp/album/%E6%B5%AE%E9%81%8A%E7%A9%BA%E9%96%93/339700770",
+      "discogs": "https://www.discogs.com/master/1353565"
+    },
+    "gardenia": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nq9OOqfezUqBdLkbrXuON0CkB8FI0il3c",
+      "spotify": "https://open.spotify.com/album/3DbzmSYvnSrbCwsdThZ9d9",
+      "apple": "https://music.apple.com/us/album/%E3%82%AC%E3%83%BC%E3%83%87%E3%82%A3%E3%83%8B%E3%82%A2/720317917",
+      "discogs": "https://www.discogs.com/master/1110767"
+    },
+    "gentle-breeze-piper": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mzBOUP8V5E3tmqInKdSfAeoZ3cTZHOoIQ",
+      "spotify": "https://open.spotify.com/album/6utZOyaQ1ZIOn0EvkAcrL1",
+      "discogs": "https://www.discogs.com/master/1293683"
+    },
+    "gentle-travelin": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mzUKYWTxE8_beM_w_JLUOcfpqlFwqHgrs",
+      "spotify": "https://open.spotify.com/album/0Yl291NIeErtDP3adxr67c",
+      "apple": "https://music.apple.com/jp/album/gentle-travelin/1536702611",
+      "discogs": "https://www.discogs.com/release/14789792"
+    },
+    "go-ahead": {
+      "discogs": "https://www.discogs.com/master/802637"
+    },
+    "gold-digger": {
+      "discogs": "https://www.discogs.com/master/458985"
+    },
+    "heart-cocktail-hamada": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_msny0PdZX1NJui3TfDNPzidV1OFSprv7k",
+      "spotify": "https://open.spotify.com/album/74K90n0E2BkJMLUAt82SRA",
+      "apple": "https://music.apple.com/jp/album/%E3%83%8F%E3%83%BC%E3%83%88%E3%82%AB%E3%82%AF%E3%83%86%E3%83%AB/720318718",
+      "discogs": "https://www.discogs.com/release/6442499"
+    },
+    "heaven-beach": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_k3SLFvsaFuJXDYv0FHEWo9fentJqcLifE",
+      "spotify": "https://open.spotify.com/album/74XLaVRIeHY51nuXcC5RuS",
+      "apple": "https://music.apple.com/jp/album/heaven-beach/834248212",
+      "discogs": "https://www.discogs.com/master/1055017"
+    },
+    "hikoki-gumo": {
+      "spotify": "https://open.spotify.com/album/2Apn7plsxGOwwD7anbcAOS",
+      "apple": "https://music.apple.com/jp/album/vapor-trail-hikouki-gumo/1436009088",
+      "discogs": "https://www.discogs.com/master/407554"
+    },
+    "hitokakera-no-natsu": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kteIjRN9PHtxu8vnqtxjnwTaArCgoWUv0",
+      "discogs": "https://www.discogs.com/master/1211688"
+    },
+    "hold-me-tight": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mNIj_E1OzqvTkZ7opQ-DILaTLq627O2do",
+      "apple": "https://music.apple.com/jp/album/hold-me-tight/716674244"
+    },
+    "horo-kosaka": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mr75Z2LdeCUKMO2PEqdqRD_0E-KwaerUk",
+      "spotify": "https://open.spotify.com/album/0ccEpDpYPXeXtjaI2UKNd4",
+      "discogs": "https://www.discogs.com/master/531077"
+    },
+    "hosono-house": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_ntquJ298f8gt5vFVsV40T0bt1uL-UnTks",
+      "spotify": "https://open.spotify.com/album/4NU1Wi1CUd416Al7wUucJy",
+      "apple": "https://music.apple.com/jp/album/hosono-house/1403212957",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/392100"
+    },
+    "i-love-you-off-course": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lqvVVGipvvDGQb12U2C67oRTFSkEWZGno",
+      "spotify": "https://open.spotify.com/album/1FBKkqq1yaQrPM41XpQGRJ",
+      "apple": "https://music.apple.com/us/album/i-love-you/720530324",
+      "discogs": "https://www.discogs.com/master/1645510"
+    },
+    "i-love-you-so": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mmIFPiHvFQwXPKSM8mfJ-WTP29iXxmUmQ",
+      "apple": "https://music.apple.com/jp/album/i-love-you-so/716251162",
+      "discogs": "https://www.discogs.com/release/18260995"
+    },
+    "ice-world": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nSvk5S8jaynU1k4obEnKhLV9hE8zJ-5mA",
+      "apple": "https://music.apple.com/jp/album/koorino-sekai-remastered-2018/1434427965",
+      "discogs": "https://www.discogs.com/master/1034908"
+    },
+    "iijima-blanche": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nXRLYoTR1f5evuy6fw6Hh0_I6B5nodjpo",
+      "discogs": "https://www.discogs.com/master/624984"
+    },
+    "iijima-rose": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mpBHI00yEryNoptSFPdh5eZzF2BWchldg",
+      "spotify": "https://open.spotify.com/album/3k1Nq98O8w5PVpEWmGBe8z",
+      "apple": "https://music.apple.com/gb/album/332036758",
+      "discogs": "https://www.discogs.com/master/539073"
+    },
+    "im-not-in-love-piper": {
+      "spotify": "https://open.spotify.com/album/3hEvfseqRCFSODegZBDq6K",
+      "discogs": "https://www.discogs.com/master/1307016",
+      "note": "Spotify 提供 2020 年发行的 12 曲版本。"
+    },
+    "imitation-lonely": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_k_0LXjjcnKbSFLdxASFnZySJ1Pl-QhV_Q",
+      "spotify": "https://open.spotify.com/album/3XieWifPdn9MMTj5IQKSdH",
+      "apple": "https://music.apple.com/jp/album/imitation-lonely-%E9%83%BD%E4%BC%9A-%E3%81%BE%E3%81%A1-%E3%81%AF-%E6%B7%8B%E3%81%97%E3%81%8C%E3%82%8A%E3%82%84%E3%81%AE%E3%82%AA%E3%83%A2%E3%83%81%E3%83%A3%E7%AE%B1/339701492",
+      "discogs": "https://www.discogs.com/release/7989687"
+    },
+    "in-motion-yoshida": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_n3PLfKFL0igxJq2hR6KvYfW4Llk8ZBcKw",
+      "spotify": "https://open.spotify.com/album/6hFqSrCfhLqUZ45Pg9kjtg",
+      "apple": "https://music.apple.com/us/album/1506827093",
+      "discogs": "https://www.discogs.com/master/866540"
+    },
+    "insatiable-high": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_m0szhr9vppSloJRa6umK4HVDIUjuRJp9g",
+      "spotify": "https://open.spotify.com/album/0vwbjXHNUq65nNaz2Vxjmd",
+      "apple": "https://music.apple.com/jp/album/an-insatiable-high/1443141169",
+      "discogs": "https://www.discogs.com/master/586368"
+    },
+    "its-friday": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kaQbEGZIOz5QFwYcNHkt02AC8NI6TdoV0",
+      "spotify": "https://open.spotify.com/album/3aZeX019aXlKQjS5Iejp7o",
+      "apple": "https://music.apple.com/jp/album/its-friday/1527205898",
+      "discogs": "https://www.discogs.com/release/33515939"
+    },
+    "jinji-kikko": {
+      "spotify": "https://open.spotify.com/album/2vE9BubwB3Sb5yZjv4FyNn",
+      "apple": "https://music.apple.com/us/album/1485030679",
+      "discogs": "https://www.discogs.com/master/1244340"
+    },
+    "joepo-1981": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nw1mQoCxq7eH2ZRC3hygbIFpzoI-LHxoI",
+      "spotify": "https://open.spotify.com/album/3FIvopIYCdIBhGur4t55Hs",
+      "apple": "https://music.apple.com/jp/album/joepo-1981khz/1529006403",
+      "discogs": "https://www.discogs.com/master/1605981"
+    },
+    "jolly-jive": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lHOBfKjMZTij43RTpL7HURhjwEqZhVvQA",
+      "spotify": "https://open.spotify.com/album/6aAnzsoUm9qr7CShsQVO6Q",
+      "apple": "https://music.apple.com/gb/album/1443105409",
+      "discogs": "https://www.discogs.com/master/602197"
+    },
+    "just-call-me-penny": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lwyqYaJxh15SIvaBsoIR9jJNwgOm2fD5E",
+      "spotify": "https://open.spotify.com/album/5Eb3hKcJWYLRhRYO39a8Eq",
+      "apple": "https://music.apple.com/jp/album/1518957330",
+      "discogs": "https://www.discogs.com/master/462460"
+    },
+    "kaze-no-uta": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kDQkEMWyIskI8ybxRnUnpqXCqFyMZwB08",
+      "apple": "https://music.apple.com/jp/album/kaze-no-uta-wo-kike/1442454393",
+      "discogs": "https://www.discogs.com/release/11660694"
+    },
+    "kaze-tachinu": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_maOa9ry_rLmHceBTttbrHBTZS_u1eaNMU",
+      "spotify": "https://open.spotify.com/album/01UL9WdlhVRhYQndWfbu1G",
+      "apple": "https://music.apple.com/jp/album/%E9%A2%A8%E7%AB%8B%E3%81%A1%E3%81%AC/1536761590",
+      "discogs": "https://www.discogs.com/master/426821"
+    },
+    "kazemachi-roman": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mVnYHqzKD3ubAYUX8IlQyCSlMUbKlpG3o",
+      "spotify": "https://open.spotify.com/album/3N3NdhXkyIKauv6xkoUpwE",
+      "apple": "https://music.apple.com/jp/album/%E9%A2%A8%E8%A1%97%E3%82%8D%E3%81%BE%E3%82%93/1675259114",
+      "discogs": "https://www.discogs.com/release/28761904"
+    },
+    "kenji-shock": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nlcJCwfJoX-DSeuFT9135qcfPcWsV8niw",
+      "discogs": "https://www.discogs.com/release/2527946"
+    },
+    "kikuchi-adventure": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nLBG6d8SlObJAMCrcduKauPtj2i_eoa5A",
+      "spotify": "https://open.spotify.com/album/7bUJ1pvnhxdbFA7DyY0DJf",
+      "apple": "https://music.apple.com/us/album/1502209961",
+      "discogs": "https://www.discogs.com/master/618385"
+    },
+    "killing-me": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mHNhwk7zKOrVXLUFoyMGZY-OsUb5W-OSw",
+      "spotify": "https://open.spotify.com/album/2krLedTii8BEaZgKixM5zc",
+      "apple": "https://music.apple.com/us/album/killing-me/1537122178",
+      "discogs": "https://www.discogs.com/master/1908330"
+    },
+    "kimagure-ishikawa": {
+      "discogs": "https://www.discogs.com/master/1435317"
+    },
+    "kirinji-4745": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_ml5Ujds8kPoWs1wf7AfHILQEETYFyGjLw",
+      "discogs": "https://www.discogs.com/master/1549129"
+    },
+    "kirinji-paper-drivers": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_leUeNOYCQCs4dSXHu4Tsxav-E_-9hwceM",
+      "spotify": "https://open.spotify.com/album/3mukrXkwtuUnV4HTA0yqQ4",
+      "apple": "https://music.apple.com/gb/album/258410321",
+      "discogs": "https://www.discogs.com/release/13623837"
+    },
+    "kirinji-three": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kl2gPnSKb9osEjHhrdIAc-AEVS190p9uw",
+      "spotify": "https://open.spotify.com/album/2yeVYXTtQdifRF7f28CkkW",
+      "apple": "https://music.apple.com/gb/album/258411790",
+      "discogs": "https://www.discogs.com/release/12925606"
+    },
+    "kissing-fish": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lndaXSMWmoiMNSpJgfnabNxmDnBX_xqHo"
+    },
+    "kokinshu": {
+      "spotify": "https://open.spotify.com/album/074gGAcvbE6Zhg87YQR8bE",
+      "apple": "https://music.apple.com/jp/album/kokinshuu-bonus-track-version/1443321682",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/1085444"
+    },
+    "kokubu-steps": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kGBD4SA5SC5td6sM7qrm1YPv8S5c-i-Dg",
+      "spotify": "https://open.spotify.com/album/4hjLUrW7mJrGF9rphkyOI7",
+      "apple": "https://music.apple.com/jp/album/steps-2/1536782794",
+      "discogs": "https://www.discogs.com/master/915985"
+    },
+    "komorebi-dori-nite": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mhKr4tElSX5rgmMLdAvSY475Wkun2LoXU",
+      "spotify": "https://open.spotify.com/album/5E74hczbln3vnszAQ1wf2E",
+      "apple": "https://music.apple.com/us/album/%E6%9C%A8%E6%B4%A9%E9%99%BD%E9%80%9A%E3%82%8A%E3%81%AB%E3%81%A6/121946272",
+      "discogs": "https://www.discogs.com/master/2946217"
+    },
+    "kona-weather": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kwntyZhfuZqR2du6JYYx-5Xb0H7O_sGVs",
+      "spotify": "https://open.spotify.com/album/37kcRHJ1DSzp9lHVt9MWZF",
+      "apple": "https://music.apple.com/jp/album/kona-weather-35th-anniversary-edition/1630062210",
+      "discogs": "https://www.discogs.com/master/1362276",
+      "note": "流媒体为 2022 年 35 周年重制版，含加曲。"
+    },
+    "kuchu-camp": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lrhDb8jGpUIwuKfIkfEukR1gcrZMOmaxg",
+      "spotify": "https://open.spotify.com/album/7GOdEIOvr41lvxDK7bvPrI",
+      "apple": "https://music.apple.com/jp/album/kuuchuu-camp/1416941115",
+      "discogs": "https://www.discogs.com/master/1083285"
+    },
+    "kurofune": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nnv9Z7PjufmUnZwUrALZ10rLhYD2jEBQw",
+      "spotify": "https://open.spotify.com/album/0puA0qSF8SYSJJbyOln8RX",
+      "apple": "https://music.apple.com/us/album/%E9%BB%92%E8%88%B9/720329300",
+      "discogs": "https://www.discogs.com/master/104271"
+    },
+    "ladies-in-the-city": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_l182oG8wspmAhZxPvwYpY8obCQ0otpsz4",
+      "spotify": "https://open.spotify.com/album/4aq2qIVPFSS5mkKKKKKSO7",
+      "apple": "https://music.apple.com/jp/album/ladies-in-the-city/1592277111",
+      "discogs": "https://www.discogs.com/release/21185620"
+    },
+    "lady-bounce": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mQMQTxYits7bttcWJLuBtRLALHnIKEIoU",
+      "spotify": "https://open.spotify.com/album/6HAAqqxm8SOWu5x9gUnJ6Y",
+      "apple": "https://music.apple.com/jp/album/lady-bounce-2015-remastered/1457962009",
+      "discogs": "https://www.discogs.com/master/1381770"
+    },
+    "lagoon": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_k9enyT9qk_bP8CJpMWg0oj3CJmpg5oNAA",
+      "spotify": "https://open.spotify.com/album/1uJBFSrpHi56AWzvBuhU8b",
+      "apple": "https://music.apple.com/jp/album/1481206307",
+      "discogs": "https://www.discogs.com/master/915889"
+    },
+    "lamp-dream": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nmbX5WMO-hMnZKZd0jDDSbJNyImReCLLU",
+      "spotify": "https://open.spotify.com/album/4d0nnBfxKBJt3evaV4Yssh",
+      "apple": "https://music.apple.com/us/album/805520623",
+      "discogs": "https://www.discogs.com/release/6713658"
+    },
+    "lamp-for-lovers": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mDSyH2kGcoATU9poAsdKp4RFS2poaMFTo",
+      "spotify": "https://open.spotify.com/album/0gwS2D9sukMLXNvleEnYr2",
+      "apple": "https://music.apple.com/us/album/1486281113",
+      "discogs": "https://www.discogs.com/release/9556489"
+    },
+    "lamp-genso": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_neWBMZ7Kei1yE2Ubgu0aJVl82tFHOX3DA",
+      "spotify": "https://open.spotify.com/album/7b55VfUk2Vpuqnac9NDREc",
+      "apple": "https://music.apple.com/jp/album/%E3%83%A9%E3%83%B3%E3%83%97%E5%B9%BB%E6%83%B3/297101313",
+      "discogs": "https://www.discogs.com/release/35363773"
+    },
+    "lets-do-it": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lB459m931Hci9gatx_VK6gI_Kr1Dqp-Q4",
+      "spotify": "https://open.spotify.com/album/3XaoPCKp7aRJN8666rx394",
+      "apple": "https://music.apple.com/jp/album/%E6%84%9B%E3%81%AF%E6%80%9D%E3%81%86%E3%81%BE%E3%81%BE/1536908521",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/1052380"
+    },
+    "life-ozawa": {
+      "spotify": "https://open.spotify.com/album/0Tdt88VQdPyd29PRcvBgYG",
+      "apple": "https://music.apple.com/jp/album/life-2024-remaster/1758304671",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/1011377"
+    },
+    "lightn-up": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_miH2__446b9wGVRQMHN1sObSMSS2qaKzE",
+      "spotify": "https://open.spotify.com/album/1HkD7anWh1N7oUqQvbHQa7",
+      "apple": "https://music.apple.com/jp/album/lightn-up/1536910122",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/866534"
+    },
+    "loco-island-nina": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_k1jjLNHlfS-AcqO3ZCxcdRINKN9RPrFfU",
+      "discogs": "https://www.discogs.com/release/8053042"
+    },
+    "long-season": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kNyEAkYrac4jXDlsMax-YYA6KmKb4ghqo",
+      "spotify": "https://open.spotify.com/album/4EX1fAypgQC9wDjGI5QzbZ",
+      "apple": "https://music.apple.com/jp/album/long-season/1416925635",
+      "discogs": "https://www.discogs.com/master/901442"
+    },
+    "long-vacation": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lekzg52QPuSS97IcHsQD_4BTbBLXeRavQ",
+      "spotify": "https://open.spotify.com/album/3eUV7xEoXqQb43ek7Db04H",
+      "apple": "https://music.apple.com/jp/album/a-long-vacation/1556260397",
+      "discogs": "https://www.discogs.com/master/440808"
+    },
+    "love-songs-takeuchi": {
+      "spotify": "https://open.spotify.com/album/4m5Rko9RpsBpLS0PsX8zIN",
+      "apple": "https://music.apple.com/jp/album/love-songs/1535983134",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/1254126"
+    },
+    "love-trip": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mWeZdsnF-_zEx2R3UryJ_ZaXWpPmFzbgg",
+      "spotify": "https://open.spotify.com/album/74fKp1RnMBZDGJkvrI5zJo",
+      "apple": "https://music.apple.com/ru/album/1587102752",
+      "discogs": "https://www.discogs.com/master/774556"
+    },
+    "lovers-logic-piper": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kFo7vhnxEPqP2nNEXU1bU6knjAeMQ2bNs",
+      "spotify": "https://open.spotify.com/album/0w0VruXCAigPqbcI9119OV",
+      "apple": "https://music.apple.com/us/album/lovers-logic-remastered/1478429275",
+      "discogs": "https://www.discogs.com/master/1029830"
+    },
+    "magical": {
+      "spotify": "https://open.spotify.com/album/7Ifqra0zOrAwf5NWe5UvNu",
+      "apple": "https://music.apple.com/jp/album/magical-ohashi-junko-no-sekai-iii/1779831238",
+      "discogs": "https://www.discogs.com/master/1455912"
+    },
+    "make-up-city": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nD3aIXr8-Z0uqulhpebxH0ncFdjB7DNy8",
+      "spotify": "https://open.spotify.com/album/3Lnq9h8Ys2EqfG8lQQ4ggH",
+      "apple": "https://music.apple.com/us/album/1535038192",
+      "discogs": "https://www.discogs.com/master/383359"
+    },
+    "manhattan-in-the-rain": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_l9IcM_jwE5Smi39J5YhUlkDIP3Uu_mmLs",
+      "spotify": "https://open.spotify.com/album/2YIIGYwgrPHx1MedSCdIBk",
+      "apple": "https://music.apple.com/jp/album/manhattan-in-the-rain/1536702356",
+      "discogs": "https://www.discogs.com/release/6772505"
+    },
+    "martini-hour": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lcMseD6cejgTabTbbjpotj64dRemBHz6g",
+      "apple": "https://music.apple.com/jp/album/martini-hour/724968560"
+    },
+    "mata-ashita": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mFo4Wq3V8SG9O9VkbdHnF1kynZqVDvIDI",
+      "apple": "https://music.apple.com/us/album/1568345014",
+      "discogs": "https://www.discogs.com/master/1404543"
+    },
+    "matenro-no-heroine": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_moYQJm6AdNFN26pvhyL7CiIcXzKoGyO9Q",
+      "spotify": "https://open.spotify.com/album/3ImFzoKg8yeclGpSo72G8a",
+      "apple": "https://music.apple.com/us/album/%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%81%AE%E3%83%92%E3%83%AD%E3%82%A4%E3%83%B3/1329384175",
+      "discogs": "https://www.discogs.com/release/3652296"
+    },
+    "melodies": {
+      "discogs": "https://www.discogs.com/master/427891"
+    },
+    "midnight-cruisin": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nz9SubB7KQdCtGolWZz2W4RT0CYlXdMcw",
+      "spotify": "https://open.spotify.com/album/30lgWjklkY1TOx7EdiGYlq",
+      "apple": "https://music.apple.com/jp/album/midnight-cruisin/1445981452",
+      "discogs": "https://www.discogs.com/release/10920667"
+    },
+    "miha-moritaka": {
+      "spotify": "https://open.spotify.com/album/2cemUduLxzi942a6XyJbXN",
+      "apple": "https://music.apple.com/jp/album/%E3%83%9F%E3%83%BC%E3%83%8F%E3%83%BC/528967994",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/1185767"
+    },
+    "mika-band-debut": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nRZxawdEI6U8eygvKZuJuuNtgk94ou8Ic",
+      "spotify": "https://open.spotify.com/album/1YK2t7far8KZdy67YvKNBF",
+      "apple": "https://music.apple.com/us/album/sadistic-mika-band-remastered-2023/1696267295",
+      "discogs": "https://www.discogs.com/master/342939"
+    },
+    "mika-hot-menu": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kNmxO8GVewS5-1V-jszJxn8wLKOFGvycY",
+      "spotify": "https://open.spotify.com/album/45dilM9DEedn59Y274btWY",
+      "apple": "https://music.apple.com/us/album/hot-menu/716127878",
+      "discogs": "https://www.discogs.com/master/187506"
+    },
+    "million-stars": {
+      "apple": "https://music.apple.com/jp/album/million-stars/381037358",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/949002"
+    },
+    "minako-1975": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_k6YKcp7qHguTxeG5zaHaQ2rpJQCaXH470",
+      "spotify": "https://open.spotify.com/album/2c8zqoBf7oFJWKFqSbEjn8",
+      "apple": "https://music.apple.com/jp/album/1536910741",
+      "discogs": "https://www.discogs.com/master/1019957"
+    },
+    "mind-game-nakayama": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nd-90-5osf3JuYkuIM_UNDZKASH39cjdQ",
+      "spotify": "https://open.spotify.com/album/4BCgoni8ogT9wa2N0ymCGa",
+      "apple": "https://music.apple.com/jp/album/mind-game/609434422",
+      "discogs": "https://www.discogs.com/master/1024606"
+    },
+    "mint-jams": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kbZ5R9wf5rbyfNWR2Ce42vIaOw1ouZs_0",
+      "spotify": "https://open.spotify.com/album/5omZBDcrKx6gipquZKdkwa",
+      "apple": "https://music.apple.com/jp/album/mint-jams-live/1535034571",
+      "discogs": "https://www.discogs.com/master/287930"
+    },
+    "mint-nakahara": {
+      "spotify": "https://open.spotify.com/album/5BqJhhyvXtJ9mbbenzTFHi",
+      "apple": "https://music.apple.com/jp/album/mint/720343500",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/1345884"
+    },
+    "miss-g": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mU8gn41bAgVecDPOP34_uaCQ3l3v753_Q",
+      "apple": "https://music.apple.com/jp/album/miss-g/720343559",
+      "discogs": "https://www.discogs.com/master/1380192"
+    },
+    "miss-m": {
+      "spotify": "https://open.spotify.com/album/6x7XMBGPqmnjrE7F9EhiE9",
+      "apple": "https://music.apple.com/jp/album/miss-m/1535983384",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/1005067"
+    },
+    "misslim": {
+      "spotify": "https://open.spotify.com/album/7tiG9XMFiw4BCDH19xn9TO",
+      "apple": "https://music.apple.com/jp/album/misslim/1436010441",
+      "discogs": "https://www.discogs.com/master/181272"
+    },
+    "moderato": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nOSzRFccl4QAf_4QzLU6i7UkEQKopzK-M",
+      "spotify": "https://open.spotify.com/album/0x3k8jrmK3xOLusNHBnDUe",
+      "apple": "https://music.apple.com/jp/album/moderato/720346864",
+      "discogs": "https://www.discogs.com/master/1569522"
+    },
+    "monochrome": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mfvTtkkZLuHlGu7THm9bC9rPsAq8xzWO0",
+      "spotify": "https://open.spotify.com/album/3jaNik4jYyepujb5xplAYo",
+      "apple": "https://music.apple.com/jp/album/monochrome/1536909116",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/675183"
+    },
+    "monsters-in-town": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_l0LGBsB3_ssWGCs9LlwraFnz57hFF7Vcw",
+      "spotify": "https://open.spotify.com/album/1NHWRGtO832yHDNLUNAaoE",
+      "apple": "https://music.apple.com/jp/album/monsters-in-town/1536909287",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/675181"
+    },
+    "montage": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mS3jgKBmEi392715PdLUVNWT0FNXypiNo",
+      "discogs": "https://www.discogs.com/master/1411679"
+    },
+    "moods-nakahara": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mbcKJ6Y6V9ZafeljYq4rKjMobZTvD7PT8",
+      "spotify": "https://open.spotify.com/album/63aiYvsCwNYi3dJJxmG6H2",
+      "apple": "https://music.apple.com/jp/album/moods/720348839",
+      "discogs": "https://www.discogs.com/release/3624770"
+    },
+    "moonglow": {
+      "discogs": "https://www.discogs.com/master/966626"
+    },
+    "more-relax": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_m47ZqoDnFk6QDrUG3RRNdYhDp2ciFV2rk",
+      "spotify": "https://open.spotify.com/album/57PGfsHat10fVPFSrqROIa",
+      "apple": "https://music.apple.com/jp/album/more-relax/339666047",
+      "discogs": "https://www.discogs.com/release/13573168"
+    },
+    "mother-of-pearl": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lrOE8yKO8cqpA--nPgyHIu-cgXWcey-0Y",
+      "apple": "https://music.apple.com/jp/album/mother-of-pearl/1536192413",
+      "discogs": "https://www.discogs.com/release/37550328"
+    },
+    "mr-metropolis": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kZ5MSG-F1AdxzD_aACbTcYccLR1dqriyw",
+      "apple": "https://music.apple.com/jp/album/mr-%E3%83%A1%E3%83%88%E3%83%AD%E3%83%9D%E3%83%AA%E3%82%B9/75749463",
+      "discogs": "https://www.discogs.com/master/1100571"
+    },
+    "mugshot": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_n4YEZ2mupHglt2IeqBl2cwuGBR1R4z6s4",
+      "spotify": "https://open.spotify.com/album/73UzvhQ39l6r81ljUYidXK",
+      "apple": "https://music.apple.com/jp/album/mugshot/41280009",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/release/4354106"
+    },
+    "myself-matsubara": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kNaRbvgvv3-y7xwy3xMQssGvAyXgfLyws",
+      "spotify": "https://open.spotify.com/album/4uLCX1wPBIcZmipKHFOrCB",
+      "apple": "https://music.apple.com/jp/album/myself-2009-remastered/1859519519",
+      "discogs": "https://www.discogs.com/release/13775638"
+    },
+    "mystique-anri": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nd1UM_lN-XR4RwfPMAbrej8jiqnsTpUFs",
+      "spotify": "https://open.spotify.com/album/4v0TZeDYU12541bHhjMKUb",
+      "apple": "https://music.apple.com/jp/album/mystique/838117866",
+      "discogs": "https://www.discogs.com/release/8837155"
+    },
+    "nakahara-friday-magic": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kArPX1g2cKnCzNaH245XBlkPpAMKHAA7o",
+      "spotify": "https://open.spotify.com/album/1AzR13NXOJjn1uIIsuYjU3",
+      "discogs": "https://www.discogs.com/master/1345887"
+    },
+    "nakahara-lotos": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_n_evbo_MEsgzm-ouKETfMVZ5sdhdGagmo",
+      "spotify": "https://open.spotify.com/album/2ELFnnbz046Rkzf2HnajTX",
+      "discogs": "https://www.discogs.com/master/1345888"
+    },
+    "navigator": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lpv6DBynFoYIdgbN-9eVKa57kza8rAKDo",
+      "spotify": "https://open.spotify.com/album/5Adv1KmIItHvcrJJzavZpb",
+      "apple": "https://music.apple.com/jp/album/navigator/1549821477",
+      "discogs": "https://www.discogs.com/master/1253713"
+    },
+    "neuromantic": {
+      "spotify": "https://open.spotify.com/album/3y3zDwE8BWfron6iRNSSiM",
+      "apple": "https://music.apple.com/jp/album/1593817475",
+      "discogs": "https://www.discogs.com/master/121619"
+    },
+    "never-ending-summer": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mNpCY2CTpp1_uFBzMKMjyY9IPjIWHJXVM",
+      "spotify": "https://open.spotify.com/album/24sd1ZTrjjabj0A54XK0RP",
+      "apple": "https://music.apple.com/jp/album/never-ending-summer/678067366",
+      "discogs": "https://www.discogs.com/master/958713"
+    },
+    "niagara-calendar-78": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kJiMHZ76_Xv22HoVFxndn_rJobG4qy0Vo",
+      "spotify": "https://open.spotify.com/album/1DxhUgJBcue6leSUFN3W8o",
+      "discogs": "https://www.discogs.com/master/1365535"
+    },
+    "niagara-moon": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kch6Olb5nkE7D3I9MwEMGPJeeW4XqYpR8",
+      "apple": "https://music.apple.com/jp/album/niagara-moon/1537522328",
+      "discogs": "https://www.discogs.com/master/922856"
+    },
+    "niagara-triangle-vol1": {
+      "apple": "https://music.apple.com/jp/album/niagara-triangle-vol-1/1537522218",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/587886"
+    },
+    "niagara-triangle-vol2": {
+      "apple": "https://music.apple.com/jp/album/niagara-triangle-vol-2-40th-anniversary-edition/1611103275",
+      "discogs": "https://www.discogs.com/master/666412"
+    },
+    "obscure-ride": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kPfXiM5bMCQgGHtbcO9NVXwSKXvGqEAWM",
+      "spotify": "https://open.spotify.com/album/2W7WcHZSESKr99oh6Ul6F0",
+      "apple": "https://music.apple.com/jp/album/obscure-ride/994807575",
+      "discogs": "https://www.discogs.com/release/23878571"
+    },
+    "ocean-side": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mjJrENpIPXiGTAAvTOeYpvWGNkCEn5SsE",
+      "spotify": "https://open.spotify.com/album/0luQvYcktzmxqbeCZ9owhw",
+      "apple": "https://music.apple.com/jp/album/1610487112",
+      "discogs": "https://www.discogs.com/master/877524"
+    },
+    "on-the-city-shore": {
+      "discogs": "https://www.discogs.com/master/984342"
+    },
+    "one-and-only-nakayama": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lCq235PJrfV36FztZZNltI40n2Gm2CPCY",
+      "spotify": "https://open.spotify.com/album/4L2J5GXMaqth2Z4fJATO9M",
+      "apple": "https://music.apple.com/jp/album/one-and-only/606728688",
+      "discogs": "https://www.discogs.com/release/7886933"
+    },
+    "onuki-cliche": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mfs0VoYlWX0vyDmP8UmiwuxfXEuCUXago",
+      "spotify": "https://open.spotify.com/album/1qkSyvtoFeLhtyjNblf4w7",
+      "apple": "https://music.apple.com/us/album/1480500432",
+      "discogs": "https://www.discogs.com/master/657733"
+    },
+    "onuki-grey-skies": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nbHxPBzi1VQfZY1A53bym0QhvbL5DrtDY",
+      "spotify": "https://open.spotify.com/album/0zR9E4sPSBg7xbPIFqFY5z",
+      "apple": "https://music.apple.com/us/album/1481221224",
+      "discogs": "https://www.discogs.com/master/492681"
+    },
+    "onuki-mignonne": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kAaxUi79SQ25tStZUR_aXfzJjQwXCt3aA",
+      "spotify": "https://open.spotify.com/album/0Y4RPWAZZui6gUL1kwgND6",
+      "apple": "https://music.apple.com/jp/album/1597423751",
+      "discogs": "https://www.discogs.com/master/530233"
+    },
+    "onuki-romantique": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kBdvkZoXwIp5p-yjllnuya06WKXjzH6eI",
+      "spotify": "https://open.spotify.com/album/2iTBeZDMkRpegOcicZ12Bl",
+      "apple": "https://music.apple.com/jp/album/1597424537",
+      "discogs": "https://www.discogs.com/master/428058"
+    },
+    "orient": {
+      "discogs": "https://www.discogs.com/master/813483"
+    },
+    "original-love-love-love": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_n74JxmIjsC_hLD_3Al0kiVJW6iiNMW0Yo",
+      "discogs": "https://www.discogs.com/release/11655964"
+    },
+    "our-connection": {
+      "spotify": "https://open.spotify.com/album/6bSYfNaRLzYBsmHDBwHjM1",
+      "apple": "https://music.apple.com/us/album/%E3%82%A2%E3%83%AF%E3%83%BC-%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3/273010135",
+      "discogs": "https://www.discogs.com/master/1008689"
+    },
+    "over-off-course": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nh70wBmsXC2hT-3oR8ujsx6Q_iXpS8OGw",
+      "spotify": "https://open.spotify.com/album/7d9yPFvTj1LCdqK0iMlLtx",
+      "apple": "https://music.apple.com/us/album/over/720526700",
+      "discogs": "https://www.discogs.com/master/1644648"
+    },
+    "overlap": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nfYQR3-YQ8RMOynvt_huAb09jW4yF_Ju0",
+      "apple": "https://music.apple.com/jp/album/overlap/1537219257",
+      "discogs": "https://www.discogs.com/release/33724341"
+    },
+    "ozaki-mind-drops": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nTmLuL0TfRRJALfwad3pdN6FspSNQmSek",
+      "spotify": "https://open.spotify.com/album/6PDMlNQwMnCjb9Xr01TMlh",
+      "apple": "https://music.apple.com/jp/album/720345229",
+      "discogs": "https://www.discogs.com/master/1532785"
+    },
+    "ozaki-prismy": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mlxIvsuJVwQvRF0RWrE-Eyu6K89ma2NcI",
+      "spotify": "https://open.spotify.com/album/17kZvktEgBOJeHfkjlabDE",
+      "discogs": "https://www.discogs.com/master/1699546"
+    },
+    "ozaki-shady": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kfza6o0kKhmxJE5b3qrtQM4NsM3Icl75s",
+      "spotify": "https://open.spotify.com/album/5nmYJKydQYpjmgu1YCJkmn",
+      "discogs": "https://www.discogs.com/master/1101925"
+    },
+    "pacific": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lvlEKuqNvBPy4qxKKcV8i9t5FhJ12hTH4",
+      "spotify": "https://open.spotify.com/album/6PnbwR4pgQQZDrLUdw6Kc7",
+      "apple": "https://music.apple.com/jp/album/pacific/1538790131",
+      "discogs": "https://www.discogs.com/master/408982"
+    },
+    "painted-woman": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_muTmXtdZy-k3w0zG64uZMh6Qb8PbbDOx4",
+      "spotify": "https://open.spotify.com/album/0mZOYr5JOK30XDTzaYSQFw",
+      "apple": "https://music.apple.com/us/album/painted-woman/294774467",
+      "discogs": "https://www.discogs.com/master/523457"
+    },
+    "papa-hemingway": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lJH6GcMT55l7hD8K7zt5IRTa9O7n8kSp4",
+      "discogs": "https://www.discogs.com/release/10026742"
+    },
+    "paraiso": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lMaBl6Am21SC8m13f-QGooBT4Iu8qJw34",
+      "spotify": "https://open.spotify.com/album/2WehoDdFUCXFkI1GPzNXsb",
+      "apple": "https://music.apple.com/jp/album/%E3%81%AF%E3%82%89%E3%81%84%E3%81%9D/1536707953",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/288638"
+    },
+    "pearl-pierce": {
+      "apple": "https://music.apple.com/jp/album/pearl-pierce/1436012454",
+      "discogs": "https://www.discogs.com/master/364457"
+    },
+    "personally-inagaki": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nlccLysKwFKu_GBuiIoxNe7mu87beV-Ak",
+      "apple": "https://music.apple.com/jp/album/personally/1444138608",
+      "discogs": "https://www.discogs.com/master/1628808"
+    },
+    "philharmony": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lytsn_3abp_Sb-hq9uJ_pIddJovKKztQw",
+      "spotify": "https://open.spotify.com/album/3WFwWemOagEeB7XdtveFLe",
+      "apple": "https://music.apple.com/jp/album/%E3%83%95%E3%82%A3%E3%83%AB%E3%83%8F%E3%83%BC%E3%83%A2%E3%83%8B%E3%83%BC/1536707985",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/135216"
+    },
+    "photographs-casiopea": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mAglIfDsis7u-JMfpJYjbpwbWjGIgrZYc",
+      "spotify": "https://open.spotify.com/album/4VNVekzFYVGs4z4gI6m3Vj",
+      "apple": "https://music.apple.com/jp/album/photographs/1535034824",
+      "discogs": "https://www.discogs.com/master/820769"
+    },
+    "pineapple": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kSaoeDimcNfhiaIR_IcDT9IauLwsSF0Nk",
+      "apple": "https://music.apple.com/jp/album/pineapple/1536761438",
+      "discogs": "https://www.discogs.com/master/427700"
+    },
+    "piper-summer-breeze": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mBoJZQmO62CpXPMQFsO4bf8ta1G6iLc6o",
+      "spotify": "https://open.spotify.com/album/614LGcMwiEpyQ5SVg6S5Im",
+      "apple": "https://music.apple.com/us/album/summer-breeze/1790520587",
+      "discogs": "https://www.discogs.com/master/1307015"
+    },
+    "planetarium-sudo": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kyqhOxWHDE92XNDNdE6kwWaoXWqpbThl4",
+      "spotify": "https://open.spotify.com/album/78tEeRZHI4y3RqdhtqGgoh",
+      "apple": "https://music.apple.com/us/album/planetarium/1536717346",
+      "discogs": "https://www.discogs.com/release/8396418"
+    },
+    "pocket-music": {
+      "discogs": "https://www.discogs.com/master/626487"
+    },
+    "pocket-park": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nw9zJ4E2hvUOYFHiUagUIZD0tV3fi7sh4",
+      "spotify": "https://open.spotify.com/album/2KdA0eZh5kenzjSKfPAriM",
+      "apple": "https://music.apple.com/jp/album/pocket-park-2008-remastered/1858846505",
+      "discogs": "https://www.discogs.com/master/949357"
+    },
+    "portrait-takeuchi": {
+      "spotify": "https://open.spotify.com/album/71F8k5XDB6TqLEDrdzqGrP",
+      "apple": "https://music.apple.com/jp/album/portrait/1535984531",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/932826"
+    },
+    "possibility-nakamori": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kRnv_P-JnHTvhB90fjUuN0OL1BiDc5Sdw",
+      "spotify": "https://open.spotify.com/album/670Wp3b3VQR79ARYf1Fnxu",
+      "apple": "https://music.apple.com/jp/album/possibility-2012-remaster/1388976029",
+      "discogs": "https://www.discogs.com/master/836437"
+    },
+    "pressures-and-pleasures": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lW60EAx6tdUIdMvNCeM2k-0RwHANHxam4",
+      "spotify": "https://open.spotify.com/album/1qS1qtS4YHA8jtwEsE8tcf",
+      "apple": "https://music.apple.com/jp/album/the-pressures-and-the-pleasures-2018-remaster/1447143452",
+      "discogs": "https://www.discogs.com/master/942477"
+    },
+    "puzzle-nakahara": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nv6e4PbuI2o8j3O_FwJN4s0OXeXUOU4lk",
+      "spotify": "https://open.spotify.com/album/6kdBnPJnlaWSKkl9t9ws3T",
+      "apple": "https://music.apple.com/jp/album/puzzle/720372139",
+      "discogs": "https://www.discogs.com/release/15271624"
+    },
+    "quiet-life": {
+      "spotify": "https://open.spotify.com/album/6HSiOQVxo7HrYf05PcLC0S",
+      "apple": "https://music.apple.com/jp/album/quiet-life-30th-anniversary-edition-2022-remaster/1640441764",
+      "discogs": "https://www.discogs.com/master/1587653"
+    },
+    "quiet-skies": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mTx02F_4ss8IbbDylVHwm8_xG5qpt83xs",
+      "spotify": "https://open.spotify.com/album/1EFGAbUC6J8pqB37ipp12T",
+      "apple": "https://music.apple.com/jp/album/quiet-skies-2019-remastered/1478424645",
+      "discogs": "https://www.discogs.com/master/949005"
+    },
+    "ra-mu-thanks-giving": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nU0VnXjZxr_GzQYl2MyerD0beh9nTxdtU",
+      "spotify": "https://open.spotify.com/album/03lL8lCH3909Jlp5hZvJN3",
+      "discogs": "https://www.discogs.com/master/1100187"
+    },
+    "radio-days-suzuki": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kaTth1GB3PZ1tki9VG3mCDY6PKENhTyAI",
+      "spotify": "https://open.spotify.com/album/4TN61sQgaLlwOCvCiyNtkY",
+      "apple": "https://music.apple.com/us/album/radio-days/1536192499",
+      "discogs": "https://www.discogs.com/master/1402145"
+    },
+    "rainbow-goblins": {
+      "spotify": "https://open.spotify.com/album/6es3mdUqpOlHSXPT6QeC7Y",
+      "apple": "https://music.apple.com/jp/album/%E8%99%B9%E4%BC%9D%E8%AA%AC-the-rainbow-goblins/1444174484",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/392507"
+    },
+    "rainbow-ohashi": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_m99Vv8ZGRPrfKVL3redbpNztIfy7HFsBY",
+      "spotify": "https://open.spotify.com/album/465AMZHqKJo1GbIptNitEE",
+      "apple": "https://music.apple.com/jp/album/rainbow/1468867336",
+      "discogs": "https://www.discogs.com/release/14752592"
+    },
+    "rajie-heart-to-heart": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kD74vKWYstzbCQOEnDFFt8aspl4Mg-Bks",
+      "apple": "https://music.apple.com/jp/album/heart-to-heart/1537078046",
+      "discogs": "https://www.discogs.com/master/1581407"
+    },
+    "rajie-love-heart": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_l2x9RD7epnHWykU-SKBwjD6DZzUd_p2PA",
+      "apple": "https://music.apple.com/jp/album/love-heart/1537078312",
+      "discogs": "https://www.discogs.com/master/941155"
+    },
+    "rajie-quatre": {
+      "discogs": "https://www.discogs.com/master/1597396"
+    },
+    "realtime-to-paradise": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lGg-hPfYYLUBwVnqH06Q_6R9hTcxRl9UA",
+      "spotify": "https://open.spotify.com/album/6EtgEDiLOeRNvAkypx1kwr",
+      "apple": "https://music.apple.com/jp/album/realtime-to-paradise-35th-anniversary-edition/1630062322",
+      "discogs": "https://www.discogs.com/release/7734497",
+      "note": "流媒体为 2022 年 35 周年重制版，含加曲。"
+    },
+    "reflections": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lwtri8TusMx084Kq3NPGhCMpOZ89QyfC4",
+      "spotify": "https://open.spotify.com/album/1xq0dT5qsTT4VVimv06o7Y",
+      "apple": "https://music.apple.com/jp/album/reflections/1442489774",
+      "discogs": "https://www.discogs.com/master/838117"
+    },
+    "relief-72-hours": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_n8SwB0Eno0kbzGDAtaHL-DvR_VguZPOqI",
+      "spotify": "https://open.spotify.com/album/6Flte85iZhB31faD8mWRl5",
+      "apple": "https://music.apple.com/us/album/relief-72-hours/1536777011",
+      "discogs": "https://www.discogs.com/master/802576"
+    },
+    "request": {
+      "spotify": "https://open.spotify.com/album/4IjRikscB01fLT0BtKT5g5",
+      "apple": "https://music.apple.com/jp/album/request-30th-anniversary-edition-2017-remaster/1584649558",
+      "discogs": "https://www.discogs.com/master/1024147"
+    },
+    "resort-square": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nPriqwzEyOW86fVrW8NVBnlfV7KSqyqKg",
+      "apple": "https://music.apple.com/jp/album/r-e-s-o-r-t/1538799719",
+      "discogs": "https://www.discogs.com/master/1248920"
+    },
+    "revue-matsubara": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lfAK6dk0rZmnzm8SaU9EIrTJtCVOoYHsg",
+      "spotify": "https://open.spotify.com/album/2dS7Fz90RKljJiBzbkSAWs",
+      "apple": "https://music.apple.com/jp/album/revue/1859518821",
+      "discogs": "https://www.discogs.com/release/12455996"
+    },
+    "ride-on-time": {
+      "discogs": "https://www.discogs.com/master/966502"
+    },
+    "rivers-island": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lRCe2vX9n7HfmaeTukKu4VvDizrM9BuMg",
+      "spotify": "https://open.spotify.com/album/333ruLaGk52CqdgdBzMgjz",
+      "apple": "https://music.apple.com/jp/album/rivers-island/678044480",
+      "discogs": "https://www.discogs.com/master/1365807"
+    },
+    "ryusenkei-80": {
+      "apple": "https://music.apple.com/jp/album/streamline-80-ryusenkei80/1436012629",
+      "discogs": "https://www.discogs.com/master/666205"
+    },
+    "ryusenkei-city-music": {
+      "discogs": "https://www.discogs.com/release/10030191"
+    },
+    "ryusenkei-illusions": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lI5hFG6ObC1x5nCkH7Ck2S_CxEKw3rZzI",
+      "spotify": "https://open.spotify.com/album/2jCFAfhBQw262nqznoDUkL",
+      "apple": "https://music.apple.com/jp/album/1751862149",
+      "discogs": "https://www.discogs.com/release/30826539"
+    },
+    "sachet-kado": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lxXBQ6LMi_XXzDRoz3BbtAsd2VsqOQDLc",
+      "spotify": "https://open.spotify.com/album/5Cb0CfwQwn1rBcjnPlLQVb",
+      "apple": "https://music.apple.com/jp/album/sachet/74903547",
+      "discogs": "https://www.discogs.com/master/1260972"
+    },
+    "sai-matsubara": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nNAKd9kvFHacxZpT9q7SCgzyHoTc2u_8s",
+      "spotify": "https://open.spotify.com/album/3Q1DR9shRP5d5Tt6sXqVBn",
+      "apple": "https://music.apple.com/jp/album/aya/1859518729",
+      "discogs": "https://www.discogs.com/release/12985036"
+    },
+    "sailing-blaster": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mD-DHXzlExuuZAaqXWjxLtSo7h8zPNDlU",
+      "spotify": "https://open.spotify.com/album/2RY2TjCAjXaqxh69aZVxuL",
+      "apple": "https://music.apple.com/jp/album/sailing-blaster/1537227807",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/708388"
+    },
+    "sakuban-oaishimashou": {
+      "spotify": "https://open.spotify.com/album/1SOU69vRno4XD2yvz7zqF4",
+      "apple": "https://music.apple.com/jp/album/i-will-see-you-last-night-sakuban-oaishimasyou/1436012839",
+      "discogs": "https://www.discogs.com/master/1342112"
+    },
+    "saravah": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mOYPtPg_eyG-WQjEn6Ne_kSor6k4SOUtA",
+      "spotify": "https://open.spotify.com/album/7zm4nIZF4qXakdPYBcJgba",
+      "apple": "https://music.apple.com/us/album/saravah/1479528721",
+      "discogs": "https://www.discogs.com/master/121633"
+    },
+    "sea-breeze": {
+      "discogs": "https://www.discogs.com/master/547279"
+    },
+    "sea-flight": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_m5aDGogbAilOHZXJl2Hsx8Y9tvxd12D3g",
+      "spotify": "https://open.spotify.com/album/1wUytSYp6OJ3XBX0tbqJn4",
+      "apple": "https://music.apple.com/us/album/sea-flight-5/1594120999",
+      "discogs": "https://www.discogs.com/master/982711"
+    },
+    "sea-is-a-lady": {
+      "discogs": "https://www.discogs.com/master/1037254"
+    },
+    "seaside-lovers": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kFCN1kqerlos5-ohPzAJNRslDgCa0RWHM",
+      "apple": "https://music.apple.com/us/album/seaside-lovers/1538792061",
+      "discogs": "https://www.discogs.com/master/597812"
+    },
+    "sentimental-city-romance-debut": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lSZxn0nPlnI5b_urdPOChUgef-6XaazXQ",
+      "spotify": "https://open.spotify.com/album/1RaDKhZ76fYcl7rHqONIAX",
+      "apple": "https://music.apple.com/us/album/%E3%82%BB%E3%83%B3%E3%83%81%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB-%E3%82%B7%E3%83%86%E3%82%A3-%E3%83%AD%E3%83%9E%E3%83%B3%E3%82%B9/1537338900",
+      "discogs": "https://www.discogs.com/master/1071584"
+    },
+    "september-wind": {
+      "spotify": "https://open.spotify.com/album/39f3ynO3wL6wJpI3NBGiMz",
+      "discogs": "https://www.discogs.com/master/1110154"
+    },
+    "sexy-robot": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mlOXFObsyRnIuZnpU_11fMCvLNuG3pA4w"
+    },
+    "seychelles": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mq2R_-Uo3klsyfI_ZBfu0Opi52CvYhFWA",
+      "spotify": "https://open.spotify.com/album/7BQPfd39YTObQGamGhDF7g",
+      "apple": "https://music.apple.com/jp/album/seychelles/1443091653",
+      "discogs": "https://www.discogs.com/master/602189"
+    },
+    "shake-it-paradise": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_m2srQDJWQrZWbyxehbSZ0C8ocGkHQ-T8A",
+      "spotify": "https://open.spotify.com/album/4ZA8qvyScEfx6IHAEO5d3z",
+      "discogs": "https://www.discogs.com/master/476972"
+    },
+    "shalom": {
+      "apple": "https://music.apple.com/jp/album/shalom/1443337114",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/release/14752645"
+    },
+    "shambara-debut": {
+      "discogs": "https://www.discogs.com/release/9473015"
+    },
+    "shikisai-kankaku": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mRKCEs9KOonOPE9xdkAkMH9kWx0FFlDk0",
+      "spotify": "https://open.spotify.com/album/30yjEIIe28jhWcNKUoxXdI",
+      "apple": "https://music.apple.com/jp/album/%E8%89%B2%E5%BD%A9%E6%84%9F%E8%A6%9A/339664331",
+      "discogs": "https://www.discogs.com/master/1165661"
+    },
+    "shinbangumi": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lawWipSRv5WRgYhRJEBDLygOrHzYUH6U0",
+      "spotify": "https://open.spotify.com/album/6bgUdri7frTG9Aqo3Xusw7",
+      "apple": "https://music.apple.com/jp/album/shinbangumi/1743238426",
+      "discogs": "https://www.discogs.com/master/3596240"
+    },
+    "shylights": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_k_6jxKXMjpE7PuOA35_szNuTLcCfPhBKk",
+      "spotify": "https://open.spotify.com/album/6TpjMReEFWnoBPi3q3ecOo",
+      "apple": "https://music.apple.com/jp/album/1444222285",
+      "discogs": "https://www.discogs.com/master/1514866"
+    },
+    "signifie": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nm16aJFLC6auBtbUZ5wB5PgARIGLVAfLw",
+      "spotify": "https://open.spotify.com/album/6LKkJL0zuPD5XcAqAbnOF4",
+      "apple": "https://music.apple.com/jp/album/signifie-mastered-by-bernie-grundman/1597425520",
+      "discogs": "https://www.discogs.com/master/654967"
+    },
+    "soft-storm": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lGDV3CQjpfkmDlUx2hAh3Iyg1WyZHRxes",
+      "spotify": "https://open.spotify.com/album/22AUTK02WtnB1jRKxSoCJb"
+    },
+    "solid-state-survivor": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_n-5DGlBFDq3baxVAH8Ly6GhO9rpFGqYLE",
+      "spotify": "https://open.spotify.com/album/5z480Ywi9Hn3EQV8N4UwEN",
+      "apple": "https://music.apple.com/jp/album/%E3%82%BD%E3%83%AA%E3%83%83%E3%83%89-%E3%82%B9%E3%83%86%E3%82%A4%E3%83%88-%E3%82%B5%E3%83%B4%E3%82%A1%E3%82%A4%E3%83%B4%E3%82%A1%E3%83%BC/1536757049",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/45171"
+    },
+    "someday-sano": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nWuWV9x2K1gKFLP79r7qzBE1ycqrZjU7k",
+      "spotify": "https://open.spotify.com/album/2nzAHzX8o1cCrbibvcHeEc",
+      "apple": "https://music.apple.com/jp/album/someday/1536974104",
+      "discogs": "https://www.discogs.com/release/1182095"
+    },
+    "songs": {
+      "discogs": "https://www.discogs.com/master/398344"
+    },
+    "sons-of-1973": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_n2YcDR8zALb9lCgJqHPkdIH3RRy46o-vw",
+      "spotify": "https://open.spotify.com/album/5kzKkjwgvJ2az8v54K8wQh",
+      "apple": "https://music.apple.com/jp/album/sons-of-1973/1804827966",
+      "discogs": "https://www.discogs.com/release/13923798"
+    },
+    "soryo-city-lights": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lJRapFQwtjGbkJyMe8spWidq9FR1Z2SaU",
+      "spotify": "https://open.spotify.com/album/3T28jNrwSvbhytK59y3cAg",
+      "apple": "https://music.apple.com/gb/album/1537204949",
+      "discogs": "https://www.discogs.com/master/1178856"
+    },
+    "soryo-its-about-time": {
+      "discogs": "https://www.discogs.com/master/1327346"
+    },
+    "soryo-momentary": {
+      "discogs": "https://www.discogs.com/release/30783507"
+    },
+    "south-of-the-border": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lhQ_bnwHQekLOaTuWb091ilJsahgNlmTg",
+      "discogs": "https://www.discogs.com/master/1066478"
+    },
+    "soyokaze-apartment": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_ktQbxNwXr16TPH2zojSpZv18ziQ6YFElw",
+      "spotify": "https://open.spotify.com/album/05b7MdxKhnHe7zA3HRVw2c",
+      "apple": "https://music.apple.com/jp/album/%E3%81%9D%E3%82%88%E9%A2%A8%E3%82%A2%E3%83%91%E3%83%BC%E3%83%88%E3%83%A1%E3%83%B3%E3%83%88201-ep/1486278272",
+      "discogs": "https://www.discogs.com/release/11201756"
+    },
+    "spacy": {
+      "discogs": "https://www.discogs.com/master/567245"
+    },
+    "sparkle-kisugi": {
+      "spotify": "https://open.spotify.com/album/5jvS0Wo5yWnT644HtZD5YD",
+      "apple": "https://music.apple.com/jp/album/sparkle/1443313279",
+      "appleJpOnly": true
+    },
+    "speak-low-minami": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lg1eW6f68Le3vADTUOwhC2Znoy_glY4Lc",
+      "apple": "https://music.apple.com/jp/album/speak-low/1536767598",
+      "discogs": "https://www.discogs.com/release/14955050"
+    },
+    "spring-is-nearly-here": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kHXy8ZsP1DV4FO6QYvz9ZrGmCQx1GeGKc",
+      "discogs": "https://www.discogs.com/master/823517"
+    },
+    "star-gazers": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mgA8KHgg1jcHfnj5a4TDrISVNv0cJabLo",
+      "apple": "https://music.apple.com/jp/album/stargazer/1537219115",
+      "discogs": "https://www.discogs.com/master/1396239"
+    },
+    "studio-cat": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nAee2julxgPGbZmFH9iVA2aIh0BmTvXlE",
+      "spotify": "https://open.spotify.com/album/4IRQR4qoN4tyQ8C96NUqkm",
+      "apple": "https://music.apple.com/us/album/studio-cat-tsuyoshi-kon/784375642",
+      "discogs": "https://www.discogs.com/master/1105215"
+    },
+    "such-a-funky-thang": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mVUKFO3-Y7M4P5P_sGYfWYhENBD4OgvZE",
+      "spotify": "https://open.spotify.com/album/5DeYEMb90tlpu06cmcAmln",
+      "apple": "https://music.apple.com/jp/album/such-a-funky-thang/1534587825",
+      "discogs": "https://www.discogs.com/master/476974"
+    },
+    "summer-farewells": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mnqq_NaSPHmZ2TKsr_g-dgEskYhdFlnzA",
+      "spotify": "https://open.spotify.com/album/7L8WnYhGBYdTZO8uP30SrL",
+      "apple": "https://music.apple.com/jp/album/summer-farewells/838131696",
+      "discogs": "https://www.discogs.com/master/1358058"
+    },
+    "sunshine-kiz": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_k4VEti4Dg36cqoaQ9WqSrv9k6HxuE1QWY",
+      "apple": "https://music.apple.com/jp/album/1503410707",
+      "discogs": "https://www.discogs.com/master/1184168"
+    },
+    "sunshower": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_n-inFHdv2GgBQDOwaaBfrtM4YyJ9ogRmg",
+      "spotify": "https://open.spotify.com/album/1tirkouCp0ofWI1IADUvy2",
+      "apple": "https://music.apple.com/jp/album/sunshower/1481213369",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/742672"
+    },
+    "super-flight": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nS5OWeVFJK2GJpSAEPPYBgTxhFUg40MBs",
+      "spotify": "https://open.spotify.com/album/0WbJysvT1uSd5sHaP2QPG9",
+      "apple": "https://music.apple.com/jp/album/super-flight/1535034706",
+      "discogs": "https://www.discogs.com/master/461753"
+    },
+    "super-market-sato": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lTz9KGhVdRzFfk_v3xYjRI_x46GjXS550",
+      "spotify": "https://open.spotify.com/album/0gL7jDFYfF6QzfEWdofTxF",
+      "apple": "https://music.apple.com/jp/album/super-market/1533629946",
+      "discogs": "https://www.discogs.com/master/823592"
+    },
+    "surf-and-snow": {
+      "spotify": "https://open.spotify.com/album/6T00pjmcIwiUhF0Jc7TGRr",
+      "apple": "https://music.apple.com/jp/album/surf-snow/1436009678",
+      "discogs": "https://www.discogs.com/master/1274960"
+    },
+    "surfbank-social-club": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lXreqbTtmJMaNNSUsrO9SIbSF9CutfS9M",
+      "spotify": "https://open.spotify.com/album/0FEyh9ZkZzweAFgLAtN3D7",
+      "discogs": "https://www.discogs.com/release/12499325"
+    },
+    "t-wave": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mRpGVpTFr00o18oTv3vMVgpoWgUYoIBic",
+      "apple": "https://music.apple.com/jp/album/t-wave/1442930745",
+      "discogs": "https://www.discogs.com/master/513234"
+    },
+    "taian-yoko": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mrWVZ8JxE58f28wtOu-hFgOYtb2e9vA80",
+      "spotify": "https://open.spotify.com/album/15tNYgtKHQll4YYdWkTWqL",
+      "apple": "https://music.apple.com/jp/album/%E6%B3%B0%E5%AE%89%E6%B4%8B%E8%A1%8C/1404190104",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/444443"
+    },
+    "takanaka-self": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nZHT2_UZdLrg9qdjtoG5aR3OLwPA4MjUY",
+      "spotify": "https://open.spotify.com/album/6yFKbGAkjgnjQjfttbCAkW",
+      "apple": "https://music.apple.com/jp/album/takanaka/1442808423",
+      "discogs": "https://www.discogs.com/master/469706"
+    },
+    "talio": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lRKATwqc500w2-Y--lumLqWzqulBzd5Dk",
+      "spotify": "https://open.spotify.com/album/0dr012aQxGuticnr32vnhG",
+      "apple": "https://music.apple.com/jp/album/talio/1537047004",
+      "discogs": "https://www.discogs.com/release/16180437"
+    },
+    "tea-for-tears": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nsP95IpF-m3tsUP3Gezw2M9hwytFwgZIM",
+      "spotify": "https://open.spotify.com/album/4ZU8Zd85xbSpve4xsqynqA",
+      "apple": "https://music.apple.com/us/album/tea-for-tears/1443304405",
+      "discogs": "https://www.discogs.com/master/1105996"
+    },
+    "the-9th-wave": {
+      "spotify": "https://open.spotify.com/album/3b5cqoZmEXqH2XAQf3XANG",
+      "apple": "https://music.apple.com/jp/album/the-9th-wave/1536762392",
+      "discogs": "https://www.discogs.com/master/836642"
+    },
+    "the-bay": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lFyps2sxpq64jK-PZ6Pf9M-XVkBD5ST_0",
+      "spotify": "https://open.spotify.com/album/114nBwycDpuNZsYZyIySqh",
+      "apple": "https://music.apple.com/jp/album/the-bay/1006497430",
+      "discogs": "https://www.discogs.com/release/8778710"
+    },
+    "the-kids": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kwi-Orhzp4lPPW6OgoFMKuJ8z5eCKVEA4",
+      "spotify": "https://open.spotify.com/album/3HsoXyjYrSxESo3Ny9oILo",
+      "apple": "https://music.apple.com/jp/album/the-kids/1188914825",
+      "discogs": "https://www.discogs.com/master/1361569"
+    },
+    "the-show-lucky": {
+      "spotify": "https://open.spotify.com/album/5h4RmIF8HWnsTxYFBrM7uN",
+      "apple": "https://music.apple.com/gb/album/1024973986",
+      "discogs": "https://www.discogs.com/release/10922633"
+    },
+    "thousand-knives": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_n_mIWOHzhkWgVlwPLBtIX9MDkIYQ-jqhw",
+      "spotify": "https://open.spotify.com/album/0EwjDAYbgBNtS3zY7uPCh7",
+      "apple": "https://music.apple.com/jp/album/330744443",
+      "discogs": "https://www.discogs.com/master/47218"
+    },
+    "three-and-two": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nI8brH0pDY3HmXGnXm4enV9o_PghARYJg",
+      "apple": "https://music.apple.com/jp/album/three-and-two/720520357",
+      "discogs": "https://www.discogs.com/release/29016304"
+    },
+    "thru-traffic": {
+      "spotify": "https://open.spotify.com/album/1T7YTgL8Vwr6moOTW7gRhw",
+      "apple": "https://music.apple.com/jp/album/thru-traffic/1518743119",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/1236749"
+    },
+    "time-sato": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_ky7vsG1SGZl9VOIZXx_lvfV4abVvI-NT4",
+      "spotify": "https://open.spotify.com/album/3LpV3wZmofw0yyE9VL07GX",
+      "apple": "https://music.apple.com/jp/album/time/1533629908",
+      "discogs": "https://www.discogs.com/master/922359"
+    },
+    "timely": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nNiu-7idnKkBt0pGWsE2hncKvzpiHKH6Y",
+      "spotify": "https://open.spotify.com/album/3OvZYx7AAGplmJjwD29JiV",
+      "apple": "https://music.apple.com/jp/album/timely/283306771",
+      "discogs": "https://www.discogs.com/master/965114"
+    },
+    "tobira-no-fuyu": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lABi4Mpsqx8pbIIO27Wns0p-PgrdHGmoY",
+      "spotify": "https://open.spotify.com/album/6RIPbKWjHHRcmwAInhfZc5",
+      "apple": "https://music.apple.com/jp/album/%E6%89%89%E3%81%AE%E5%86%AC-remaster/1570631726",
+      "discogs": "https://www.discogs.com/master/525415"
+    },
+    "tohyama-next-door": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nCTg5AYzQTSRwkCMGZrfMe5s9aktGY--Y",
+      "apple": "https://music.apple.com/jp/album/next-door-2021-remaster/1584083636",
+      "discogs": "https://www.discogs.com/master/622389"
+    },
+    "tokyo-sniper": {
+      "spotify": "https://open.spotify.com/album/7HuoLofdIeVeDPGfDVHTCP",
+      "apple": "https://music.apple.com/jp/album/tokyo-sniper/206819463",
+      "discogs": "https://www.discogs.com/release/8753485"
+    },
+    "tokyo-special": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nMWRyMNegPCKODV7ZGV2zkooxUnGpOUKw",
+      "spotify": "https://open.spotify.com/album/46xhGBdollRAui0FdpJVJy",
+      "apple": "https://music.apple.com/jp/album/1596709137",
+      "discogs": "https://www.discogs.com/master/861369"
+    },
+    "tropic-of-capricorn": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kM4QmsNWvy0zmKf7hPEzznBAQHdmTjhu0",
+      "apple": "https://music.apple.com/jp/album/tropic-of-capricorn/1610488702",
+      "discogs": "https://www.discogs.com/master/923037"
+    },
+    "tropical-dandy": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nC67LYuiD7E-E2Rkuenn__vjaMFTivVQg",
+      "spotify": "https://open.spotify.com/album/6Mh962eho0iXGPiqJ9GCgV",
+      "apple": "https://music.apple.com/us/album/tropical-dandy/1830593481",
+      "discogs": "https://www.discogs.com/master/197250"
+    },
+    "trouble-in-paradise-anri": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kAIoK4y5BoQ_AVOTMINfhcuOxETV4fAX0",
+      "spotify": "https://open.spotify.com/album/51er4xyR5vxWak8YYVBdAE",
+      "apple": "https://music.apple.com/jp/album/trouble-in-paradise/838846004",
+      "discogs": "https://www.discogs.com/release/11573381"
+    },
+    "truth": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kUhU0R0thWzYI66gPP9XEou2D9_Nq_MCc",
+      "discogs": "https://www.discogs.com/master/458058"
+    },
+    "twilight-made": {
+      "discogs": "https://www.discogs.com/master/1300192",
+      "note": "原版整碟暂未上架主流流媒体平台，可先通过 Discogs 查阅实体发行与曲目信息。"
+    },
+    "twilight-zone": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kKWRHLTq6LFhdPzy92CyGEbowodBX14y4",
+      "spotify": "https://open.spotify.com/album/30f2PMk23fjPP9oBAILqGo",
+      "apple": "https://music.apple.com/jp/album/twilight-zone/1536908399",
+      "discogs": "https://www.discogs.com/master/484483"
+    },
+    "typhoon-lady": {
+      "spotify": "https://open.spotify.com/album/0rBZ3HZPzNdrMxqUag7ssB",
+      "apple": "https://music.apple.com/jp/album/1490826775",
+      "discogs": "https://www.discogs.com/master/899764"
+    },
+    "uchu-nippon-setagaya": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lcgcjtabncwibhp-Ws3rWJnLKxkzkVzH8",
+      "spotify": "https://open.spotify.com/album/0hUfv1cSXNaBZ6dHKGluEy",
+      "apple": "https://music.apple.com/jp/album/uchu-nippon-setagaya/1417096546",
+      "discogs": "https://www.discogs.com/master/351810"
+    },
+    "university-street": {
+      "spotify": "https://open.spotify.com/album/1PUnbBXMFYuDEQPEQ9PBLn",
+      "apple": "https://music.apple.com/jp/album/university-street/1535982933",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/1391097"
+    },
+    "utakata-no-opera": {
+      "discogs": "https://www.discogs.com/release/37167504"
+    },
+    "utopia": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nnXK8YxhP5xt7hTLwyR8ZvRFKzrWG1qzE",
+      "apple": "https://music.apple.com/jp/album/%E3%83%A6%E3%83%BC%E3%83%88%E3%83%94%E3%82%A2/1536761818",
+      "discogs": "https://www.discogs.com/master/428209"
+    },
+    "variety": {
+      "spotify": "https://open.spotify.com/album/3CBcuIFKPBBTHy7wLfGudH",
+      "apple": "https://music.apple.com/jp/album/variety-30th-anniversary-edition/1591437245",
+      "discogs": "https://www.discogs.com/master/606606"
+    },
+    "vitamin-epo": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lGRWs5gnYrIyYiUdJDA1UvlKLLQSbSgKs",
+      "spotify": "https://open.spotify.com/album/6IpND4kv199toWznRRTqrW",
+      "apple": "https://music.apple.com/jp/album/vitamin-epo/1529003241",
+      "discogs": "https://www.discogs.com/master/427933"
+    },
+    "voyager-yuming": {
+      "spotify": "https://open.spotify.com/album/09vyJ6gDeISMDXSUP6SAjo",
+      "apple": "https://music.apple.com/jp/album/voyager/1436012984",
+      "discogs": "https://www.discogs.com/master/574763"
+    },
+    "wave-anri": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kLzKDSv-InL0UsNJS-KtcKjM0ypI_0o98",
+      "spotify": "https://open.spotify.com/album/6QcggrY3doQ2gzJF94JqVu",
+      "apple": "https://music.apple.com/jp/album/wave/838841064",
+      "discogs": "https://www.discogs.com/master/1050848"
+    },
+    "we-are-off-course": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lhkWjAFWjkRTBOFgWrXAtXq9n2jC4yFrs",
+      "apple": "https://music.apple.com/jp/album/we-are/720530101",
+      "discogs": "https://www.discogs.com/release/19435270"
+    },
+    "weekend-fly-to-the-sun": {
+      "discogs": "https://www.discogs.com/master/459086"
+    },
+    "who-are-you": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kr2SlLStOqd99akRsIV0eeVvCd3xI7TaY",
+      "spotify": "https://open.spotify.com/album/3WXYm204XjpBOnSa5h847Z",
+      "apple": "https://music.apple.com/jp/album/who-are-you-2009-remastered/1859519177",
+      "discogs": "https://www.discogs.com/release/7277852"
+    },
+    "wish-iwasaki": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mPIUyPfO4hwV3vjy40gcMajMmqw4RRsFs",
+      "spotify": "https://open.spotify.com/album/6xjK04zBhWLj3QVNh7jiPW",
+      "apple": "https://music.apple.com/us/album/wish/251380244",
+      "discogs": "https://www.discogs.com/master/885638"
+    },
+    "yagamania": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_ltZ5AqYJeInKn9xG5ovubACKCZGP9mDQM",
+      "apple": "https://music.apple.com/jp/album/yagamania-1-2012-remaster/6781120737",
+      "discogs": "https://www.discogs.com/master/1350592"
+    },
+    "yagami-communication": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kn92B9Jre7-L9leTywaytMTOhlSuiVpWY",
+      "spotify": "https://open.spotify.com/album/5yTy8ckBM2ZfdoE98snIYW",
+      "apple": "https://music.apple.com/jp/album/communication-3-2012-remaster/6781121983",
+      "discogs": "https://www.discogs.com/master/593008"
+    },
+    "yagami-full-moon": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_m_tB0skQ3St_crMVcAnO3a8ScbLFYLCt4",
+      "spotify": "https://open.spotify.com/album/5nU6DjZucTZPJXIauRmCKy",
+      "apple": "https://music.apple.com/jp/album/full-moon/74904534",
+      "discogs": "https://www.discogs.com/master/1310523"
+    },
+    "yasuha-transit": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mBcSVMiGC26dlo3lGLAXgo-uxF0oK-iSc",
+      "apple": "https://music.apple.com/jp/album/transit/1629786972"
+    },
+    "ymo-bgm": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_meABPBGQyNYSIEdpmL0q5V3ijInZaEI5o",
+      "spotify": "https://open.spotify.com/album/5ouO0cdsV0laOO5u6jWHk4",
+      "apple": "https://music.apple.com/jp/album/bgm-2019-bob-ludwig-remastering/1537220385",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/45062"
+    },
+    "ymo-technodelic": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lfJdWH5KueIyAZspwqCgaYSJJ7vz0z_yY",
+      "spotify": "https://open.spotify.com/album/0UW16Q59LWnmJOLoonoBhr",
+      "apple": "https://music.apple.com/jp/album/%E3%83%86%E3%82%AF%E3%83%8E%E3%83%87%E3%83%AA%E3%83%83%E3%82%AF-2019-bob-ludwig-remastering/1537220505",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/45074"
+    },
+    "yogee-paraiso": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_l0JHc-9cJN8e6k078bcCQTfw8a30Px8GE",
+      "discogs": "https://www.discogs.com/release/11490345"
+    },
+    "yogee-waves": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mfgCFxZY5NbCXVmyQLr8jYYAxoqpt1l-8",
+      "spotify": "https://open.spotify.com/album/1i3Zwr5Pn7EZBSc65RaVKD"
+    },
+    "yogensha-no-yume": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_m9ykf427rPwXhb63UIx8rGMex-7t3uuXk",
+      "spotify": "https://open.spotify.com/album/5OATrM36NQM14zjZBcaAsu",
+      "apple": "https://music.apple.com/us/album/prophetic-dream/1442336182",
+      "discogs": "https://www.discogs.com/master/1331291"
+    },
+    "yoru-no-tabibito": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_l0LDKsjUxJq8ZTxlNhdEJ5KYFfFxtGg_Y",
+      "spotify": "https://open.spotify.com/album/7MzU2ptdxNqfg9bjkoH66a",
+      "discogs": "https://www.discogs.com/release/19819003"
+    },
+    "yoshino-fujimal": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kMXyXewoF-9nSTE2lpoioS-u2g7DNbsFY",
+      "discogs": "https://www.discogs.com/master/1109973"
+    },
+    "yuming-love-wars": {
+      "discogs": "https://www.discogs.com/master/1181182"
+    }
+  },
   "albumArt": {
     "14th-moon": {
       "image": "ui/album-art/14th-moon.jpg",
@@ -18613,6 +22872,10 @@
     "after-5-clash": {
       "image": "ui/album-art/after-5-clash.jpg",
       "source": "https://musicbrainz.org/release/ede40310-eb29-49ff-9244-392a9b2b3f4c"
+    },
+    "again-kurozumi": {
+      "image": "ui/album-art/again-kurozumi.jpg",
+      "source": "https://music.apple.com/us/album/again/1564854939"
     },
     "angel-touch-cindy": {
       "image": "ui/album-art/angel-touch-cindy.jpg",
@@ -18666,6 +22929,10 @@
       "image": "ui/album-art/beginning-takeuchi.jpg",
       "source": "https://music.apple.com/jp/album/beginning/1535982685"
     },
+    "beyond-sugiyama": {
+      "image": "ui/album-art/beyond-sugiyama.jpg",
+      "source": "https://music.apple.com/jp/album/beyond-35th-anniversary-edition/1630706749"
+    },
     "bi-ki-ni": {
       "image": "ui/album-art/bi-ki-ni.jpg",
       "source": "https://music.apple.com/jp/album/bi-ki-ni/283306315"
@@ -18677,6 +22944,10 @@
     "bitter-and-sweet": {
       "image": "ui/album-art/bitter-and-sweet.jpg",
       "source": "https://music.apple.com/jp/album/bitter-and-sweet-2-including-karaoke-tracks-2023/1669715417"
+    },
+    "blendy-hirotani": {
+      "image": "ui/album-art/blendy-hirotani.jpg",
+      "source": "https://music.apple.com/jp/album/blendy/1183284515"
     },
     "boku-no-naka-no-shounen": {
       "image": "ui/album-art/boku-no-naka-no-shounen.jpg",
@@ -18713,6 +22984,10 @@
     "camera-talk": {
       "image": "ui/album-art/camera-talk.jpg",
       "source": "https://music.apple.com/jp/album/camera-talk-remastered-2006/290714279"
+    },
+    "canary": {
+      "image": "ui/album-art/canary.jpg",
+      "source": "https://music.apple.com/us/album/canary/1536761839"
     },
     "candy": {
       "image": "ui/album-art/candy.jpg",
@@ -18766,6 +23041,10 @@
       "image": "ui/album-art/copine-onuki.jpg",
       "source": "https://music.apple.com/jp/album/%E3%82%B3%E3%83%91%E3%83%B3/1436734571"
     },
+    "corner-top": {
+      "image": "ui/album-art/corner-top.jpg",
+      "source": "https://music.apple.com/us/album/corner-top/1746492858"
+    },
     "crimson": {
       "image": "ui/album-art/crimson.jpg",
       "source": "https://music.apple.com/jp/album/crimson-1-including-karaoke-tracks-2023-lacquer-master/1682898853"
@@ -18777,6 +23056,10 @@
     "crystal-city": {
       "image": "ui/album-art/crystal-city.jpg",
       "source": "https://www.universal-music.co.jp/ohashi-junko/products/upcy-9789/"
+    },
+    "crystal-night": {
+      "image": "ui/album-art/crystal-night.jpg",
+      "source": "https://music.apple.com/jp/album/crystal-night/1549816052"
     },
     "cupid": {
       "image": "ui/album-art/cupid.jpg",
@@ -18798,9 +23081,17 @@
       "image": "ui/album-art/dream-in-the-street.jpg",
       "source": "https://musicbrainz.org/release-group/4da7e468-e3d0-4663-a401-fa29d9e18816"
     },
+    "drops-sudo": {
+      "image": "ui/album-art/drops-sudo.jpg",
+      "source": "https://music.apple.com/us/album/drops/1536717198"
+    },
     "each-time": {
       "image": "ui/album-art/each-time.jpg",
       "source": "https://music.apple.com/jp/album/each-time/1734731460"
+    },
+    "emerald-shower": {
+      "image": "ui/album-art/emerald-shower.jpg",
+      "source": "https://music.apple.com/us/album/emerald-shower/1499773992"
     },
     "epo-down-town": {
       "image": "ui/album-art/epo-down-town.jpg",
@@ -18850,6 +23141,10 @@
       "image": "ui/album-art/for-you.jpg",
       "source": "https://musicbrainz.org/release/a2f8424d-552b-4d0d-ba5a-aa43fac1fbc7/cover-art"
     },
+    "frame-of-mind": {
+      "image": "ui/album-art/frame-of-mind.jpg",
+      "source": "https://music.apple.com/us/album/frame-of-mind/720291891"
+    },
     "funny-walkin": {
       "image": "ui/album-art/funny-walkin.jpg",
       "source": "https://columbia.jp/artist-info/satonanako/discography/COCP-39996.html"
@@ -18861,6 +23156,10 @@
     "fuyukukan": {
       "image": "ui/album-art/fuyukukan.jpg",
       "source": "https://music.apple.com/jp/album/%E6%B5%AE%E9%81%8A%E7%A9%BA%E9%96%93/339700770"
+    },
+    "gardenia": {
+      "image": "ui/album-art/gardenia.jpg",
+      "source": "https://music.apple.com/us/album/%E3%82%AC%E3%83%BC%E3%83%87%E3%82%A3%E3%83%8B%E3%82%A2/720317917"
     },
     "gentle-breeze-piper": {
       "image": "ui/album-art/gentle-breeze-piper.jpg",
@@ -18906,6 +23205,10 @@
       "image": "ui/album-art/hosono-house.jpg",
       "source": "https://music.apple.com/jp/album/hosono-house/1403212957"
     },
+    "i-love-you-off-course": {
+      "image": "ui/album-art/i-love-you-off-course.jpg",
+      "source": "https://music.apple.com/us/album/i-love-you/720530324"
+    },
     "i-love-you-so": {
       "image": "ui/album-art/i-love-you-so.jpg",
       "source": "https://music.apple.com/jp/album/i-love-you-so/716251162"
@@ -18921,6 +23224,10 @@
     "iijima-rose": {
       "image": "ui/album-art/iijima-rose.jpg",
       "source": "https://www.jvcmusic.co.jp/-/Discography/A000283/VIZL-1648.html"
+    },
+    "im-not-in-love-piper": {
+      "image": "ui/album-art/im-not-in-love-piper.jpg",
+      "source": "https://musicbrainz.org/release-group/261b885e-2c35-4110-9803-38b867e642cf"
     },
     "imitation-lonely": {
       "image": "ui/album-art/imitation-lonely.jpg",
@@ -18974,6 +23281,10 @@
       "image": "ui/album-art/kikuchi-adventure.jpg",
       "source": "https://www.vap.co.jp/momoko_subscription/"
     },
+    "killing-me": {
+      "image": "ui/album-art/killing-me.jpg",
+      "source": "https://music.apple.com/us/album/killing-me/1537122178"
+    },
     "kimagure-ishikawa": {
       "image": "ui/album-art/kimagure-ishikawa.jpg",
       "source": "https://musicbrainz.org/release-group/3147b97f-2948-49b6-92d5-229f56217031"
@@ -18994,9 +23305,21 @@
       "image": "ui/album-art/kissing-fish.jpg",
       "source": "https://columbia.jp/artist-info/satonanako/discography/COCP-39999.html"
     },
+    "kokinshu": {
+      "image": "ui/album-art/kokinshu.jpg",
+      "source": "https://music.apple.com/jp/album/kokinshuu-bonus-track-version/1443321682"
+    },
     "kokubu-steps": {
       "image": "ui/album-art/kokubu-steps.jpg",
       "source": "https://www.qobuz.com/us-en/album/steps-2-yurie-kokubu/ynm0joze7shic"
+    },
+    "komorebi-dori-nite": {
+      "image": "ui/album-art/komorebi-dori-nite.jpg",
+      "source": "https://music.apple.com/us/album/%E6%9C%A8%E6%B4%A9%E9%99%BD%E9%80%9A%E3%82%8A%E3%81%AB%E3%81%A6/121946272"
+    },
+    "kona-weather": {
+      "image": "ui/album-art/kona-weather.jpg",
+      "source": "https://music.apple.com/jp/album/kona-weather-35th-anniversary-edition/1630062210"
     },
     "kuchu-camp": {
       "image": "ui/album-art/kuchu-camp.jpg",
@@ -19034,6 +23357,10 @@
       "image": "ui/album-art/lets-do-it.jpg",
       "source": "https://music.apple.com/jp/album/%E6%84%9B%E3%81%AF%E6%80%9D%E3%81%86%E3%81%BE%E3%81%BE/1536908521"
     },
+    "life-ozawa": {
+      "image": "ui/album-art/life-ozawa.jpg",
+      "source": "https://music.apple.com/jp/album/life-2024-remaster/1758304671"
+    },
     "lightn-up": {
       "image": "ui/album-art/lightn-up.jpg",
       "source": "https://www.110107.com/s/oto/discography/MHJL-18"
@@ -19058,6 +23385,10 @@
       "image": "ui/album-art/love-trip.jpg",
       "source": "https://citypop.onvinyl.jp/item/prot-7001/"
     },
+    "lovers-logic-piper": {
+      "image": "ui/album-art/lovers-logic-piper.jpg",
+      "source": "https://music.apple.com/us/album/lovers-logic-remastered/1478429275"
+    },
     "magical": {
       "image": "ui/album-art/magical.jpg",
       "source": "https://music.apple.com/jp/album/magical-ohashi-junko-no-sekai-iii/1779831238"
@@ -19078,6 +23409,10 @@
       "image": "ui/album-art/mata-ashita.jpg",
       "source": "https://wmg.jp/murata-kazuhito/discography/3757"
     },
+    "matenro-no-heroine": {
+      "image": "ui/album-art/matenro-no-heroine.jpg",
+      "source": "https://music.apple.com/us/album/%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%81%AE%E3%83%92%E3%83%AD%E3%82%A4%E3%83%B3/1329384175"
+    },
     "melodies": {
       "image": "ui/album-art/melodies.jpg",
       "source": "https://wmg.jp/tatsuro/discography/3481"
@@ -19097,6 +23432,10 @@
     "mika-hot-menu": {
       "image": "ui/album-art/mika-hot-menu.jpg",
       "source": "https://music.apple.com/us/album/hot-menu/716127878"
+    },
+    "million-stars": {
+      "image": "ui/album-art/million-stars.jpg",
+      "source": "https://music.apple.com/jp/album/million-stars/381037358"
     },
     "minako-1975": {
       "image": "ui/album-art/minako-1975.jpg",
@@ -19190,6 +23529,10 @@
       "image": "ui/album-art/neuromantic.jpg",
       "source": "https://musicbrainz.org/release-group/d3d5a11d-5c4a-3111-955b-8c92e269228b"
     },
+    "never-ending-summer": {
+      "image": "ui/album-art/never-ending-summer.jpg",
+      "source": "https://music.apple.com/jp/album/never-ending-summer/678067366"
+    },
     "niagara-calendar-78": {
       "image": "ui/album-art/niagara-calendar-78.jpg",
       "source": "https://www.kiokunokiroku.jp/artist/000178/archive/002319"
@@ -19246,6 +23589,14 @@
       "image": "ui/album-art/original-love-love-love.jpg",
       "source": "https://originallove.com/discography/565"
     },
+    "our-connection": {
+      "image": "ui/album-art/our-connection.jpg",
+      "source": "https://music.apple.com/us/album/%E3%82%A2%E3%83%AF%E3%83%BC-%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3/273010135"
+    },
+    "over-off-course": {
+      "image": "ui/album-art/over-off-course.jpg",
+      "source": "https://music.apple.com/us/album/over/720526700"
+    },
     "overlap": {
       "image": "ui/album-art/overlap.jpg",
       "source": "https://music.apple.com/jp/album/overlap/1537219257"
@@ -19265,6 +23616,10 @@
     "pacific": {
       "image": "ui/album-art/pacific.jpg",
       "source": "https://music.apple.com/jp/album/pacific/1538790131"
+    },
+    "painted-woman": {
+      "image": "ui/album-art/painted-woman.jpg",
+      "source": "https://music.apple.com/us/album/painted-woman/294774467"
     },
     "papa-hemingway": {
       "image": "ui/album-art/papa-hemingway.jpg",
@@ -19297,6 +23652,10 @@
     "piper-summer-breeze": {
       "image": "ui/album-art/piper-summer-breeze.jpg",
       "source": "https://music.apple.com/us/album/summer-breeze/1790520587"
+    },
+    "planetarium-sudo": {
+      "image": "ui/album-art/planetarium-sudo.jpg",
+      "source": "https://music.apple.com/us/album/planetarium/1536717346"
     },
     "pocket-music": {
       "image": "ui/album-art/pocket-music.jpg",
@@ -19333,6 +23692,10 @@
     "ra-mu-thanks-giving": {
       "image": "ui/album-art/ra-mu-thanks-giving.jpg",
       "source": "https://www.vap.co.jp/momoko_subscription/"
+    },
+    "radio-days-suzuki": {
+      "image": "ui/album-art/radio-days-suzuki.jpg",
+      "source": "https://music.apple.com/us/album/radio-days/1536192499"
     },
     "rainbow-goblins": {
       "image": "ui/album-art/rainbow-goblins.jpg",
@@ -19414,9 +23777,17 @@
       "image": "ui/album-art/sakuban-oaishimashou.jpg",
       "source": "https://music.apple.com/jp/album/i-will-see-you-last-night-sakuban-oaishimasyou/1436012839"
     },
+    "saravah": {
+      "image": "ui/album-art/saravah.jpg",
+      "source": "https://music.apple.com/us/album/saravah/1479528721"
+    },
     "sea-breeze": {
       "image": "ui/album-art/sea-breeze.jpg",
       "source": "https://www.kiokunokiroku.jp/artist/000028/archive/000418"
+    },
+    "sea-flight": {
+      "image": "ui/album-art/sea-flight.jpg",
+      "source": "https://music.apple.com/us/album/sea-flight-5/1594120999"
     },
     "sea-is-a-lady": {
       "image": "ui/album-art/sea-is-a-lady.jpg",
@@ -19425,6 +23796,10 @@
     "seaside-lovers": {
       "image": "ui/album-art/seaside-lovers.jpg",
       "source": "https://music.apple.com/us/album/seaside-lovers/1538792061"
+    },
+    "sentimental-city-romance-debut": {
+      "image": "ui/album-art/sentimental-city-romance-debut.jpg",
+      "source": "https://music.apple.com/us/album/%E3%82%BB%E3%83%B3%E3%83%81%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB-%E3%82%B7%E3%83%86%E3%82%A3-%E3%83%AD%E3%83%9E%E3%83%B3%E3%82%B9/1537338900"
     },
     "september-wind": {
       "image": "ui/album-art/september-wind.jpg",
@@ -19514,6 +23889,10 @@
       "image": "ui/album-art/spacy.jpg",
       "source": "https://www.tatsuro.co.jp/discography/rca.php#album-rca02"
     },
+    "sparkle-kisugi": {
+      "image": "ui/album-art/sparkle-kisugi.jpg",
+      "source": "https://music.apple.com/jp/album/sparkle/1443313279"
+    },
     "speak-low-minami": {
       "image": "ui/album-art/speak-low-minami.jpg",
       "source": "https://music.apple.com/jp/album/speak-low/1536767598"
@@ -19525,6 +23904,10 @@
     "star-gazers": {
       "image": "ui/album-art/star-gazers.jpg",
       "source": "https://music.apple.com/jp/album/stargazer/1537219115"
+    },
+    "studio-cat": {
+      "image": "ui/album-art/studio-cat.jpg",
+      "source": "https://music.apple.com/us/album/studio-cat-tsuyoshi-kon/784375642"
     },
     "such-a-funky-thang": {
       "image": "ui/album-art/such-a-funky-thang.jpg",
@@ -19573,6 +23956,10 @@
     "talio": {
       "image": "ui/album-art/talio.jpg",
       "source": "https://www.jvcmusic.co.jp/-/Discography/A026842/VICL-65441.html"
+    },
+    "tea-for-tears": {
+      "image": "ui/album-art/tea-for-tears.jpg",
+      "source": "https://music.apple.com/us/album/tea-for-tears/1443304405"
     },
     "the-9th-wave": {
       "image": "ui/album-art/the-9th-wave.jpg",
@@ -19642,6 +24029,10 @@
       "image": "ui/album-art/truth.jpg",
       "source": "https://www.tsquare.jp/feature/history"
     },
+    "twilight-made": {
+      "image": "ui/album-art/twilight-made.jpg",
+      "source": "https://www.110107.com/s/oto/page/hideki_50th"
+    },
     "twilight-zone": {
       "image": "ui/album-art/twilight-zone.jpg",
       "source": "https://www.110107.com/s/oto/discography/MHJL-149"
@@ -19694,6 +24085,10 @@
       "image": "ui/album-art/who-are-you.jpg",
       "source": "https://music.apple.com/jp/album/who-are-you-2009-remastered/1859519177"
     },
+    "wish-iwasaki": {
+      "image": "ui/album-art/wish-iwasaki.jpg",
+      "source": "https://music.apple.com/us/album/wish/251380244"
+    },
     "yagamania": {
       "image": "ui/album-art/yagamania.jpg",
       "source": "https://music.apple.com/jp/album/yagamania-1-2012-remaster/6781120737"
@@ -19725,6 +24120,10 @@
     "yogee-waves": {
       "image": "ui/album-art/yogee-waves.jpg",
       "source": "https://yogeenewwaves.tokyo/disc/657"
+    },
+    "yogensha-no-yume": {
+      "image": "ui/album-art/yogensha-no-yume.jpg",
+      "source": "https://music.apple.com/us/album/prophetic-dream/1442336182"
     },
     "yoru-no-tabibito": {
       "image": "ui/album-art/yoru-no-tabibito.jpg",

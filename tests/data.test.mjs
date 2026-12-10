@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { nodes, edges } from '../src/data/catalog.ts';
+import { listenLinks } from '../src/data/listen-links.ts';
 import { branches, roles } from '../src/data/model.ts';
 import { decodeRoute, defaultRoute, encodeRoute } from '../src/ui/router.ts';
 
@@ -69,4 +70,28 @@ test('路由散列正确编码、解码并兼容旧链接', () => {
   assert.deepEqual(decodeRoute(encodeRoute(s)), s);
   assert.equal(decodeRoute('#page=chronicle').page, 'albums');
   assert.equal(decodeRoute('#surface=editions').editorialTab, 'editions');
+});
+
+test('专辑渠道链接均为合法直达页，禁止搜索链接', () => {
+  const directPatterns = {
+    youtubeMusic: /^https:\/\/music\.youtube\.com\/(?:playlist\?list=OLAK5uy_[A-Za-z0-9_-]+|browse\/MPREb_[A-Za-z0-9_-]+)$/,
+    spotify: /^https:\/\/open\.spotify\.com\/album\/[A-Za-z0-9]{22}$/,
+    apple: /^https:\/\/music\.apple\.com\/[a-z]{2}\/album\/(?:[^/?#]+\/)?\d+$/,
+    discogs: /^https:\/\/www\.discogs\.com\/(?:master|release)\/\d+$/,
+  };
+  const keys = Object.keys(listenLinks);
+  assert.ok(keys.length >= 200, '应覆盖多数已核实专辑渠道链接');
+  for (const [id, entry] of Object.entries(listenLinks)) {
+    const node = by.get(id);
+    assert.equal(node?.kind, 'album', '渠道链接必须指向有效专辑: ' + id);
+    let hasAny = false;
+    for (const [field, pattern] of Object.entries(directPatterns)) {
+      const url = entry[field];
+      if (!url) continue;
+      hasAny = true;
+      assert.match(url, pattern, `${id}.${field} 须为精确直达页: ${url}`);
+      assert.doesNotMatch(url, /\/search\b|[?&](?:q|term)=/i, `${id}.${field} 禁止搜索链: ${url}`);
+    }
+    assert.ok(hasAny || entry.note, `${id} 不应保留空对象`);
+  }
 });

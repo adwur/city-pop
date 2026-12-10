@@ -10,6 +10,7 @@
     "preview": "node scripts/serve.mjs",
     "verify:data": "node research/data/verify.mjs .",
     "refresh:data": "node research/data/verify.mjs . --refresh",
+    "refresh:links": "node scripts/collect-links.mjs",
     "build:fonts": "python scripts/build-fonts.py"
   },
   "engines": {

@@ -328,7 +328,7 @@ def main() -> None:
         "",
     ])
 
-    (OUT_FONTS / "title-fonts.css").write_text("\n".join(css_lines), encoding="utf-8")
+    (OUT_FONTS / "title-fonts.css").write_text("\n".join(css_lines), encoding="utf-8", newline="\n")
     print("Wrote ui/fonts/title-fonts.css cleanly. Missing CJK glyphs:", len(missing))
 
 

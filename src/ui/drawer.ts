@@ -1,6 +1,7 @@
 import type { AtlasNode, Edge } from '../data/model';
 import { markets, missingMarketNote, revivalLabels, roles } from '../data/model';
 import { editions } from '../data/listening-index';
+import { listenLinks } from '../data/listen-links';
 import { displayTitle, secondaryTitleEntries } from '../titles';
 import type { ArchiveIndex } from './helpers';
 import {
@@ -42,23 +43,49 @@ function sourceLinksHtml(node: AtlasNode, coverSource?: string): string {
     return [...grouped].map(([url, labels]) => safeLink(url, labels.join('、'))).filter(Boolean).join('');
 }
 
+function safeDirectHref(url: string | undefined): string {
+    if (!url) return '';
+    try {
+        const parsed = new URL(url);
+        if (parsed.protocol !== 'https:' || parsed.username || parsed.password) return '';
+        return parsed.href;
+    } catch {
+        return '';
+    }
+}
+
 function listenRow(node: AtlasNode, artists: AtlasNode[]): string {
     if (node.kind !== 'album') return '';
-    const primary = artists[0];
-    const q = encodeURIComponent((primary ? primary.en + ' ' : '') + displayTitle(node));
-    const restricted = artists.some(a => streamingRestrictedArtists.has(a.id));
-    const links = [
-        ['YouTube Music', 'https://music.youtube.com/search?q=' + q],
-        ['Spotify', 'https://open.spotify.com/search/' + q],
-        ['Apple Music', 'https://music.apple.com/search?term=' + q],
-        ['Discogs', 'https://www.discogs.com/search/?q=' + q + '&type=release'],
-    ].map(([label, href]) =>
-        '<a class="listenPill" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + label + ' ↗</a>'
-    ).join('');
-    const tip = restricted
-        ? '<p class="drawerTip">山下达郎多数录音室专辑未上架主流流媒体，推荐通过 YouTube 或实体黑胶 / CD 聆听。</p>'
-        : '';
-    return '<div class="drawerListen">' + links + '</div>' + tip;
+    const entry = listenLinks[node.id];
+    const items: Array<[string, string | undefined]> = [
+        ['YouTube Music', entry?.youtubeMusic],
+        ['Spotify', entry?.spotify],
+        [entry?.appleJpOnly ? 'Apple Music (JP)' : 'Apple Music', entry?.apple],
+        ['Discogs', entry?.discogs],
+    ];
+    const links = items
+        .map(([label, raw]) => {
+            const href = safeDirectHref(raw);
+            return href
+                ? '<a class="listenPill" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a>'
+                : '';
+        })
+        .filter(Boolean)
+        .join('');
+
+    const hasStreaming = Boolean(entry?.youtubeMusic || entry?.spotify || entry?.apple);
+    const restricted = entry?.discogs && artists.some(a => streamingRestrictedArtists.has(a.id));
+    const tipText = entry?.note
+        ?? (!hasStreaming && restricted
+            ? '山下达郎多数录音室专辑未上架主流流媒体，此处仅保留已核实的实体发行档案页。'
+            : !hasStreaming
+                ? (entry?.discogs
+                    ? '暂未核实到该专辑的主流流媒体上架页面，可通过 Discogs 发行档案或下方资料出处查阅。'
+                    : '暂未核实到该专辑的主流流媒体直达页面，可通过下方资料出处查阅。')
+                : '');
+    const tip = tipText ? '<p class="drawerTip">' + esc(tipText) + '</p>' : '';
+    if (!links && !tip) return '';
+    return (links ? '<div class="drawerListen">' + links + '</div>' : '') + tip;
 }
 
 function scaleRow(left: string, right: string, value: number): string {

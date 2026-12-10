@@ -59,7 +59,7 @@ const src = {
   loveSongs: 'https://music.apple.com/jp/album/love-songs/1535983134',
   riversIsland: 'https://music.apple.com/jp/album/rivers-island/678044480',
   firstFinale: 'https://music.apple.com/jp/album/first-finale/678093493',
-  realtime: 'https://musicbrainz.org/release-group/e07402ee-1c39-434b-9fff-47243dcfa3a7',
+  realtime: 'https://store.vap.co.jp/syousai.asp?item=VPCC-86400',
   waveAnri: 'https://music.apple.com/jp/album/wave/838841064',
   summerFare: 'https://music.apple.com/jp/album/summer-farewells/838131696',
   mintNakahara: 'https://music.apple.com/jp/album/mint/720343500',
@@ -292,8 +292,8 @@ const albums: AlbumRow[] = [
     '杉山清贵 & Omega Tribe 1985 年解散告别作，总结了藤田浩一与林哲司联手打造的夏日流行配方，《ガラスのPALM TREE》带出季末余韵。', src.firstFinale],
   ['omega-1986', 'navigator', 'Navigator', 'Navigator', 'Navigator', ['ナビゲーター', '君は1000%', 'Cosmic Love'], 1986, groove, -42, 24, 'consensus',
     '日裔巴西主唱 Carlos Toshiki 接棒后的 1986 年首作，《君は1000%》以清脆合成铜管、紧凑低音与透明唱腔成为八十年代中期的代表热门曲。', src.navigator],
-  ['sugiyama', 'realtime-to-paradise', 'realtime to paradise', 'realtime to paradise', 'realtime to paradise', ['リアルタイム・トゥ・パラダイス', '最後のHoly Night', '水の中のAnswer'], 1987, coast, -38, 52, 'consensus',
-    '杉山清贵单飞后 1987 年推出的畅销专辑，收录《最後のHoly Night》与《水の中のAnswer》，用干净的数字合成器层次衬托高亢嗓音。', src.realtime],
+  ['sugiyama', 'realtime-to-paradise', 'realtime to paradise', 'realtime to paradise', 'realtime to paradise', ['リアルタイム・トゥ・パラダイス', 'The Dream', '最後のHoly Night', '水の中のAnswer'], 1987, coast, -38, 52, 'consensus',
+    '杉山清贵 1987 年 3 月 21 日发行的第二张个人专辑，同名开场曲与《THE DREAM》展现他的西海岸 AOR 取向。《最後のHoly Night》是首发 CD／磁带加曲，《水の中のAnswer》则见于 2022 年重制版。', src.realtime],
 
   // JADOES (1)
   ['jadoes', 'its-friday', "It's Friday", "IT'S FRIDAY", "It's Friday", ['イッツ・フライデー', 'Friday Night'], 1986, groove, -68, -46, 'consensus',
