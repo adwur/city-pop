@@ -2615,6 +2615,10 @@
   @media (max-width: 640px) {
     :root {
       --mast-offset: 90px;
+      --mast-bg: rgb(246 247 245 / 97%);
+    }
+    :root[data-theme="slate"] {
+      --mast-bg: rgb(11 15 24 / 97%);
     }
     html {
       scrollbar-gutter: auto;

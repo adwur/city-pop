@@ -548,16 +548,21 @@
       border-inline-start: 0;
       border-block-start: 1px solid var(--line);
       border-radius: 14px 14px 0 0;
+      opacity: 1;
+      transition: transform 0.28s var(--ease), display 0.28s, overlay 0.28s;
+      transition-behavior: allow-discrete;
 
       @media (prefers-reduced-motion: no-preference) {
-        transform: translateY(36px);
+        transform: translateY(100%);
       }
     }
 
     .sheetDialog[open]:where(:not([data-closing])) {
+      opacity: 1;
+
       @media (prefers-reduced-motion: no-preference) {
         transform: translateY(0);
-        @starting-style { transform: translateY(36px); }
+        @starting-style { transform: translateY(100%); }
       }
     }
 

@@ -115,10 +115,15 @@ function isFlightEligibleSleeve(frame: HTMLElement | null): frame is HTMLElement
 
 function startTransition(run: () => void, sourceSleeve?: HTMLElement | null, isDrawerOpen = false) {
     const doc = document as Document & { startViewTransition?: (cb: () => void) => ViewTransitionLike };
-    const source = isFlightEligibleSleeve(sourceSleeve ?? null) ? sourceSleeve! : null;
-    if (typeof doc.startViewTransition !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const isMobileSheet = window.innerWidth <= 680;
+    const source = !isMobileSheet && isFlightEligibleSleeve(sourceSleeve ?? null) ? sourceSleeve! : null;
+    if (
+        (isDrawerOpen && isMobileSheet) ||
+        typeof doc.startViewTransition !== 'function' ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
         run();
-        if (isDrawerOpen) setLiftedSleeve(source);
+        if (isDrawerOpen && !isMobileSheet) setLiftedSleeve(source);
         return;
     }
     const token = ++vtSeq;
@@ -203,7 +208,7 @@ function finalizeCloseDrawer(restoreFocus: boolean) {
 }
 
 function closeDrawer(restoreFocus = true, animate = false) {
-    if (!animate || !inspectorDialog.open || inspectorTransitioningClose) {
+    if (!animate || window.innerWidth <= 680 || !inspectorDialog.open || inspectorTransitioningClose) {
         finalizeCloseDrawer(restoreFocus);
         return;
     }
@@ -418,7 +423,8 @@ function stepDrawer(delta: number) {
 function openRecord(id: string, sourceSleeve?: HTMLElement | null, fromHero = false) {
     if (!archive.db.has(id)) return;
     const wasOpen = inspectorDialog.open;
-    const eligibleSource = !wasOpen && !fromHero && isFlightEligibleSleeve(sourceSleeve ?? null) ? sourceSleeve! : null;
+    const isMobileSheet = window.innerWidth <= 680;
+    const eligibleSource = !wasOpen && !fromHero && !isMobileSheet && isFlightEligibleSleeve(sourceSleeve ?? null) ? sourceSleeve! : null;
     if (wasOpen && state.selected && state.selected !== id) {
         drawerHistory.push(state.selected);
         if (drawerHistory.length > 20) drawerHistory.shift();
