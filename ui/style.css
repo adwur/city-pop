@@ -57,6 +57,7 @@
     --measure: 1380px;
     --gutter: clamp(18px, 3.6vw, 52px);
     --mast-h: 62px;
+    --mast-offset: var(--mast-h);
     --radius-sm: 4px;
     --radius-md: 8px;
     --radius-pill: 999px;
@@ -114,7 +115,7 @@
   html {
     box-sizing: border-box;
     scrollbar-gutter: stable;
-    scroll-padding-top: calc(var(--mast-h) + 20px);
+    scroll-padding-top: calc(var(--mast-offset) + 16px);
     background: var(--bg);
   }
 
@@ -555,6 +556,34 @@
     gap: 10px;
   }
 
+  .searchToggleBtn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: 36px;
+    block-size: 36px;
+    padding: 0;
+    border: 1px solid var(--mast-btn-border);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--mast-ink);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .searchToggleBtn svg {
+    inline-size: 15px;
+    block-size: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+  }
+
+  .searchToggleBtn:hover,
+  .siteMast.is-search-open .searchToggleBtn {
+    background: var(--mast-btn-hover-bg);
+    border-color: var(--mast-btn-hover-border);
+  }
+
   .searchBox {
     position: relative;
   }
@@ -728,7 +757,7 @@
   .siteFooter {
     border-block-start: 1px solid var(--line);
     background: var(--surface);
-    padding-block: 26px;
+    padding-block: 26px calc(26px + env(safe-area-inset-bottom));
   }
 
   .siteFooterInner {
@@ -2255,10 +2284,16 @@
     color: var(--muted);
   }
 
+  /* Mobile-only compilation jump bar & back-to-shelf control */
+  .editionMobileJump,
+  .editionDeskMobileBar {
+    display: none;
+  }
+
   /* Sticky Right-Hand Tracklist Desk */
   .editionDeskCol {
     position: sticky;
-    inset-block-start: calc(var(--mast-h) + 22px);
+    inset-block-start: calc(var(--mast-offset) + 22px);
     min-inline-size: 0;
   }
 
@@ -2269,7 +2304,7 @@
     border-inline: 1px solid var(--rule-subtle);
     background: var(--surface);
     min-block-size: 620px;
-    max-block-size: calc(100dvh - var(--mast-h) - 44px);
+    max-block-size: calc(100dvh - var(--mast-offset) - 44px);
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-gutter: stable;
@@ -2428,6 +2463,9 @@
   }
 
   @media (max-width: 1120px) {
+    :root {
+      --mast-offset: 98px;
+    }
     .siteMastInner {
       grid-template-columns: auto minmax(0, 1fr);
       grid-template-areas:
@@ -2452,6 +2490,56 @@
     .editionSplit { grid-template-columns: minmax(0, 1fr); }
     .editionDeskCol { position: static; }
     .editionDeskPanel { min-block-size: 0; max-block-size: none; overflow: visible; }
+    .editionMobileJump {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      inline-size: 100%;
+      min-block-size: 44px;
+      padding: 10px 14px;
+      margin-block-end: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.84rem;
+      text-align: start;
+    }
+    .editionMobileJump > span {
+      min-inline-size: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--muted);
+    }
+    .editionMobileJump strong {
+      font-family: var(--serif);
+      color: var(--ink);
+    }
+    .editionMobileJump em {
+      flex: none;
+      font-style: normal;
+      font-weight: 560;
+      color: var(--accent);
+    }
+    .editionDeskMobileBar {
+      display: flex;
+      justify-content: flex-end;
+      margin-block-end: 10px;
+    }
+    .editionBackTopBtn {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 36px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      background: var(--panel);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 520;
+    }
   }
 
   @media (max-width: 940px) {
@@ -2525,14 +2613,116 @@
   }
 
   @media (max-width: 640px) {
-    .siteMastInner {
-      grid-template-columns: auto minmax(0, 1fr);
-      grid-template-areas:
-        "brand tools"
-        "nav nav";
+    :root {
+      --mast-offset: 90px;
     }
-    .searchField input { inline-size: clamp(92px, 28vw, 150px); }
+    html {
+      scrollbar-gutter: auto;
+    }
+    .siteMastInner {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-areas:
+        "brand searchBtn theme"
+        "nav nav nav";
+      gap: 6px 8px;
+      padding-block: 8px 0;
+      min-block-size: 0;
+    }
+    .siteMast.is-search-open .siteMastInner {
+      grid-template-areas:
+        "brand searchBtn theme"
+        "search search search"
+        "nav nav nav";
+    }
+    .brandMark {
+      grid-area: brand;
+      justify-self: start;
+      min-block-size: 36px;
+    }
+    .mastRight {
+      display: contents;
+    }
+    .searchToggleBtn {
+      display: inline-flex;
+      grid-area: searchBtn;
+    }
+    .themeBtn {
+      grid-area: theme;
+      min-block-size: 36px;
+      padding: 0 13px;
+    }
+    .searchBox {
+      display: none;
+      grid-area: search;
+      inline-size: 100%;
+      padding-block: 2px 6px;
+    }
+    .siteMast.is-search-open .searchBox {
+      display: block;
+    }
+    .searchField {
+      display: flex;
+      inline-size: 100%;
+      min-block-size: 40px;
+      padding: 0 14px;
+    }
+    .searchField input {
+      flex: 1 1 auto;
+      inline-size: 100%;
+      font-size: 1rem;
+    }
     .searchField kbd { display: none; }
+    .searchMatches {
+      inset-inline: 0;
+      inline-size: 100%;
+      max-block-size: min(400px, 56dvh);
+    }
+    .siteNav {
+      gap: 20px;
+    }
+    .siteNav button {
+      min-block-size: 42px;
+      min-inline-size: 44px;
+      padding: 0 4px;
+    }
+    .homeHero {
+      padding-block: 20px 32px;
+      gap: 22px;
+    }
+    .homeHeroMedia {
+      justify-content: center;
+    }
+    .homeHeroCoverBtn {
+      max-inline-size: min(400px, 100%);
+    }
+    .homeHeroActions .btnSolid,
+    .homeHeroActions .btnOutline {
+      flex: 1 1 auto;
+      min-block-size: 44px;
+    }
+    .cleanSelect {
+      font-size: 1rem;
+      min-block-size: 40px;
+    }
+    .editionsSearchInput {
+      inline-size: 100%;
+      font-size: 1rem;
+      min-block-size: 42px;
+    }
+    .pillTab {
+      min-block-size: 36px;
+    }
+    .viewSwitch button {
+      min-block-size: 36px;
+      padding: 6px 14px;
+    }
+    .textArrowBtn,
+    .storyBackBtn,
+    .footerLink {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 36px;
+    }
     .shelfGrid--6,
     .editionShelf,
     .albumWall {
@@ -2541,22 +2731,12 @@
     }
   }
 
-  @media (max-width: 420px) {
-    .siteMastInner {
+  @media (max-width: 340px) {
+    .brandMark strong {
+      font-size: 0.96rem;
+    }
+    .heroPicker {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas:
-        "brand"
-        "tools"
-        "nav";
-      gap: 8px;
     }
-    .mastRight {
-      justify-self: stretch;
-      justify-content: space-between;
-    }
-    .searchBox { flex: 1 1 auto; }
-    .searchField { display: flex; inline-size: 100%; }
-    .searchField input { flex: 1 1 auto; inline-size: 100%; }
-    .heroPicker { grid-template-columns: minmax(0, 1fr); }
   }
 }

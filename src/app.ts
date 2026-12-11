@@ -749,6 +749,28 @@ function renderSearchMatches(rawTerm: string) {
 }
 
 const searchInput = el<HTMLInputElement>('search');
+const siteMast = document.querySelector<HTMLElement>('.siteMast');
+const mobileSearchToggle = maybeEl<HTMLButtonElement>('mobileSearchToggle');
+
+function setMobileSearchOpen(open: boolean) {
+    if (!siteMast || !mobileSearchToggle) return;
+    siteMast.classList.toggle('is-search-open', open);
+    mobileSearchToggle.setAttribute('aria-expanded', String(open));
+    mobileSearchToggle.setAttribute('aria-label', open ? '收起搜索' : '展开搜索');
+    if (!open) closeSearch();
+}
+
+if (mobileSearchToggle) {
+    mobileSearchToggle.onclick = () => {
+        const next = !siteMast?.classList.contains('is-search-open');
+        setMobileSearchOpen(next);
+        if (next) {
+            searchInput.focus();
+            if (searchInput.value.trim()) renderSearchMatches(searchInput.value);
+        }
+    };
+}
+
 searchInput.oninput = () => renderSearchMatches(searchInput.value);
 searchInput.addEventListener('keydown', e => {
     if (e.isComposing || e.keyCode === 229) return;
@@ -758,6 +780,9 @@ searchInput.addEventListener('keydown', e => {
             closeSearch();
         } else if (searchInput.value) {
             searchInput.value = '';
+        } else if (siteMast?.classList.contains('is-search-open')) {
+            setMobileSearchOpen(false);
+            mobileSearchToggle?.focus({ preventScroll: true });
         }
         return;
     }
@@ -780,7 +805,11 @@ searchInput.addEventListener('keydown', e => {
 });
 el('searchMatches').addEventListener('mousedown', e => e.preventDefault());
 document.addEventListener('pointerdown', e => {
-    if (searchActive && !(e.target as Element).closest('.searchBox')) closeSearch();
+    const t = e.target as Element;
+    if (searchActive && !t.closest('.searchBox')) closeSearch();
+    if (siteMast?.classList.contains('is-search-open') && !t.closest('.searchBox') && !t.closest('#mobileSearchToggle')) {
+        setMobileSearchOpen(false);
+    }
 });
 
 // Static header & dialog triggers — switch theme via native GPU CSS transitions (zero View Transition snapshot stutter)
@@ -812,6 +841,7 @@ document.addEventListener('click', e => {
     if (searchHit?.dataset.searchHit) {
         const id = searchHit.dataset.searchHit;
         closeSearch();
+        setMobileSearchOpen(false);
         searchInput.value = '';
         openRecord(id);
         return;
@@ -858,12 +888,25 @@ document.addEventListener('click', e => {
             });
             desk.innerHTML = renderEditionDeskPanel(nodes, editionArt, cat);
             desk.scrollTop = 0;
+            const mobileLabel = maybeEl('editionMobileCurrent');
+            const heading = desk.querySelector('h3')?.textContent?.trim();
+            if (mobileLabel && heading) mobileLabel.textContent = heading;
             if (window.innerWidth <= 980) {
-                desk.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                desk.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
         } else {
             refreshEditionsView();
         }
+        return;
+    }
+
+    if (target.closest('[data-jump-desk]')) {
+        maybeEl('editionDeskPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+    }
+
+    if (target.closest('[data-editions-top]')) {
+        maybeEl('editionsSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
     }
 
@@ -922,6 +965,7 @@ document.addEventListener('keydown', e => {
         e.preventDefault();
         if (inspectorDialog.open) closeDrawer(false, false);
         if (colophonDialog.open) colophonDialog.close();
+        if (window.innerWidth <= 640) setMobileSearchOpen(true);
         searchInput.focus();
     }
 });

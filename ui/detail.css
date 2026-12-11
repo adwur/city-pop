@@ -570,6 +570,47 @@
       padding-inline: 18px;
     }
 
+    .drawerTopBar,
+    .dialogBar {
+      padding-block: 8px;
+    }
+
+    .drawerStepBtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 40px;
+      min-block-size: 40px;
+      padding: 0;
+      font-size: 1.15rem;
+    }
+
+    .drawerCloseBtn,
+    .dialogClose,
+    .drawerNavBtn {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 40px;
+      padding: 6px 10px;
+    }
+
+    .drawerNavBtn {
+      max-inline-size: 52vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .drawerScrollBody,
+    .dialogScroll {
+      scrollbar-gutter: auto;
+      padding-block-end: max(20px, env(safe-area-inset-bottom));
+    }
+
+    .listenPill {
+      min-block-size: 36px;
+      padding: 6px 14px;
+    }
+
     .drawerIdentity {
       grid-template-columns: 112px minmax(0, 1fr);
       gap: 14px;

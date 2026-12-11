@@ -82,7 +82,10 @@ export function renderEditionDeskPanel(
     const cover = editionArt.get(ed.catalog);
     const olHtml = olByName.get(ed.name) ?? '';
 
-    return '<header class="editionDeskHead">' +
+    return '<div class="editionDeskMobileBar">' +
+        '<button type="button" class="editionBackTopBtn" data-editions-top>↑ 返回选集封面</button>' +
+    '</div>' +
+    '<header class="editionDeskHead">' +
         '<figure class="editionDeskCover">' +
             (cover ? '<img width="128" height="128" src="' + esc(cover) + '" alt="《' + esc(ed.name) + '》合辑封面" decoding="async">' : '') +
         '</figure>' +
@@ -150,7 +153,13 @@ export function renderEditionsMarkup(
         },
     ];
 
-    const leftCol = '<div class="editionCatalogCol">' + groups.map(group => {
+    const mobileJump =
+        '<button type="button" class="editionMobileJump" data-jump-desk>' +
+            '<span>当前选集：<strong id="editionMobileCurrent">' + esc(selected.name) + '</strong></span>' +
+            '<em>查看曲目 ↓</em>' +
+        '</button>';
+
+    const leftCol = '<div class="editionCatalogCol">' + mobileJump + groups.map(group => {
         const sleeves = group.list.map(ed => {
             const cover = editionArt.get(ed.catalog);
             const active = ed.catalog === selected.catalog;
