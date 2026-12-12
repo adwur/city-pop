@@ -1,13 +1,13 @@
 import type { AtlasNode } from '../data/model';
 import { displayTitle } from '../titles';
-import { listeningTrails, resolveTrailStops } from '../trails';
+import { listeningTrails, renderStoryFigure } from '../trails';
+import { renderFeature } from './feature';
 import type { ArchiveIndex } from './helpers';
 import {
     albumTitleLang,
     esc,
     primaryArtistText,
     renderAlbumCard,
-    representativeCover,
 } from './helpers';
 
 export const spotlightIds = ['for-you', 'long-vacation', 'after-5-clash', 'variety'] as const;
@@ -27,48 +27,48 @@ function pickAlbums(idx: ArchiveIndex, ids: readonly string[]): AtlasNode[] {
     return ids.map(id => idx.db.get(id)).filter((n): n is AtlasNode => n?.kind === 'album');
 }
 
-export function renderHeroSection(idx: ArchiveIndex, spotlightId: string, animate = false): string {
-    const heroId = spotlightIds.includes(spotlightId as (typeof spotlightIds)[number]) ? spotlightId : spotlightIds[0];
-    const hero = idx.db.get(heroId) ?? idx.albums[0];
+export function renderHeroFeature(idx: ArchiveIndex, spotlightId: string): string {
+    const hero = idx.db.get(spotlightId) ?? idx.albums[0];
     const heroCover = idx.albumArt.get(hero.id);
     const heroTitle = displayTitle(hero);
-    const heroLang = albumTitleLang(hero);
-    const heroArtist = primaryArtistText(idx, hero.id);
-    const heroLead = spotlightTaglines[hero.id] ?? hero.musicology_note;
+    return '<div class="homeHeroMedia">' +
+        '<button type="button" class="homeHeroCoverBtn" data-open-record="' + esc(hero.id) + '" aria-label="查看 ' + esc(heroTitle) + ' 唱片档案">' +
+            (heroCover?.spotlight ? '<img class="heroProof" src="' + esc(heroCover.image) + '" alt="" width="360" height="360">' : '') +
+            (heroCover ? '<img class="homeHeroImg" src="' + esc(heroCover.spotlight ?? heroCover.image) + '" alt="《' + esc(heroTitle) + '》专辑封面" width="920" height="920" fetchpriority="high">' : '') +
+        '</button>' +
+    '</div>' +
+    '<div class="homeHeroCopy">' +
+        '<p class="homeHeroMeta">' + esc(hero.branch) + '<time>' + hero.year + '</time></p>' +
+        '<h1 lang="' + albumTitleLang(hero) + '">' + esc(heroTitle) + '</h1>' +
+        '<p class="homeHeroArtist">' + esc(primaryArtistText(idx, hero.id)) + '</p>' +
+        '<p class="homeHeroDesc">' + esc(spotlightTaglines[hero.id] ?? hero.musicology_note) + '</p>' +
+        '<div class="homeHeroActions">' +
+            '<button type="button" class="btnSolid" data-open-record="' + esc(hero.id) + '">翻阅唱片档案 <span aria-hidden="true">→</span></button>' +
+            '<button type="button" class="textArrowBtn" data-go-page="albums">浏览全部唱片</button>' +
+        '</div>' +
+    '</div>';
+}
 
+function renderHeroSection(idx: ArchiveIndex, spotlightId: string): string {
     const switcher = spotlightIds.map(id => {
         const node = idx.db.get(id);
         const cov = idx.albumArt.get(id);
         if (!node || !cov) return '';
         const t = displayTitle(node);
-        return '<button type="button" class="heroPickBtn" data-spotlight="' + esc(id) + '" aria-pressed="' + (id === hero.id) + '">' +
+        return '<button type="button" class="heroPickBtn" data-spotlight="' + esc(id) + '" aria-label="' + esc(t) + ' · ' + node.year + '" aria-pressed="' + (id === spotlightId) + '">' +
             '<img src="' + esc(cov.image) + '" alt="" width="44" height="44" decoding="async">' +
             '<span><strong lang="' + albumTitleLang(node) + '">' + esc(t) + '</strong><small>' + node.year + '</small></span>' +
             '<i class="heroPickBar" aria-hidden="true"></i>' +
         '</button>';
     }).join('');
 
-    return '<section class="homeHero' + (animate ? ' is-entering' : '') + '" aria-label="焦点唱片">' +
-        '<div class="homeHeroMedia">' +
-            '<button type="button" class="homeHeroCoverBtn" data-open-record="' + esc(hero.id) + '" aria-label="查看 ' + esc(heroTitle) + ' 唱片档案">' +
-                (heroCover ? '<img class="homeHeroImg" src="' + esc(heroCover.image) + '" alt="《' + esc(heroTitle) + '》专辑封面" width="520" height="520" decoding="async">' : '') +
-            '</button>' +
-        '</div>' +
-        '<div class="homeHeroCopy">' +
-            '<p class="homeHeroMeta"><span>' + esc(hero.branch) + '</span><span>' + hero.year + '</span></p>' +
-            '<h1 lang="' + heroLang + '">' + esc(heroTitle) + '</h1>' +
-            '<p class="homeHeroArtist">' + esc(heroArtist) + '</p>' +
-            '<p class="homeHeroDesc">' + esc(heroLead) + '</p>' +
-            '<div class="homeHeroActions">' +
-                '<button type="button" class="btnSolid" data-open-record="' + esc(hero.id) + '">翻阅唱片档案</button>' +
-                '<button type="button" class="btnOutline" data-go-page="albums">浏览全部唱片</button>' +
-            '</div>' +
-            '<div class="heroPicker" role="group" aria-label="切换焦点唱片">' + switcher + '</div>' +
-        '</div>' +
+    return '<section class="homeHero" aria-label="焦点唱片">' +
+        '<div class="heroFeature">' + renderHeroFeature(idx, spotlightId) + '</div>' +
+        '<div class="heroPicker" role="group" aria-label="切换焦点唱片">' + switcher + '</div>' +
     '</section>';
 }
 
-export function renderHomePage(idx: ArchiveIndex, spotlightId: string, activeRecordId: string): string {
+export function renderHomePage(idx: ArchiveIndex, spotlightId: string, activeRecordId: string, editorialArt: Map<string, string>, editionArt: Map<string, string>): string {
     const heroSection = renderHeroSection(idx, spotlightId);
 
     const goldenCards = pickAlbums(idx, goldenShelfIds).map(a =>
@@ -111,25 +111,16 @@ export function renderHomePage(idx: ArchiveIndex, spotlightId: string, activeRec
 
     const [leadStory, ...otherStories] = listeningTrails;
     const featuredHomeStories = otherStories.slice(0, 4);
-    const leadStops = resolveTrailStops(leadStory, idx.db);
-    const leadCovers = leadStops
-        .map(st => idx.db.get(st.id))
-        .filter((n): n is AtlasNode => !!n)
-        .map(n => representativeCover(idx, n))
-        .filter((c): c is NonNullable<typeof c> => !!c)
-        .slice(0, 4);
 
     const storiesSection =
         '<section class="homeSection" aria-labelledby="sec-stories">' +
             '<header class="sectionBar">' +
                 '<h2 id="sec-stories">专题导读</h2>' +
-                '<button type="button" class="textArrowBtn" data-go-page="editorial">全部专题与选集 →</button>' +
+                '<button type="button" class="textArrowBtn" data-go-page="editorial">全部专题文章 →</button>' +
             '</header>' +
             '<div class="homeStoriesGrid">' +
                 '<article class="homeStoryLead">' +
-                    '<div class="homeStoryMosaic" aria-hidden="true">' +
-                        leadCovers.map(c => '<img src="' + esc(c.image) + '" alt="" width="240" height="240" loading="lazy" decoding="async">').join('') +
-                    '</div>' +
+                    renderStoryFigure(leadStory, editorialArt, idx.albumArt) +
                     '<div class="homeStoryLeadBody">' +
                         '<p class="storyNumLine"><span>' + leadStory.index + '</span><span>' + esc(leadStory.era) + '</span></p>' +
                         '<h3><button type="button" class="stretchBtn" data-open-story="' + esc(leadStory.id) + '">' + esc(leadStory.title) + '</button></h3>' +
@@ -139,10 +130,8 @@ export function renderHomePage(idx: ArchiveIndex, spotlightId: string, activeRec
                 '</article>' +
                 '<div class="homeStoryList">' +
                     featuredHomeStories.map(tr => {
-                        const stops = resolveTrailStops(tr, idx.db);
-                        const cov = stops.map(st => idx.db.get(st.id)).filter((n): n is AtlasNode => !!n).map(n => representativeCover(idx, n)).find(Boolean);
                         return '<article class="homeStoryRow">' +
-                            (cov ? '<img class="homeStoryThumb" src="' + esc(cov.image) + '" alt="" width="84" height="84" loading="lazy" decoding="async">' : '') +
+                            renderStoryFigure(tr, editorialArt, idx.albumArt) +
                             '<div class="homeStoryRowBody">' +
                                 '<p class="storyNumLine"><span>' + tr.index + '</span><span>' + esc(tr.era) + '</span></p>' +
                                 '<h4><button type="button" class="stretchBtn" data-open-story="' + esc(tr.id) + '">' + esc(tr.title) + '</button></h4>' +
@@ -157,6 +146,7 @@ export function renderHomePage(idx: ArchiveIndex, spotlightId: string, activeRec
     return '<div class="homeFlow">' +
         heroSection +
         goldenSection +
+        renderFeature({ idx, editionArt }) +
         diptychSection +
         storiesSection +
     '</div>';

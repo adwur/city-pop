@@ -5,9 +5,9 @@ import { themes } from './theme';
 import { displayTitle } from './titles';
 import { listeningTrails, resolveTrailStops } from './trails';
 import { extractCoverTint } from './ui/ambient';
-import { renderAlbumsPage } from './ui/albums';
+import { bindCatalogPosition, renderAlbumsPage } from './ui/albums';
 import { renderDrawerContent } from './ui/drawer';
-import { renderEditionDeskPanel, renderEditorialPage, renderEditionsMarkup } from './ui/editorial';
+import { renderEditionDeskPanel, renderEditorialPage, renderEditionsMarkup, renderEditionsPage } from './ui/editorial';
 import {
     archiveDrawerLabels,
     buildArchiveIndex,
@@ -17,9 +17,9 @@ import {
     representativeCover,
 } from './ui/helpers';
 import type { EraId, SortId } from './ui/helpers';
-import { renderHeroSection, renderHomePage, spotlightIds } from './ui/home';
+import { renderHeroFeature, renderHomePage, spotlightIds } from './ui/home';
 import { decodeRoute, encodeRoute } from './ui/router';
-import type { EditorialTab, PageId, RouteState } from './ui/router';
+import type { PageId, RouteState } from './ui/router';
 
 type ViewTransitionLike = { finished: Promise<void> };
 
@@ -53,7 +53,11 @@ let suppressInspectorFocusReturn = false;
 let suppressColophonFocusReturn = false;
 
 // Home hero spotlight smooth persistent clock (never stalls across clicks, theme toggles, or file:// open)
-const HERO_DURATION_MS = 6500;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const canHover = matchMedia('(hover: hover)');
+let heroInView = true;
+const heroDuration = 10000;
+let unbindCatalog: (() => void) | undefined;
 let heroElapsed = 0;
 let heroLastTick = 0;
 let tintSeq = 0;
@@ -328,7 +332,7 @@ function applyAmbientTint(cover: AlbumCover | undefined) {
 }
 
 function activeStepList(): string[] {
-    if (state.page === 'editorial' && state.editorialTab === 'stories' && state.story) {
+    if (state.page === 'editorial' && state.story) {
         const trail = listeningTrails.find(t => t.id === state.story);
         if (trail) return resolveTrailStops(trail, archive.db).map(st => st.id);
     }
@@ -396,11 +400,21 @@ function renderDrawer() {
     const nextEl = maybeEl('drawerNext');
     if (nextEl) nextEl.onclick = () => stepDrawer(1);
 
+    const jump = maybeEl('jumpCredits');
+    if (jump) jump.onclick = () => {
+        const heading = el('creditHeading');
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    };
+
     const expandEl = maybeEl('expandAllCredits');
     if (expandEl) {
         expandEl.onclick = () => {
+            const top = host.querySelector('.drawerScrollBody')!.scrollTop;
             showAllCredits = true;
             renderDrawer();
+            host.querySelector('.drawerScrollBody')!.scrollTop = top;
+            host.querySelector<HTMLElement>('.creditRow:nth-child(9) button')?.focus({ preventScroll: true });
         };
     }
 }
@@ -477,31 +491,38 @@ function applyTheme() {
     btn.setAttribute('aria-label', isNight ? '切换至日间模式' : '切换至夜间模式');
 }
 
+const heroObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+        if (entry.target.isConnected) heroInView = entry.isIntersecting;
+    }
+});
+
+function tintHero(feature: HTMLElement) {
+    const cover = albumArt.get(spotlightId);
+    if (!cover) return;
+    const id = spotlightId;
+    extractCoverTint(cover.image).then(tint => {
+        if (id === spotlightId && tint) feature.style.setProperty('--sleeve-tint', tint);
+    });
+}
+
 function isHeroPaused(heroEl: HTMLElement): boolean {
-    if (state.page !== 'home') return true;
+    if (reducedMotion.matches || heroEl.classList.contains('is-picked') || !heroInView) return true;
     if (inspectorDialog.open || colophonDialog.open) return true;
-    if (document.visibilityState !== 'visible') return true;
-    if (matchMedia('(hover: hover)').matches && heroEl.querySelector('.homeHeroCoverBtn:hover')) return true;
-    return false;
+    if (document.visibilityState !== 'visible' || searchActive) return true;
+    if (heroEl.querySelector(':focus-visible')) return true;
+    return canHover.matches && heroEl.matches(':hover');
 }
 
 function paintHeroBars(heroEl: HTMLElement, instant = false) {
-    const ratio = Math.max(0, Math.min(1, heroElapsed / HERO_DURATION_MS));
-    heroEl.querySelectorAll<HTMLElement>('.heroPickBtn').forEach(btn => {
-        const bar = btn.querySelector<HTMLElement>('.heroPickBar');
-        if (!bar) return;
-        const active = btn.getAttribute('aria-pressed') === 'true';
-        if (instant || !active) {
-            bar.style.transition = 'none';
-            bar.style.transform = active ? 'scaleX(' + ratio.toFixed(4) + ')' : 'scaleX(0)';
-            if (active) {
-                void bar.offsetWidth;
-                bar.style.transition = '';
-            }
-        } else {
-            bar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
-        }
-    });
+    const bar = heroEl.querySelector<HTMLElement>('.heroPickBtn[aria-pressed="true"] .heroPickBar');
+    if (!bar) return;
+    if (instant) bar.style.transition = 'none';
+    bar.style.transform = 'scaleX(' + (heroElapsed / heroDuration).toFixed(4) + ')';
+    if (instant) {
+        void bar.offsetWidth;
+        bar.style.transition = '';
+    }
 }
 
 function tickHero() {
@@ -515,7 +536,7 @@ function tickHero() {
 
     if (!isHeroPaused(heroEl)) {
         heroElapsed += dt;
-        if (heroElapsed >= HERO_DURATION_MS) {
+        if (heroElapsed >= heroDuration) {
             const curIdx = spotlightIds.indexOf(spotlightId as (typeof spotlightIds)[number]);
             const nextId = spotlightIds[(curIdx + 1) % spotlightIds.length];
             setHeroSpotlight(nextId, false);
@@ -533,60 +554,26 @@ function syncHeroCarousel(reset = false) {
     if (heroEl) paintHeroBars(heroEl, reset);
 }
 
-function setHeroSpotlight(nextId: string, restoreFocus: boolean) {
+function setHeroSpotlight(nextId: string, manual: boolean) {
+    const changed = spotlightId !== nextId;
     spotlightId = nextId;
     heroElapsed = 0;
     heroLastTick = performance.now();
-    const heroEl = el('appMain').querySelector<HTMLElement>('.homeHero');
-    if (heroEl) {
-        const tmp = document.createElement('div');
-        tmp.innerHTML = renderHeroSection(archive, spotlightId, true);
-        const nextHero = tmp.firstElementChild as HTMLElement | null;
-        if (nextHero) {
-            // Update media & copy in place while keeping the 4 picker buttons intact (zero flicker / zero hover drop)
-            const curMedia = heroEl.querySelector('.homeHeroMedia');
-            const newMedia = nextHero.querySelector('.homeHeroMedia');
-            if (curMedia && newMedia) curMedia.innerHTML = newMedia.innerHTML;
-
-            const curMeta = heroEl.querySelector('.homeHeroMeta');
-            const newMeta = nextHero.querySelector('.homeHeroMeta');
-            if (curMeta && newMeta) curMeta.innerHTML = newMeta.innerHTML;
-
-            const curH1 = heroEl.querySelector('h1');
-            const newH1 = nextHero.querySelector('h1');
-            if (curH1 && newH1) {
-                curH1.lang = newH1.lang;
-                curH1.textContent = newH1.textContent;
-            }
-
-            const curArtist = heroEl.querySelector('.homeHeroArtist');
-            const newArtist = nextHero.querySelector('.homeHeroArtist');
-            if (curArtist && newArtist) curArtist.textContent = newArtist.textContent;
-
-            const curDesc = heroEl.querySelector('.homeHeroDesc');
-            const newDesc = nextHero.querySelector('.homeHeroDesc');
-            if (curDesc && newDesc) curDesc.textContent = newDesc.textContent;
-
-            const curOpen = heroEl.querySelector<HTMLElement>('.homeHeroActions [data-open-record]');
-            const newOpen = nextHero.querySelector<HTMLElement>('.homeHeroActions [data-open-record]');
-            if (curOpen && newOpen) curOpen.dataset.openRecord = newOpen.dataset.openRecord;
-
-            heroEl.querySelectorAll<HTMLElement>('[data-spotlight]').forEach(btn => {
-                btn.setAttribute('aria-pressed', String(btn.dataset.spotlight === spotlightId));
-            });
-
-            heroEl.classList.remove('is-entering');
-            void heroEl.offsetWidth;
-            heroEl.classList.add('is-entering');
-        }
+    const hero = el('appMain').querySelector<HTMLElement>('.homeHero');
+    if (!hero) return;
+    hero.classList.toggle('is-picked', manual);
+    if (changed) {
+        const feature = hero.querySelector<HTMLElement>('.heroFeature')!;
+        feature.innerHTML = renderHeroFeature(archive, spotlightId);
+        tintHero(feature);
+        hero.classList.add('is-entering');
+        hero.querySelectorAll<HTMLElement>('[data-spotlight]').forEach(btn => {
+            btn.setAttribute('aria-pressed', String(btn.dataset.spotlight === spotlightId));
+        });
         lastPageKey = 'home|' + spotlightId + '||';
-        paintHeroBars(heroEl, true);
-        if (restoreFocus) {
-            heroEl.querySelector<HTMLElement>('[data-spotlight="' + CSS.escape(spotlightId) + '"]')?.focus({ preventScroll: true });
-        }
-    } else {
-        renderPage(true);
+        if (manual) announce('焦点唱片：' + feature.querySelector('h1')!.textContent);
     }
+    paintHeroBars(hero, true);
 }
 
 window.setInterval(tickHero, 50);
@@ -610,27 +597,39 @@ function renderPage(force = false) {
     const pageKey = [
         state.page,
         state.page === 'home' ? spotlightId : '',
-        state.page === 'albums' ? [state.era, state.sort].join(':') : '',
-        state.page === 'editorial' ? [state.editorialTab, state.story].join(':') : '',
+        state.page === 'albums' ? [state.era, state.sort, state.compact].join(':') : '',
+        state.page === 'editorial' ? state.story : '',
     ].join('|');
 
     if (force || pageKey !== lastPageKey) {
         lastPageKey = pageKey;
         const main = el('appMain');
+        document.body.dataset.page = state.story && state.page === 'editorial' ? 'reader' : state.page;
+        heroObserver.disconnect();
+        unbindCatalog?.();
+        unbindCatalog = undefined;
         if (state.page === 'home') {
             heroElapsed = 0;
-            main.innerHTML = renderHomePage(archive, spotlightId, state.selected);
+            main.innerHTML = renderHomePage(archive, spotlightId, state.selected, editorialArt, editionArt);
+            heroObserver.observe(main.querySelector('.homeHero')!);
+            tintHero(main.querySelector<HTMLElement>('.heroFeature')!);
         } else if (state.page === 'albums') {
             const res = renderAlbumsPage(archive, state);
             currentAlbumIds = res.ids;
             main.innerHTML = res.html;
+            unbindCatalog = bindCatalogPosition(main);
             const sortSel = maybeEl<HTMLSelectElement>('albumSortSelect');
             if (sortSel) {
-                sortSel.onchange = () => navigate({ sort: sortSel.value as SortId }, false);
+                sortSel.onchange = () => {
+                    navigate({ sort: sortSel.value as SortId }, false);
+                    el('albumSortSelect').focus({ preventScroll: true });
+                };
             }
         } else if (state.page === 'editorial') {
-            main.innerHTML = renderEditorialPage(archive, nodes, edges, state, trackQuery, editionArt, editorialArt, activeEditionCatalog);
-            bindEditorialInputs();
+            main.innerHTML = renderEditorialPage(archive, edges, state, editionArt, editorialArt);
+        } else if (state.page === 'editions') {
+            main.innerHTML = renderEditionsPage(nodes, trackQuery, editionArt, activeEditionCatalog);
+            bindEditionInputs();
         }
     }
 
@@ -655,7 +654,7 @@ function refreshEditionsView() {
     if (resetEl) resetEl.hidden = !trackQuery.trim();
 }
 
-function bindEditorialInputs() {
+function bindEditionInputs() {
     const searchEl = maybeEl<HTMLInputElement>('trackSearch');
     const resetEl = maybeEl<HTMLButtonElement>('trackReset');
     const listEl = maybeEl('editionList');
@@ -673,18 +672,17 @@ function bindEditorialInputs() {
             searchEl.focus({ preventScroll: true });
         };
     }
-    if (trackQuery.trim()) refresh();
 }
 
-function navigate(patch: Partial<RouteState>, scrollTop = true, withTransition = false) {
-    const prevPage = state.page;
-    const prevStory = state.story;
+function navigate(patch: Partial<RouteState>, scrollTop: boolean | 'tracks' = true, withTransition = false) {
     state = { ...state, ...patch };
     history.replaceState(null, '', encodeRoute(state));
     const paint = () => {
         renderPage();
-        if (scrollTop && (state.page !== prevPage || state.story !== prevStory)) {
-            window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        if (scrollTop === 'tracks' && window.innerWidth <= 980) {
+            maybeEl('editionDeskPanel')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+        } else if (scrollTop) {
+            window.scrollTo({ top: 0, behavior: 'instant' });
         }
     };
     if (withTransition) startTransition(paint);
@@ -857,19 +855,13 @@ document.addEventListener('click', e => {
     if (navBtn) {
         const nextPage = (navBtn.dataset.page || navBtn.dataset.goPage) as PageId;
         if (inspectorDialog.open) closeDrawer(false, false);
-        navigate({ page: nextPage, story: nextPage === 'editorial' ? '' : state.story }, true, true);
+        navigate({ page: nextPage, story: '' }, true, true);
         return;
     }
 
     const spotlightBtn = target.closest<HTMLElement>('[data-spotlight]');
     if (spotlightBtn?.dataset.spotlight) {
-        // Only preserve focus ring on keyboard activation (detail === 0), not mouse click
-        setHeroSpotlight(spotlightBtn.dataset.spotlight, e.detail === 0);
-        return;
-    }
-
-    if (target.closest('[data-go-editions]')) {
-        navigate({ page: 'editorial', editorialTab: 'editions', story: '' }, true, true);
+        setHeroSpotlight(spotlightBtn.dataset.spotlight, true);
         return;
     }
 
@@ -878,7 +870,7 @@ document.addEventListener('click', e => {
         trackQuery = '';
         activeEditionCatalog = openEd.dataset.openEdition;
         closeDrawer(false, false);
-        navigate({ page: 'editorial', editorialTab: 'editions', story: '' }, true, true);
+        navigate({ page: 'editions', story: '' }, 'tracks', true);
         return;
     }
 
@@ -919,23 +911,25 @@ document.addEventListener('click', e => {
     const setEra = target.closest<HTMLElement>('[data-set-era]');
     if (setEra && setEra.dataset.setEra !== undefined) {
         navigate({ era: setEra.dataset.setEra as EraId }, false);
+        el('appMain').querySelector<HTMLElement>('[data-set-era][aria-pressed="true"]')?.focus({ preventScroll: true });
         return;
     }
 
-    const edTab = target.closest<HTMLElement>('[data-editorial-tab]');
-    if (edTab?.dataset.editorialTab) {
-        navigate({ editorialTab: edTab.dataset.editorialTab as EditorialTab, story: '' }, false);
+    const density = target.closest<HTMLElement>('[data-density]');
+    if (density) {
+        navigate({ compact: density.dataset.density === 'compact' }, false);
+        el('appMain').querySelector<HTMLElement>('[data-density][aria-pressed="true"]')?.focus({ preventScroll: true });
         return;
     }
 
     const openStory = target.closest<HTMLElement>('[data-open-story]');
     if (openStory?.dataset.openStory) {
-        navigate({ page: 'editorial', editorialTab: 'stories', story: openStory.dataset.openStory }, true, true);
+        navigate({ page: 'editorial', story: openStory.dataset.openStory }, true, true);
         return;
     }
 
     if (target.closest('[data-story-back]')) {
-        navigate({ page: 'editorial', editorialTab: 'stories', story: '' }, true, true);
+        navigate({ page: 'editorial', story: '' }, true, true);
         return;
     }
 

@@ -1,20 +1,19 @@
 import type { EraId, SortId } from './helpers';
 
-export type PageId = 'home' | 'albums' | 'editorial';
-export type EditorialTab = 'stories' | 'editions';
+export type PageId = 'home' | 'albums' | 'editorial' | 'editions';
 export type ThemeMode = 'paper' | 'slate';
 
 export interface RouteState {
     page: PageId;
     era: EraId;
     sort: SortId;
-    editorialTab: EditorialTab;
+    compact: boolean;
     story: string;
     selected: string;
     theme: ThemeMode;
 }
 
-const VALID_PAGES = new Set<PageId>(['home', 'albums', 'editorial']);
+const VALID_PAGES = new Set<PageId>(['home', 'albums', 'editorial', 'editions']);
 const VALID_ERAS = new Set<EraId>(['', '70s', 'early80s', 'late80s', 'post90s']);
 const VALID_SORTS = new Set<SortId>(['canonical', 'year-asc', 'year-desc']);
 
@@ -22,7 +21,7 @@ export const defaultRoute: RouteState = {
     page: 'home',
     era: '',
     sort: 'canonical',
-    editorialTab: 'stories',
+    compact: false,
     story: '',
     selected: '',
     theme: 'paper',
@@ -46,11 +45,14 @@ export function decodeRoute(hash: string): RouteState {
         }
     }
 
-    const era = VALID_ERAS.has((q.get('era') ?? '') as EraId) ? (q.get('era') as EraId) : '';
+    const eraParam = (q.get('era') ?? '') as EraId;
+    const era = VALID_ERAS.has(eraParam) ? eraParam : '';
     const sort = VALID_SORTS.has((q.get('sort') ?? '') as SortId) ? (q.get('sort') as SortId) : 'canonical';
-    const editorialTab: EditorialTab =
-        q.get('etab') === 'editions' || q.get('surface') === 'editions' ? 'editions' : 'stories';
-    const story = q.get('story') ?? '';
+    // Old bookmarks used the secondary tab or the earlier surface parameter.
+    if (page === 'editorial' && (q.get('etab') === 'editions' || q.get('surface') === 'editions')) {
+        page = 'editions';
+    }
+    const story = page === 'editorial' ? q.get('story') ?? '' : '';
     const selected = q.get('record') ?? q.get('selected') ?? '';
     const theme: ThemeMode = q.get('theme') === 'slate' ? 'slate' : 'paper';
 
@@ -58,7 +60,7 @@ export function decodeRoute(hash: string): RouteState {
         page,
         era,
         sort,
-        editorialTab,
+        compact: q.get('density') === 'compact',
         story,
         selected,
         theme,
@@ -71,11 +73,9 @@ export function encodeRoute(state: RouteState): string {
     if (state.page === 'albums') {
         if (state.era) q.set('era', state.era);
         if (state.sort !== 'canonical') q.set('sort', state.sort);
+        if (state.compact) q.set('density', 'compact');
     }
-    if (state.page === 'editorial') {
-        if (state.editorialTab !== 'stories') q.set('etab', state.editorialTab);
-        if (state.story) q.set('story', state.story);
-    }
+    if (state.page === 'editorial' && state.story) q.set('story', state.story);
     if (state.selected) q.set('record', state.selected);
     if (state.theme !== 'paper') q.set('theme', state.theme);
     const str = q.toString();

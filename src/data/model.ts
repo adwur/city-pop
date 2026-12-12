@@ -12,7 +12,7 @@ export interface AtlasNode {
   platform_audience?: {band:'limited'|'medium'|'high'; observed_on:string; source:string};
   hub?:boolean; commercial?:Market; revival?:Market; revival_basis?:RevivalBasis; market_note?:string; market_source?:string; commercial_source?:string;
 }
-export interface AlbumCover {image:string; source:string;}
+export interface AlbumCover {image:string; source:string; spotlight?:string;}
 export interface AlbumListenLinks {
   youtubeMusic?: string;
   spotify?: string;

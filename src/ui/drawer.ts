@@ -3,9 +3,11 @@ import { markets, missingMarketNote, revivalLabels, roles } from '../data/model'
 import { editions } from '../data/listening-index';
 import { listenLinks } from '../data/listen-links';
 import { displayTitle, secondaryTitleEntries } from '../titles';
+import { firstPressings } from './pressings';
 import type { ArchiveIndex } from './helpers';
 import {
     albumTitleLang,
+    albumCredits,
     archiveDrawerLabels,
     esc,
     kindLabels,
@@ -31,6 +33,7 @@ function safeLink(url: string | undefined, label: string): string {
 function sourceLinksHtml(node: AtlasNode, coverSource?: string): string {
     const entries = [
         [node.source, '条目资料'],
+        [firstPressings[node.id]?.source, '日本初版 LP'],
         [node.commercial_source, '发行期记录'],
         [node.market_source, '传播记录'],
         [node.platform_audience?.source, 'Last.fm 页面'],
@@ -63,15 +66,12 @@ function listenRow(node: AtlasNode, artists: AtlasNode[]): string {
         [entry?.appleJpOnly ? 'Apple Music (JP)' : 'Apple Music', entry?.apple],
         ['Discogs', entry?.discogs],
     ];
-    const links = items
-        .map(([label, raw]) => {
-            const href = safeDirectHref(raw);
-            return href
-                ? '<a class="listenPill" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a>'
-                : '';
-        })
-        .filter(Boolean)
-        .join('');
+    const links = items.map(([label, raw]) => {
+        const href = safeDirectHref(raw);
+        return href
+            ? '<a class="listenLink" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a>'
+            : '';
+    });
 
     const hasStreaming = Boolean(entry?.youtubeMusic || entry?.spotify || entry?.apple);
     const restricted = entry?.discogs && artists.some(a => streamingRestrictedArtists.has(a.id));
@@ -84,8 +84,31 @@ function listenRow(node: AtlasNode, artists: AtlasNode[]): string {
                     : '暂未核实到该专辑的主流流媒体直达页面，可通过下方资料出处查阅。')
                 : '');
     const tip = tipText ? '<p class="drawerTip">' + esc(tipText) + '</p>' : '';
-    if (!links && !tip) return '';
-    return (links ? '<div class="drawerListen">' + links + '</div>' : '') + tip;
+    const edition = links.pop();
+    const streams = links.join('');
+    if (!streams && !edition) return tip;
+    return '<div class="drawerListen">' +
+        (streams ? '<div><span>聆听</span>' + streams + '</div>' : '') +
+        (edition ? '<div><span>版本</span>' + edition + '</div>' : '') +
+    '</div>' + tip;
+}
+
+function renderCreditSummary(idx: ArchiveIndex, albumId: string): string {
+    const people = new Map<string, string[]>();
+    for (const edge of albumCredits(idx, albumId)) {
+        const list = people.get(edge.from) ?? [];
+        list.push(roles[edge.role]);
+        people.set(edge.from, list);
+    }
+    if (!people.size) return '';
+    const entries = [...people].slice(0, 4).map(([id, jobs]) =>
+        '<div><dt>' + jobs.join('、') + '</dt><dd>' +
+            '<button type="button" class="drawerEntityLink" data-open-record="' + esc(id) + '">' + esc(idx.db.get(id)!.zh) + '</button>' +
+        '</dd></div>'
+    ).join('');
+    return '<section class="creditSummary"><header><h3>录音署名选摘</h3>' +
+        '<button class="textArrowBtn" type="button" id="jumpCredits">逐条查阅 ↓</button></header>' +
+        '<dl>' + entries + '</dl></section>';
 }
 
 function scaleRow(left: string, right: string, value: number): string {
@@ -128,6 +151,7 @@ export function renderDrawerContent(idx: ArchiveIndex, allEdges: Edge[], ctx: Dr
     const ownAlbums = idx.artistAlbumsMap.get(node.id) ?? [];
     const relations = filteredRelations(node, allEdges);
     const related = relatedAlbumsFor(idx, node, 4);
+    const pressing = firstPressings[node.id];
     const secondary = secondaryTitleEntries(node);
 
     const topLeft = backNode
@@ -172,6 +196,7 @@ export function renderDrawerContent(idx: ArchiveIndex, allEdges: Edge[], ctx: Dr
                 artworkMarkup +
                 '<div class="drawerTitleCol">' +
                     '<h2 id="drawerRecordTitle" lang="' + titleLang + '">' + esc(title) + '</h2>' +
+                    (pressing ? '<p class="drawerPressing">' + esc(pressing.label) + ' · ' + esc(pressing.catalog) + '</p>' : '') +
                     (secondary.length
                         ? '<p class="drawerAltNames">' + secondary.map(item => '<span lang="' + item.lang + '">' + esc(item.text) + '</span>').join(' / ') + '</p>'
                         : '') +
@@ -190,6 +215,7 @@ export function renderDrawerContent(idx: ArchiveIndex, allEdges: Edge[], ctx: Dr
     const overviewSection =
         '<section class="drawerBlock">' +
             '<p class="drawerProse">' + esc(node.musicology_note) + '</p>' +
+            (node.kind === 'album' ? renderCreditSummary(idx, node.id) : '') +
             (node.kind !== 'event'
                 ? '<div class="drawerTendency">' +
                     scaleRow('欧美律动', '日本歌谣', node.x) +
@@ -276,7 +302,7 @@ export function renderDrawerContent(idx: ArchiveIndex, allEdges: Edge[], ctx: Dr
 
         relationsSection =
             '<section class="drawerBlock">' +
-                '<h3 class="drawerBlockTitle">幕后与关联</h3>' +
+                '<h3 id="creditHeading" class="drawerBlockTitle" tabindex="-1">幕后与关联</h3>' +
                 '<ul class="creditLedger">' + listMarkup + '</ul>' +
                 (hiddenCount > 0 ? '<button type="button" id="expandAllCredits" class="textArrowBtn">展开其余 ' + hiddenCount + ' 条关联</button>' : '') +
             '</section>';
@@ -289,13 +315,14 @@ export function renderDrawerContent(idx: ArchiveIndex, allEdges: Edge[], ctx: Dr
             '<section class="drawerBlock">' +
                 '<h3 class="drawerBlockTitle">延伸聆听</h3>' +
                 '<div class="miniCoverGrid">' +
-                    related.map(album => {
+                    related.map(({ album, reason }) => {
                         const c = idx.albumArt.get(album.id);
                         const t = displayTitle(album);
                         return '<button type="button" class="miniCoverCard" data-open-record="' + esc(album.id) + '">' +
                             (c ? '<img src="' + esc(c.image) + '" alt="《' + esc(t) + '》专辑封面" width="140" height="140" loading="lazy" decoding="async">' : '') +
                             '<strong lang="' + albumTitleLang(album) + '">' + esc(t) + '</strong>' +
                             '<span>' + esc(primaryArtistText(idx, album.id)) + ' · ' + album.year + '</span>' +
+                            '<small>' + esc(reason) + '</small>' +
                         '</button>';
                     }).join('') +
                 '</div>' +

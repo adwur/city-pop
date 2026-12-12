@@ -37,7 +37,7 @@ export interface ListeningTrail {
     title: string;
     subtitle: string;
     summary: string;
-    leadCovers?: readonly [string, string];
+    preview: 'coast-and-city' | 'control-room' | 'miyakojima' | 'nihonbashi' | 'record-bins' | readonly string[];
     essay: ReadonlyArray<string>;
     pullQuote: string;
     stops: ReadonlyArray<TrailStop>;
@@ -52,7 +52,7 @@ export const listeningTrails: ReadonlyArray<ListeningTrail> = [
         title: '两种底色：洋乐律动与都会歌谣',
         subtitle: '1975 至 1984 年的双重血统、车载声学与“昼夜”意象的由来',
         summary: '七八十年代的东京唱片行里并没有“City Pop”或“日间派／夜间派”分类架。真正撑起这十年声音版图的，是以欧美律动为母语的唱作人乐手圈，与深谙副歌记忆点的职业歌谣体制两股合流。',
-        leadCovers: ['for-you', 'after-5-clash'],
+        preview: 'coast-and-city',
         pullQuote: '“日间”与“夜间”是后世乐评提炼出的情景坐标；回到当年的录音棚，真正决定一张唱片质地的，是它偏向美式律动织体，还是日式歌谣旋律。',
         essay: [
             '1975 年春天，Sugar Babe 的首张专辑《Songs》在福生 45 Studio 与 CBS/Sony 六本木录音室完工时，日本乐坛还没有把这类作品统称为“City Pop”——当时更常用的说法是 New Music（新音乐）、AOR 或都会歌谣。从一开始，这批都会流行唱片就不是铁板一块，而是由两条血统汇流而成：一条源自 Happy End、Tin Pan Alley 与 Sugar Babe 的“洋乐直系”，由唱作人与乐手亲自掌控编曲，钻研美式灵魂乐、放克切分与西海岸软摇滚；另一条则植根于日本成熟的职业词曲作家体制，借最时髦的欧美合成器、击弦贝斯与爵士铜管，为流畅哀婉的日语歌谣旋律披上摩登外衣。',
@@ -150,7 +150,7 @@ export const listeningTrails: ReadonlyArray<ListeningTrail> = [
         title: '1981 榜单双峰与销量倒挂',
         subtitle: '当年的国民唱片《Reflections》与《Request》，为何与四十年后的海外名单错位？',
         summary: '1981 年 Oricon 年榜冠亚军恰好一暗一明；而把时间拉长四十年，当年破百万的国民歌谣与无人问津的冷门黑胶，却在流媒体与二手唱片店里调换了位置。',
-        leadCovers: ['reflections', 'long-vacation'],
+        preview: ['reflections', 'long-vacation'],
         pullQuote: '八十年代日本客厅买单的是电视曝光与好唱的歌谣副歌；四十年后跨过语言门槛的，往往是只凭一段贝斯线或合成器前奏就能抓住耳朵的深夜录音。',
         essay: [
             '翻开 1981 年日本 Oricon 年度专辑排行榜，排在最前面的两张唱片构成了极富戏剧性的双峰。年度冠军是 4 月发行的寺尾聪《Reflections》：黑底封套、西装墨镜、电钢琴与低音贝斯诉说着冷雨夜的旧情，全年 LP 与卡带合算销量突破 160 万张，单曲《ルビーの指環》在直播打歌节目《The Best Ten》创下 12 周连冠纪录。紧随其后的年度亚军，则是早两周问世的大泷咏一《A Long Vacation》：永井博笔下白晃晃的正午泳池与棕榈树，几乎不上电视宣传，却凭电台口碑在榜停留 83 周，又在 1982 年 10 月随索尼首台商用 CD 机 CDP-101 成为日本首批商业 CD（编号 35DH 1），跨世代长卖逾三百万张。',
@@ -246,7 +246,7 @@ export const listeningTrails: ReadonlyArray<ListeningTrail> = [
         title: '东京录音室与西海岸 AOR 工艺',
         subtitle: '从洛杉矶 FM 电台术语到银座 Onkio Haus、芝浦 Alfa Studio A 的幕后班底',
         summary: 'AOR 原本只是七十年代美国 FM 电台的“专辑导向摇滚”播控格式，传到日本后被转译为“成人导向摇滚”，并在 Tin Pan Alley、PARACHUTE 与职业编曲家手中淬炼成整套东京录音室手艺。',
-        leadCovers: ['awakening', 'seaside-lovers'],
+        preview: 'control-room',
         pullQuote: '同一批录音室乐手下午替偶像歌手录完弦乐与木吉他，晚上就留在六本木或芝浦的棚里，调试刚运抵东京的鼓机与模拟合成器。',
         essay: [
             '如果说七八十年代日本都会流行有一个最大公约数，那就是被日本乐坛重新定义的西海岸 AOR。在美国原意里，AOR 指的是 1970 年代商业调频广播的 Album-Oriented Rock（专辑导向摇滚）；传到日本后，乐评与唱片公司将字母 A 转译为 Adult-Oriented Rock（成人导向摇滚），专门指代 Boz Scaggs 1976 年《Silk Degrees》、Steely Dan 与 Toto 那种褪去粗粝摇滚、以 Fender Rhodes 电钢琴、大七／小九爵士和弦与洛杉矶录音室精度见长的精致都会流行。早在 1973 年，Happy End 解散后衍生的 Caramel Mama 与 Tin Pan Alley 乐手圈，便率先把这套“录音室班底制度”带进了东京棚内。',
@@ -350,7 +350,7 @@ export const listeningTrails: ReadonlyArray<ListeningTrail> = [
         title: '器乐底座与海岛逃逸',
         subtitle: '细野晴臣“热带三部曲”、高中正义与 Casiopea、T-Square 的融合爵士工艺',
         summary: '如果把人声与歌词暂时抽离，七八十年代日本都会流行的骨架便显露无遗：一边是细野晴臣开启的南洋、拉丁与海岛逃逸想象，另一边则是以高中正义、Casiopea 为代表的融合爵士演奏工艺。',
-        leadCovers: ['seychelles', 'mint-jams'],
+        preview: 'miyakojima',
         pullQuote: '融合爵士既是日本唱片店里独立畅销的大类，也是整个都会流行工业的隐形发动机——没有这批高超器乐手的托底，流行歌的伴奏便没有那层晶莹光泽。',
         essay: [
             '在七十年代中期，当日本都市的通勤节奏与现代生活压力初显轮廓，一部分洋乐派音乐人率先把目光投向了太平洋与南半球。1975 至 1978 年间，细野晴臣接连推出《Tropical Dandy》《泰安洋行》与《Paraiso》三张“热带三部曲”，将 Martin Denny 式的异域情调（Exotica）、新奥尔良摇摆、波萨诺瓦与冲绳民谣融进同一张唱片；1978 年夏天，他又与铃木茂、山下达郎联手录下南太平洋主题纯器乐企划《PACIFIC》，用滑棒吉他、海浪声与松弛拉丁打击乐，提前为整个八十年代的“海岛度假想象”铺好了底色。',
@@ -449,7 +449,7 @@ export const listeningTrails: ReadonlyArray<ListeningTrail> = [
         title: '灵魂乐、布吉舞曲与合成器新浪潮',
         subtitle: '1976 至 1986 年东京夜色里的黑人律动、AOR 慢板与电子声场',
         summary: '移开棕榈树与正午泳池的明信片印象，回到 1976 至 1986 年间的另一条主线：从七十年代真实乐队的灵魂放克、西海岸暮色，到六本木舞池的击弦贝斯与冷冽合成器。',
-        leadCovers: ['fuyukukan', 'cologne'],
+        preview: 'nihonbashi',
         pullQuote: '日本乐手滤掉了欧美现场的粗粝汗水味，却保留了极度规整的切分与晶莹高频——这种克制而精准的舞池律动，构成了八十年代东京夜曲独有的反差。',
         essay: [
             '谈起日本 City Pop，人们常先想起正午蓝天与海滨公路；但如果把 1976 至 1986 年间的东京唱片按声音脉络摊开，源自黑人灵魂乐、西海岸 AOR、Post-Disco 与新浪潮合成器的室内与夜间录音占据了同样厚重的篇幅。1976 年吉田美奈子在芝浦 Studio A 录出《Flapper》，将福音声线与真实乐队的紧绷放克放进都市夜曲；五年后，吉他手松下诚耗时五个月在 Nichion Studio 打磨出《First Light》，用柔滑的 Les Paul、Fender Rhodes 与柔音号搭出媲美 Steely Dan 精度的沉静暮色。',
@@ -563,7 +563,7 @@ export const listeningTrails: ReadonlyArray<ListeningTrail> = [
         title: '封套美学与泡沫工业',
         subtitle: '永井博插画、Maxell 广告歌、室内环境音乐，以及重金赴洛杉矶录制的跨洋工艺',
         summary: '在今天的复古滤镜下，八十年代日本都会唱片显得轻盈而浪漫；但回到现场，它既是永井博与铃木英人构建的视觉消费符号，也是大企业商业广告、室内声景设计与泡沫资本跨洋录音共同供养的工业产物。',
-        leadCovers: ['ride-on-time', 'daydream-coast'],
+        preview: ['niagara-song-book', 'aqua-city', 'bi-ki-ni'],
         pullQuote: '四十年后欧美听众惊叹的“日式复古律动”，其中相当一部分底色其实是当年美国一流录音室乐手在加州拿日元高薪录出来的，再经日本人的旋律与混音审美重新封装。',
         essay: [
             '许多听众记住八十年代日本都会流行，往往是从一张 12 英寸黑胶封套开始的。1973 至 1975 年间，插画家永井博游历美国本土与关岛，深受英国波普画家 David Hockney 笔法与南国风光触动，在 1978 年前后绘出画集《A Long Vacation》——没有人物、锐利阴影、湛蓝泳池与棕榈树。继 1981 年替大泷咏一绘制同名专辑后，1982 年的《Niagara Song Book》更将这种静谧蓝调推向极致；三十多年后，海外选集《Pacific Breeze》系列也再度邀他作画，串联起两代人的视觉记忆。同期，铃木英人则在 1981 至 1988 年长期包办《FM STATION》封面与彩色卡带贴纸，而在插画之外，杉山清贵 & Omega Tribe《Aqua City》的滨海高楼摄影与杏里《Bi・Ki・Ni》的盛夏消费符号，也共同撑起了那个年代明朗、洁净的装帧美学。',
@@ -677,7 +677,7 @@ export const listeningTrails: ReadonlyArray<ListeningTrail> = [
         title: '从黑胶到算法回流',
         subtitle: '香港粤语翻唱、90 年代 8cm CD 分野，到 YouTube 算法与《Sons of 1973》再发现',
         summary: '1991 年泡沫退潮与 8cm CD 单曲浪潮改写了日本主流流行乐的公式，八十年代都会唱片的律动转入涩谷系与独立暗线；而在海内外，一场横跨三十余年的翻唱、再版与算法回流却从未停歇。',
-        leadCovers: ['miss-g', 'sons-of-1973'],
+        preview: 'record-bins',
         pullQuote: '当主流乐坛在九十年代转向高密度旋律与直白宣泄，八十年代留下的横向律动与空间留白，却沿着涩谷唱片店与互联网算法一路流向了四十年后。',
         essay: [
             '八十年代东京唱片公司在压制这批黑胶时，大多没想过海外市场。但跨地域的流传其实早在卡带年代便已开始：1987 年底，梅艳芳在香港大碟《烈焰红唇》里将《Plastic Love》翻唱为粤语版《寻爱》，整个八九十年代港台乐坛也密集改编了大批都会歌谣与 AOR 名曲。而在日本本土，1991 年泡沫破裂后，细长条形的 8cm 迷你 CD 单曲（短册 CD）、日剧 15 秒商业捆绑与卡拉 OK 包厢的兴起，迅速将主流 J-POP 推向更快节奏、更满编曲与副歌直白宣泄的方向——小田和正 1991 年大卖逾两百五十万张的 8cm 单曲《Oh! Yeah! / ラブ・ストーリーは突然に》正是两个时代交接处的过渡化石，前奏仍流淌着纯正西海岸切分吉他，形态与传播机制却正式推开了九十年代百万单曲纪元。',
@@ -787,48 +787,35 @@ function resolveStopCover(
     return { caption: displayTitle(node) };
 }
 
-function trailPreviewPair(
-    trail: ListeningTrail,
-    db: Map<string, AtlasNode>,
-    albumArt: Map<string, AlbumCover>,
-    edges: Edge[]
-): Array<{ image: string; alt: string }> {
-    const pickIds = trail.leadCovers ? [...trail.leadCovers] : resolveTrailStops(trail, db).map(s => s.id);
-    const out: Array<{ image: string; alt: string }> = [];
-    const seen = new Set<string>();
-    for (const id of pickIds) {
-        const node = db.get(id);
-        if (!node) continue;
-        const resolved = resolveStopCover(node, edges, db, albumArt);
-        if (resolved.cover && !seen.has(resolved.cover.image)) {
-            seen.add(resolved.cover.image);
-            out.push({ image: resolved.cover.image, alt: '《' + resolved.caption + '》专辑封面' });
-            if (out.length >= 2) break;
-        }
-    }
-    return out;
-}
-
 function mainArtistFor(node: AtlasNode, edges: Edge[], db: Map<string, AtlasNode>) {
     if (node.kind !== 'album') return '';
     const edge = edges.find(e => e.role === 'artist' && e.to === node.id);
     return edge ? (db.get(edge.from)?.zh ?? '') : '';
 }
 
+export function renderStoryFigure({ preview }: ListeningTrail, art: Map<string, string>, albums: Map<string, AlbumCover>): string {
+    if (preview === 'coast-and-city') {
+        return '<div class="storyScenePair" role="img" aria-label="白天的逗子海滨与夜晚的东京湾"></div>';
+    }
+    if (typeof preview === 'string') {
+        return '<figure class="storyPhoto"><img class="magArtifactImg" src="' + html(art.get(preview)!) +
+            '" alt="" width="600" height="360" loading="lazy" decoding="async"></figure>';
+    }
+    return '<div class="magIndexCovers" aria-hidden="true">' + preview.map(id =>
+        '<figure class="magIndexSleeve"><img width="112" height="112" src="' + html(albums.get(id)?.image ?? art.get(id)!) +
+        '" alt="" loading="lazy" decoding="async"></figure>'
+    ).join('') + '</div>';
+}
+
 export function renderStoriesHome(
-    db: Map<string, AtlasNode>,
     albumArt: Map<string, AlbumCover>,
-    edges: Edge[]
+    editorialArt: Map<string, string>
 ) {
     const [lead, ...rest] = listeningTrails;
-    const leadPair = trailPreviewPair(lead, db, albumArt, edges);
 
     const leadMarkup =
         '<article class="storyLead magLead">' +
-            '<div class="magLeadCovers" aria-hidden="true">' +
-                (leadPair[0] ? '<figure class="magLeadPrimary"><img width="320" height="320" src="' + html(leadPair[0].image) + '" alt="' + html(leadPair[0].alt) + '" loading="eager" decoding="async"></figure>' : '') +
-                (leadPair[1] ? '<figure class="magLeadSecondary"><img width="240" height="240" src="' + html(leadPair[1].image) + '" alt="' + html(leadPair[1].alt) + '" loading="eager" decoding="async"></figure>' : '') +
-            '</div>' +
+            renderStoryFigure(lead, editorialArt, albumArt) +
             '<div class="storyLeadBody">' +
                 '<p class="storyMeta"><span class="storyIndex">' + lead.index + '</span><span>' + html(lead.era) + '</span></p>' +
                 '<h2><button type="button" class="storyTitleTrigger" data-open-story="' + html(lead.id) + '">' + html(lead.title) + '</button></h2>' +
@@ -839,7 +826,6 @@ export function renderStoriesHome(
         '</article>';
 
     const listMarkup = '<div class="magIndexList">' + rest.map(trail => {
-        const pair = trailPreviewPair(trail, db, albumArt, edges);
         return '<article class="storyCard magIndexRow">' +
             '<span class="magIndexNum" aria-hidden="true">' + trail.index + '</span>' +
             '<div class="magIndexBody">' +
@@ -848,11 +834,7 @@ export function renderStoriesHome(
                 '<p class="magIndexSub">' + html(trail.subtitle) + '</p>' +
                 '<p class="magIndexDeck">' + html(trail.summary) + '</p>' +
             '</div>' +
-            '<div class="magIndexCovers" aria-hidden="true">' +
-                pair.map(c =>
-                    '<figure class="magIndexSleeve"><img width="112" height="112" src="' + html(c.image) + '" alt="' + html(c.alt) + '" loading="lazy" decoding="async"></figure>'
-                ).join('') +
-            '</div>' +
+            renderStoryFigure(trail, editorialArt, albumArt) +
         '</article>';
     }).join('') + '</div>';
 

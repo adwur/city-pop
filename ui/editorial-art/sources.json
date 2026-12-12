@@ -1,4 +1,24 @@
 {
+  "control-room": {
+    "file": "control-room.jpg",
+    "source": "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04",
+    "bytes": 52177
+  },
+  "record-bins": {
+    "file": "record-bins.jpg",
+    "source": "https://images.unsplash.com/photo-1461360228754-6e81c478b882",
+    "bytes": 62670
+  },
+  "miyakojima": {
+    "file": "miyakojima.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Yonahamaehama_Miyakojima_Okinawa_Japan02bs3s4592.jpg",
+    "bytes": 33765
+  },
+  "nihonbashi": {
+    "file": "nihonbashi.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Traffic_in_Nihonbashi_at_Night.jpg",
+    "bytes": 57587
+  },
   "walkman-tps-l2": {
     "file": "walkman-tps-l2.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Walkman_TPS-L2.jpg",

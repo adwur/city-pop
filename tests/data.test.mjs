@@ -69,7 +69,10 @@ test('路由散列正确编码、解码并兼容旧链接', () => {
   const s = { ...defaultRoute, page: 'albums', era: 'early80s', sort: 'year-asc', selected: 'for-you', theme: 'slate' };
   assert.deepEqual(decodeRoute(encodeRoute(s)), s);
   assert.equal(decodeRoute('#page=chronicle').page, 'albums');
-  assert.equal(decodeRoute('#surface=editions').editorialTab, 'editions');
+  assert.equal(decodeRoute('#surface=editions').page, 'editions');
+  const oldEdition = decodeRoute('#page=editorial&etab=editions&theme=slate');
+  assert.equal(encodeRoute(oldEdition), '#page=editions&theme=slate');
+  assert.deepEqual(decodeRoute(encodeRoute(oldEdition)), oldEdition);
 });
 
 test('专辑渠道链接均为合法直达页，禁止搜索链接', () => {

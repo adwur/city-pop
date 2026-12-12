@@ -236,7 +236,7 @@ try {
     bodyFont: getComputedStyle(document.body).fontFamily,
   }))()`);
   assert.equal(homeInfo.brand, 'City Pop 唱片档案');
-  assert.equal(homeInfo.navCount, 3, '顶栏应精简为 3 个核心频道');
+  assert.equal(homeInfo.navCount, 4, '顶栏应包含四个独立频道');
   assert.equal(homeInfo.heroTitle, 'For You');
   assert.ok(homeInfo.hasLineageBands, '首页应包含西海岸 AOR 与都会歌谣两组对照展带');
   assert.ok(!/SimSun/i.test(homeInfo.bodyFont), '正文不应回退至 SimSun');
@@ -245,6 +245,22 @@ try {
   }
   await checkZeroForcedTitles('#appMain', '首页精选');
   await checkSquareImages('#appMain', '首页精选');
+
+  const spotlight = await js(`(async () => {
+    const result = [];
+    for (const btn of document.querySelectorAll('[data-spotlight]')) {
+      btn.click();
+      const img = document.querySelector('.homeHeroImg');
+      await img.decode();
+      result.push([img.naturalWidth, img.naturalHeight, document.querySelector('.homeHeroActions button').dataset.openRecord]);
+    }
+    return result;
+  })()`);
+  assert.deepEqual(spotlight.map(([,,id]) => id), ['for-you','long-vacation','after-5-clash','variety']);
+  assert.ok(spotlight.every(([w,h]) => w === h && w >= 880), '四张焦点封面应提供高清图版');
+  await clickVisible('#feature .pickBody [data-open-record=hayashi]');
+  await waitFor("document.querySelector('#drawerRecordTitle')?.textContent.includes('林哲司')", '音乐人特写应直达音乐人档案');
+  await clickVisible('#closeDrawer');
 
   // Spotlight switcher & clean Hero drawer open/close (no oversized cover shrink-flight)
   await clickVisible('[data-spotlight=after-5-clash]');
@@ -345,6 +361,11 @@ try {
   }))()`);
   assert.deepEqual(drawerCheck.listenHrefs, ['https://www.discogs.com/master/351396'], 'For You 应显示实体发行页');
   assert.ok(drawerCheck.hasTip && drawerCheck.relatedCount >= 4, '未上架流媒体的专辑应保留状态提示与延伸聆听封面推荐');
+  assert.ok(await js(`document.querySelector('.creditSummary [data-open-record=aoyama]')?.textContent.includes('青山纯') &&
+      document.querySelector('.miniCoverCard[data-open-record=variety] small')?.textContent.includes('鼓手与贝斯手')`),
+    'For You 的署名应解释其与 Variety 的节奏组联系');
+  await clickVisible('#jumpCredits');
+  await waitFor("document.activeElement?.id==='creditHeading' && document.getElementById('creditHeading').getBoundingClientRect().top<170", '署名摘要应定位到逐条证据');
   for (const bad of bannedAiPhrases) {
     assert.ok(!drawerCheck.text.includes(bad), '抽屉不应含后台术语或 AI 套话：' + bad);
   }
@@ -384,6 +405,26 @@ try {
   await clickVisible('[data-set-era=early80s]');
   const early80sCount = await js("document.querySelectorAll('.albumWall .albumCard').length");
   assert.ok(early80sCount >= 60 && early80sCount < totalAlbums, '80 年代前半筛选应生效');
+  await clickVisible('[data-density=compact]');
+  await js(`(() => {
+    const sort = document.querySelector('#albumSortSelect');
+    sort.value = 'year-desc';
+    sort.dispatchEvent(new Event('change'));
+  })()`);
+  assert.deepEqual(await js(`[...document.querySelectorAll('.albumWall.is-compact .yearRule')].map(h => h.firstChild.data)`),
+    ['1984','1983','1982','1981','1980'], '唱片架切换排序后应保留早八十年代筛选并分年展示');
+  assert.equal(await js("document.querySelectorAll('.albumWall .albumCard').length"), early80sCount);
+  assert.equal(await js("document.querySelector('.albumWall .albumSub time').checkVisibility()"), false, '分年陈列时卡片不应重复年份');
+  await js('window.scrollTo(0, 1750)');
+  await waitFor("!document.querySelector('#catalogPosition').hidden && document.querySelector('#catalogPosition').textContent.includes('198')", '深滚动应显示当前年份和进度');
+  await js('document.querySelector("#catalogPosition").click()');
+  await waitFor('window.scrollY === 0', '应返回目录顶部');
+  await clickVisible('[data-density=gallery]');
+  await js(`(() => {
+    const sort = document.querySelector('#albumSortSelect');
+    sort.value = 'canonical';
+    sort.dispatchEvent(new Event('change'));
+  })()`);
   await clickVisible('[data-set-era=post90s]');
   const post90sCount = await js("document.querySelectorAll('.albumWall .albumCard').length");
   assert.ok(post90sCount >= 10 && post90sCount < totalAlbums, '90 年代以后筛选应生效');
@@ -428,7 +469,7 @@ try {
   await waitFor("document.querySelectorAll('.magFlow .magAlbumCard').length === 7 && document.querySelectorAll('.magFlow .magArtifactImg').length === 3", '专题 06 封套美学与泡沫工业应穿插展示 7 张专辑与 3 幅补充图像');
   await checkSquareImages('.storyReader', '专题 06 内页');
   await clickVisible('[data-story-back]');
-  await clickVisible('[data-editorial-tab=editions]');
+  await clickVisible('#primaryNav [data-page=editions]');
   await waitFor("document.querySelectorAll('#editionList .editionSleeveBtn').length === 10 && !!document.querySelector('#editionDeskPanel')", '经典合辑视图应呈现全部 10 张封面与右侧固定曲目台');
   await waitFor("document.querySelectorAll('#editionList img.editionCoverImg').length === 10", '全部 10 辑经典合辑均应配有封面');
   await checkSquareImages('#editionList', '经典合辑');
@@ -460,18 +501,26 @@ try {
   await waitFor("document.getElementById('colophonDialog').open && document.getElementById('researchCoverage').textContent.includes('收录')", '页脚应打开收录体例说明');
   await clickVisible('#closeColophon');
 
-  // 9. Zero horizontal overflow across 5 breakpoints (1440 / 1024 / 903 / 390 / 320)
+  // Compact picker, fixed carousel height and tablet layout across breakpoints.
   await clickVisible('#primaryNav [data-page=home]');
-  for (const width of [1440, 1024, 903, 390, 320]) {
+  const breakpoints = [1440, 1121, 1024, 941, 940, 820, 701, 390, 320];
+  for (const width of breakpoints) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: width >= 900 ? 900 : 844, deviceScaleFactor: 1, mobile: false }, session);
     const ov = await js(`(() => {
       const cw = document.documentElement.clientWidth, sw = document.documentElement.scrollWidth;
-      return { ok: sw <= cw + 1, cw, sw };
+      const tops = new Set([...document.querySelectorAll('.heroPickBtn')].map(btn => btn.offsetTop));
+      const heights = new Set([...document.querySelectorAll('.heroPickBtn')].map(btn => {
+        btn.click();
+        return document.querySelector('.homeHero').offsetHeight;
+      }));
+      const nav = document.querySelector('#primaryNav');
+      const navFits = nav.scrollWidth <= nav.clientWidth + 1 && [...nav.children].every(btn => btn.scrollWidth <= btn.clientWidth + 1);
+      return { ok: sw <= cw + 1 && navFits && tops.size === 1 && heights.size === 1, cw, sw, navFits, rows: tops.size, heights: [...heights] };
     })()`);
-    assert.ok(ov.ok, '页面横向溢出 ' + width + ' ' + JSON.stringify(ov));
+    assert.ok(ov.ok, '首页不应横向溢出、轮播换行或切换时跳动 ' + width + ' ' + JSON.stringify(ov));
   }
 
-  console.log(JSON.stringify({ browser_ok: true, albumsChecked: totalAlbums, breakpointsChecked: 5 }));
+  console.log(JSON.stringify({ browser_ok: true, albumsChecked: totalAlbums, breakpointsChecked: breakpoints.length }));
 } finally {
   clearTimeout(timeout);
   try { await send('Browser.close'); } catch {}

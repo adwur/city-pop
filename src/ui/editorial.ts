@@ -8,53 +8,40 @@ import { esc } from './helpers';
 
 export function renderEditorialPage(
     idx: ArchiveIndex,
-    allNodes: AtlasNode[],
     allEdges: Edge[],
     state: RouteState,
-    trackQuery: string,
     editionArt: Map<string, string>,
-    editorialArt: Map<string, string>,
-    activeEditionCatalog: string
+    editorialArt: Map<string, string>
 ): string {
-    if (state.editorialTab === 'stories' && state.story) {
-        const trail = listeningTrails.find(t => t.id === state.story);
-        if (trail) {
-            return '<section class="pageShell storyReaderShell" aria-label="专题正文">' +
-                renderStoryReader(trail.id, state.selected, idx.db, idx.albumArt, allEdges, editionArt, editorialArt) +
-            '</section>';
-        }
-    }
-
-    const head =
-        '<header class="pageHead">' +
-            '<div class="pageHeadMain">' +
-                '<h1 id="editorialHeading" tabindex="-1">专题与选集</h1>' +
-            '</div>' +
-            '<div class="viewSwitch" role="group" aria-label="切换浏览内容">' +
-                '<button type="button" data-editorial-tab="stories" aria-pressed="' + (state.editorialTab === 'stories') + '">专题文章</button>' +
-                '<button type="button" data-editorial-tab="editions" aria-pressed="' + (state.editorialTab === 'editions') + '">经典合辑</button>' +
-            '</div>' +
-        '</header>';
-
-    if (state.editorialTab === 'editions') {
-        const rendered = renderEditionsMarkup(allNodes, trackQuery, editionArt, activeEditionCatalog);
-        return '<section class="pageShell" aria-labelledby="editorialHeading">' +
-            head +
-            '<section class="editionsSection" id="editionsSection" aria-label="经典合辑">' +
-                '<div class="editionsToolbar">' +
-                    '<label class="visually-hidden" for="trackSearch">搜索合辑名、曲目或音乐人</label>' +
-                    '<input id="trackSearch" class="editionsSearchInput" type="search" value="' + esc(trackQuery) + '" placeholder="搜索合辑名、曲目或音乐人…">' +
-                    '<span id="trackStatus" class="trackStatus" role="status">' + esc(rendered.status) + '</span>' +
-                    '<button type="button" id="trackReset" class="resetInlineBtn"' + (trackQuery ? '' : ' hidden') + '>清除</button>' +
-                '</div>' +
-                '<div id="editionList" class="editionsViewport">' + rendered.html + '</div>' +
-            '</section>' +
+    const trail = listeningTrails.find(t => t.id === state.story);
+    if (trail) {
+        return '<section class="pageShell storyReaderShell" aria-label="专题正文">' +
+            renderStoryReader(trail.id, state.selected, idx.db, idx.albumArt, allEdges, editionArt, editorialArt) +
         '</section>';
     }
 
     return '<section class="pageShell" aria-labelledby="editorialHeading">' +
-        head +
-        '<div class="storiesWrap">' + renderStoriesHome(idx.db, idx.albumArt, allEdges) + '</div>' +
+        '<header class="pageHead"><h1 id="editorialHeading" tabindex="-1">专题文章</h1></header>' +
+        '<div class="storiesWrap">' + renderStoriesHome(idx.albumArt, editorialArt) + '</div>' +
+    '</section>';
+}
+
+export function renderEditionsPage(
+    allNodes: AtlasNode[],
+    trackQuery: string,
+    editionArt: Map<string, string>,
+    activeEditionCatalog: string
+): string {
+    const rendered = renderEditionsMarkup(allNodes, trackQuery, editionArt, activeEditionCatalog);
+    return '<section class="pageShell" aria-labelledby="editionsHeading">' +
+        '<header class="pageHead"><h1 id="editionsHeading" tabindex="-1">经典合辑</h1></header>' +
+        '<div class="editionsToolbar" id="editionsSection">' +
+            '<label class="visually-hidden" for="trackSearch">搜索合辑名、曲目或音乐人</label>' +
+            '<input id="trackSearch" class="editionsSearchInput" type="search" value="' + esc(trackQuery) + '" placeholder="搜索合辑名、曲目或音乐人…">' +
+            '<span id="trackStatus" class="trackStatus" role="status">' + esc(rendered.status) + '</span>' +
+            '<button type="button" id="trackReset" class="resetInlineBtn"' + (trackQuery.trim() ? '' : ' hidden') + '>清除</button>' +
+        '</div>' +
+        '<div id="editionList" class="editionsViewport">' + rendered.html + '</div>' +
     '</section>';
 }
 

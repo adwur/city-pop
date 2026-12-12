@@ -12,6 +12,7 @@ function load(id){if(instances.has(id))return instances.get(id);const module=reg
 const script = boot + modules + "\nload('app');";
 const template = fs.readFileSync('ui/index.html','utf8');
 const coverSources = JSON.parse(fs.readFileSync('ui/album-art/sources.json','utf8'));
+const spotlightFiles = new Set(fs.readdirSync('ui/spotlight-art'));
 const editionSources = JSON.parse(fs.readFileSync('ui/edition-art/sources.json','utf8'));
 const editorialSources = JSON.parse(fs.readFileSync('ui/editorial-art/sources.json','utf8'));
 const fontTemplate = fs.readFileSync('ui/fonts/title-fonts.css','utf8');
@@ -24,9 +25,9 @@ function stylesheet(fontURL, sceneURL) {
   const css = [fonts,...sheets,fontNotices].join('\n');
   return css.replace(/__SCENE_([a-z0-9-]+)__/g, (_,name) => sceneURL(name));
 }
-function renderPage({head, end, coverURL, editionURL, editorialURL}) {
+function renderPage({head, end, coverURL, spotlightURL, editionURL, editorialURL}) {
   const albumArt = Object.fromEntries(Object.entries(coverSources).map(([id,source]) =>
-    [id, {image:coverURL(id), source}]));
+    [id, {image:coverURL(id), source, spotlight:spotlightFiles.has(id+'.jpg') ? spotlightURL(id) : undefined}]));
   const editionArt = Object.fromEntries(Object.entries(editionSources).map(([catalog,info]) =>
     [catalog, editionURL(info.slug)]));
   const editorialArt = Object.fromEntries(Object.entries(editorialSources).map(([id,info]) =>
@@ -58,6 +59,7 @@ const offline = renderPage({
   )+'</style>',
   end:'<script>'+script.replace(/<\/script/gi,'<\\/script')+'</script>',
   coverURL:id=>dataURL('ui/album-art/'+id+'.jpg','image/jpeg'),
+  spotlightURL:id=>dataURL('ui/spotlight-art/'+id+'.jpg','image/jpeg'),
   editionURL:slug=>dataURL('ui/edition-art/'+slug+'.jpg','image/jpeg'),
   editorialURL:(_id,file)=>dataURL('ui/editorial-art/'+file,'image/jpeg'),
 });
@@ -93,6 +95,7 @@ const online = renderPage({
   head:'<link rel="stylesheet" href="'+cssURL+'"><script defer src="'+scriptURL+'"></script>',
   end:'',
   coverURL:id=>asset(id,'jpg',fs.readFileSync('ui/album-art/'+id+'.jpg')),
+  spotlightURL:id=>asset('focus-'+id,'jpg',fs.readFileSync('ui/spotlight-art/'+id+'.jpg')),
   editionURL:slug=>asset('ed-'+slug,'jpg',fs.readFileSync('ui/edition-art/'+slug+'.jpg')),
   editorialURL:(id,file)=>asset('art-'+id,'jpg',fs.readFileSync('ui/editorial-art/'+file)),
 });

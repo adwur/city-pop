@@ -1,4 +1,5 @@
 import type { AlbumCover, AtlasNode, Edge } from '../data/model';
+import { roles } from '../data/model';
 import { displayTitle, isJapaneseTitledAlbum } from '../titles';
 
 export function esc(v: unknown): string {
@@ -22,16 +23,16 @@ export interface EraBucket {
 }
 
 export const eraBuckets: ReadonlyArray<EraBucket> = [
-    { id: '70s', label: '70 年代', minYear: 1900, maxYear: 1979 },
-    { id: 'early80s', label: '80 年代前半', minYear: 1980, maxYear: 1984 },
-    { id: 'late80s', label: '80 年代后半', minYear: 1985, maxYear: 1989 },
-    { id: 'post90s', label: '90 年代以后', minYear: 1990, maxYear: 2025 },
+    { id: '70s', label: '1970s', minYear: 1900, maxYear: 1979 },
+    { id: 'early80s', label: '1980–84', minYear: 1980, maxYear: 1984 },
+    { id: 'late80s', label: '1985–89', minYear: 1985, maxYear: 1989 },
+    { id: 'post90s', label: '1990+', minYear: 1990, maxYear: 2025 },
 ];
 
 export const sortOptions: ReadonlyArray<{ id: SortId; label: string }> = [
-    { id: 'canonical', label: '默认精选' },
-    { id: 'year-asc', label: '年份由早到晚' },
-    { id: 'year-desc', label: '年份由晚到早' },
+    { id: 'canonical', label: '精选顺序' },
+    { id: 'year-asc', label: '发行年 · 从早到晚' },
+    { id: 'year-desc', label: '发行年 · 从晚到早' },
 ];
 
 export const canonicalOrder: readonly string[] = [
@@ -168,50 +169,76 @@ export function representativeCover(idx: ArchiveIndex, node: AtlasNode): AlbumCo
     return undefined;
 }
 
-export function relatedAlbumsFor(idx: ArchiveIndex, node: AtlasNode, limit = 4): AtlasNode[] {
+export function albumCredits(idx: ArchiveIndex, albumId: string): Edge[] {
+    return (idx.nodeEdgesMap.get(albumId) ?? []).filter(e =>
+        e.to === albumId && e.confidence !== 'debatable' && idx.db.get(e.from)?.kind === 'artist' &&
+        ['production', 'arrangement', 'composition', 'lyrics', 'bass', 'guitar', 'drums'].includes(e.role));
+}
+
+function sharedCredit(idx: ArchiveIndex, a: AtlasNode, b: AtlasNode): string {
+    if (a.kind !== 'album') return '';
+    const credits = albumCredits(idx, b.id);
+    const same = albumCredits(idx, a.id).filter(e => credits.some(c => c.from === e.from && c.role === e.role));
+    if (same.some(e => e.role === 'drums') && same.some(e => e.role === 'bass')) return '同一组鼓手与贝斯手';
+    if (!same.length) return '';
+    return roles[same[0].role] + ' · ' + idx.db.get(same[0].from)!.zh;
+}
+
+export function relatedAlbumsFor(idx: ArchiveIndex, node: AtlasNode, limit = 4) {
     const scores = new Map<string, number>();
-    const bump = (id: string, delta: number) => {
+    const reasons = new Map<string, string>();
+    const bump = (id: string, delta: number, reason: string) => {
         if (id === node.id) return;
         const target = idx.db.get(id);
         if (!target || target.kind !== 'album' || !idx.albumArt.has(id)) return;
         scores.set(id, (scores.get(id) ?? 0) + delta);
+        if (!reasons.has(id)) reasons.set(id, reason);
     };
 
     if (node.kind === 'album') {
         const artists = idx.albumArtistMap.get(node.id) ?? [];
         for (const artist of artists) {
             for (const sibling of idx.artistAlbumsMap.get(artist.id) ?? []) {
-                bump(sibling.id, 60);
+                bump(sibling.id, 60, '同一音乐人');
             }
         }
         for (const e of idx.nodeEdgesMap.get(node.id) ?? []) {
             const otherId = e.from === node.id ? e.to : e.from;
-            bump(otherId, 45);
+            bump(otherId, 45, roles[e.role]);
+            const via = idx.db.get(otherId)!;
             for (const e2 of idx.nodeEdgesMap.get(otherId) ?? []) {
                 const candidate = e2.from === otherId ? e2.to : e2.from;
-                bump(candidate, 18);
+                if (e.confidence === 'debatable' || e2.confidence === 'debatable') continue;
+                const reason = via.kind === 'artist' ? '关联音乐人 · ' + via.zh :
+                    via.kind === 'genre' ? '同一风格来源' :
+                    e.role === 'inclusion' && e2.role === 'inclusion' ? '同一合辑收录' : '关联传播事件';
+                bump(candidate, 18, reason);
             }
         }
         for (const a of idx.albums) {
             if (a.id === node.id) continue;
             if (a.branch === node.branch) {
                 const dist = Math.hypot(a.x - node.x, a.y - node.y) + Math.abs(a.year - node.year) * 4;
-                if (dist < 42) bump(a.id, Math.max(4, Math.round(28 - dist * 0.5)));
+                if (dist < 42) bump(a.id, Math.max(4, Math.round(28 - dist * 0.5)), '年代与听感相近');
             }
         }
     } else {
-        for (const own of idx.artistAlbumsMap.get(node.id) ?? []) bump(own.id, 90);
+        for (const own of idx.artistAlbumsMap.get(node.id) ?? []) bump(own.id, 90, '主艺人作品');
         for (const e of idx.nodeEdgesMap.get(node.id) ?? []) {
+            if (e.confidence === 'debatable') continue;
             const otherId = e.from === node.id ? e.to : e.from;
-            bump(otherId, 55);
-            for (const a of idx.artistAlbumsMap.get(otherId) ?? []) bump(a.id, 20);
+            bump(otherId, 55, roles[e.role]);
+            for (const a of idx.artistAlbumsMap.get(otherId) ?? []) bump(a.id, 20, '关联音乐人作品');
         }
     }
 
     return [...scores.entries()]
         .sort((a, b) => b[1] - a[1] || canonicalRank(idx.db.get(a[0])!) - canonicalRank(idx.db.get(b[0])!))
         .slice(0, limit)
-        .map(([id]) => idx.db.get(id)!);
+        .map(([id]) => {
+            const album = idx.db.get(id)!;
+            return { album, reason: sharedCredit(idx, node, album) || reasons.get(id)! };
+        });
 }
 
 export function albumTitleLang(node: AtlasNode): string {

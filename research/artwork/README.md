@@ -31,14 +31,17 @@
 
 ## 现行页面图版与实景底图
 
-除上方保留的 22 张初版高分辨率原稿外，现行应用共使用四组位于 `ui/` 下的交付图版：
+除上方保留的 22 张初版高分辨率原稿外，现行应用共使用五组位于 `ui/` 下的交付图版：
 
 - **321 张专辑封面（`ui/album-art/`）**：全部 321 张收录专辑的 1:1 封套图版，逐张来源页索引见 [`ui/album-art/sources.json`](../../ui/album-art/sources.json)。
+- **4 张焦点唱片大图（`ui/spotlight-art/`）**：由同版图像居中方裁为 920 × 920，仅首页当前焦点加载。原始图版：[For You](https://coverartarchive.org/release/a2f8424d-552b-4d0d-ba5a-aa43fac1fbc7/37832330618-1200.jpg)、[A Long Vacation](https://music.apple.com/jp/album/a-long-vacation/1556260397)、[After 5 Clash](https://coverartarchive.org/release/ede40310-eb29-49ff-9244-392a9b2b3f4c/45161880778-1200.jpg)、[Variety](https://music.apple.com/jp/album/variety-30th-anniversary-edition/1591437245)。日本初版 LP 编号与封面版本分别记录，编号出处见 [初版索引](../../src/ui/pressings.ts)。
 - **10 张实体合辑封面（`ui/edition-art/`）**：用于「专题与选集 → 经典合辑」试听台与封面货架，逐张来源页见 [`ui/edition-art/sources.json`](../../ui/edition-art/sources.json)。
 - **11 张专题历史器物与影像配图（`ui/editorial-art/`）**：包括 Walkman TPS-L2、Sony CDP-101、Fender Rhodes、Roland Jupiter-8、Yamaha DX7、Maxell UDII 磁带、8cm 短册 CD 等，逐张来源页见 [`ui/editorial-art/sources.json`](../../ui/editorial-art/sources.json)。
 - **2 张日/夜顶部实景淡出底图（`ui/scene-art/`）**：日间模式使用逗子海滨实景 `ui/scene-art/day-coast.jpg`，夜间模式使用东京湾彩虹大桥夜景 `ui/scene-art/night-tokyo.jpg`，在 `ui/style.css` 中以双层预解码透明度交叉淡入，并通过渐变遮罩自然融入页面底色。
 
-## 初版首页摄影（历史记录，2026-12-03）
+## 专题索引摄影
+
+专题 03 和 07 使用 Unsplash 的[录音室](https://images.unsplash.com/photo-1598488035139-bdbb2231ce04)与[黑胶货架](https://images.unsplash.com/photo-1461360228754-6e81c478b882)作为场景示意，不作历史录音地点的实证。专题 04 和 05 使用以下两幅初版首页摄影的横向裁切版。四幅均为 600 × 360，文件及来源见 [专题图版索引](../../ui/editorial-art/sources.json)。
 
 以下两张照片曾用于初版双幅摄影首页（原展示文件 `ui/daylight-coast.jpg` 与 `ui/tokyo-night.jpg` 已从工作区清理，如需复原可从 Git 历史或下表原文件链接取回）：
 
