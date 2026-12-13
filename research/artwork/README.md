@@ -41,7 +41,7 @@
 
 ## 专题索引摄影
 
-专题 03 和 07 使用 Unsplash 的[录音室](https://images.unsplash.com/photo-1598488035139-bdbb2231ce04)与[黑胶货架](https://images.unsplash.com/photo-1461360228754-6e81c478b882)作为场景示意，不作历史录音地点的实证。专题 04 和 05 使用以下两幅初版首页摄影的横向裁切版。四幅均为 600 × 360，文件及来源见 [专题图版索引](../../ui/editorial-art/sources.json)。
+专题 03 使用 Wikimedia Commons 的[模拟录音控制室](https://commons.wikimedia.org/wiki/File:The_Manor_Studios_Control_Room.jpg)（SSL 模拟调音台与 Yamaha NS-10M 监听音箱，JacoTen，CC BY-SA 3.0，作为八十年代模拟录音室工艺场景示意），专题 07 使用[东京昭和歌谣馆黑胶唱片架](https://commons.wikimedia.org/wiki/File:%E6%AD%8C%E8%AC%A1%E6%9B%B2_%E3%83%9D%E3%83%83%E3%83%97%E3%82%B9_(48014019823).jpg)（chinnian，CC BY-SA 2.0）。专题 04 和 05 使用以下两幅初版首页摄影的横向裁切版。四幅均为 600 × 360，文件及来源见 [专题图版索引](../../ui/editorial-art/sources.json)。
 
 以下两张照片曾用于初版双幅摄影首页（原展示文件 `ui/daylight-coast.jpg` 与 `ui/tokyo-night.jpg` 已从工作区清理，如需复原可从 Git 历史或下表原文件链接取回）：
 
