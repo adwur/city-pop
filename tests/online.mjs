@@ -4,10 +4,18 @@ import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
 import { createInterface } from 'node:readline';
 
-function albumArt(html) {
-  const match = html.match(/<script\b[^>]*\bid=["']albumArt["'][^>]*>([\s\S]*?)<\/script>/i);
-  assert.ok(match, '构建必须包含唱片封面索引');
+function jsonScript(html, id, label) {
+  const match = html.match(new RegExp(`<script\\b[^>]*\\bid=["']${id}["'][^>]*>([\\s\\S]*?)<\\/script>`, 'i'));
+  assert.ok(match, '构建必须包含' + label);
   return JSON.parse(match[1]);
+}
+
+function albumArt(html) {
+  return jsonScript(html, 'albumArt', '唱片封面索引');
+}
+
+function editorialArt(html) {
+  return jsonScript(html, 'editorialArt', '专题配图索引');
 }
 
 async function serverAddress(child) {
@@ -89,8 +97,49 @@ try {
     assert.ok(bytes.equals(original), id + ' 在线与离线封面不一致');
   }
 
+  const spotlightIds = Object.keys(onlineArt).filter(id => onlineArt[id].spotlight).sort();
+  assert.equal(spotlightIds.length, 4, '在线构建应包含 4 张焦点唱片大图');
+  for (const id of spotlightIds) {
+    assert.match(localArt[id].spotlight, /^data:image\/jpeg;base64,/, '离线文件应自带焦点大图 ' + id);
+    const original = Buffer.from(localArt[id].spotlight.split(',')[1], 'base64');
+    const asset = new URL(onlineArt[id].spotlight, base);
+    assert.equal(asset.origin, base.origin, id + ' 焦点大图应使用本站资源');
+    assert.ok(asset.pathname.startsWith('/assets/focus-'), id + ' 焦点大图应位于 /assets/focus-*');
+    const focus = await fetch(asset);
+    assert.equal(focus.status, 200);
+    assert.match(focus.headers.get('content-type') ?? '', /image\/jpeg/);
+    assert.match(focus.headers.get('cache-control') ?? '', /\bimmutable\b/i);
+    const bytes = Buffer.from(await focus.arrayBuffer());
+    assert.ok(bytes[0] === 0xff && bytes[1] === 0xd8, id + ' 焦点大图应为 JPEG 图像');
+    assert.ok(bytes.equals(original), id + ' 在线与离线焦点大图不一致');
+  }
+
+  const localEditorial = editorialArt(offline);
+  const onlineEditorial = editorialArt(html);
+  assert.deepEqual(Object.keys(onlineEditorial).sort(), Object.keys(localEditorial).sort(), '在线和离线专题配图目录须完整一致');
+  for (const [id, dataUrl] of Object.entries(localEditorial)) {
+    assert.match(dataUrl, /^data:image\/jpeg;base64,/, '离线文件应自带专题配图 ' + id);
+    const original = Buffer.from(dataUrl.split(',')[1], 'base64');
+    const asset = new URL(onlineEditorial[id], base);
+    assert.equal(asset.origin, base.origin, id + ' 专题配图应使用本站资源');
+    assert.ok(asset.pathname.startsWith('/assets/art-'), id + ' 专题配图应位于 /assets/art-*');
+    const resp = await fetch(asset);
+    assert.equal(resp.status, 200);
+    assert.match(resp.headers.get('content-type') ?? '', /image\/jpeg/);
+    assert.match(resp.headers.get('cache-control') ?? '', /\bimmutable\b/i);
+    const bytes = Buffer.from(await resp.arrayBuffer());
+    assert.ok(bytes[0] === 0xff && bytes[1] === 0xd8, id + ' 专题配图应为 JPEG 图像');
+    assert.ok(bytes.equals(original), id + ' 在线与离线专题配图不一致');
+  }
+
   assert.equal((await fetch(new URL('/package.json', base))).status, 404, '预览只提供发布文件');
-  console.log(JSON.stringify({ onlineHtmlBytes: onlineBytes, offlineHtmlBytes: offlineBytes, onlineJacketsChecked: selected.length }));
+  console.log(JSON.stringify({
+    onlineHtmlBytes: onlineBytes,
+    offlineHtmlBytes: offlineBytes,
+    onlineJacketsChecked: selected.length,
+    onlineSpotlightsChecked: spotlightIds.length,
+    onlineEditorialChecked: Object.keys(onlineEditorial).length,
+  }));
 } finally {
   server.kill();
   await exited;

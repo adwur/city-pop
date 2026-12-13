@@ -68,7 +68,7 @@ function renderHeroSection(idx: ArchiveIndex, spotlightId: string): string {
     '</section>';
 }
 
-export function renderHomePage(idx: ArchiveIndex, spotlightId: string, activeRecordId: string, editorialArt: Map<string, string>, editionArt: Map<string, string>): string {
+export function renderHomePage(idx: ArchiveIndex, spotlightId: string, activeRecordId: string, editorialArt: Map<string, string>): string {
     const heroSection = renderHeroSection(idx, spotlightId);
 
     const goldenCards = pickAlbums(idx, goldenShelfIds).map(a =>
@@ -146,7 +146,7 @@ export function renderHomePage(idx: ArchiveIndex, spotlightId: string, activeRec
     return '<div class="homeFlow">' +
         heroSection +
         goldenSection +
-        renderFeature({ idx, editionArt }) +
+        renderFeature(idx) +
         diptychSection +
         storiesSection +
     '</div>';

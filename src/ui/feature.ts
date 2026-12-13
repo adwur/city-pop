@@ -2,7 +2,7 @@ import { roles } from '../data/model';
 import { displayTitle } from '../titles';
 import { albumCredits, esc, primaryArtistText, type ArchiveIndex } from './helpers';
 
-export function renderFeature({ idx }: { idx: ArchiveIndex; editionArt: Map<string, string> }): string {
+export function renderFeature(idx: ArchiveIndex): string {
     const artist = idx.db.get('hayashi')!;
     const cover = idx.albumArt.get('back-mirror-hayashi')!;
     const selections = ['myself-matsubara', 'relief-72-hours', 'ocean-side'].map(id => {

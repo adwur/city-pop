@@ -184,6 +184,20 @@ function sharedCredit(idx: ArchiveIndex, a: AtlasNode, b: AtlasNode): string {
     return roles[same[0].role] + ' · ' + idx.db.get(same[0].from)!.zh;
 }
 
+function directRoleReason(node: AtlasNode, role: Edge['role']): string {
+    if (role === 'drums') return '鼓手参与';
+    if (role === 'bass') return '贝斯参与';
+    if (role === 'guitar') return '吉他参与';
+    if (role === 'arrangement') return '参与编曲';
+    if (role === 'composition') return '参与作曲';
+    if (role === 'lyrics') return '参与作词';
+    if (role === 'production') return '参与制作';
+    if (role === 'curation') return '参与编选';
+    if (role === 'influence') return node.kind === 'genre' ? '风格影响' : '脉络影响';
+    if (role === 'revival') return '再发现关联';
+    return roles[role];
+}
+
 export function relatedAlbumsFor(idx: ArchiveIndex, node: AtlasNode, limit = 4) {
     const scores = new Map<string, number>();
     const reasons = new Map<string, string>();
@@ -204,7 +218,7 @@ export function relatedAlbumsFor(idx: ArchiveIndex, node: AtlasNode, limit = 4) 
         }
         for (const e of idx.nodeEdgesMap.get(node.id) ?? []) {
             const otherId = e.from === node.id ? e.to : e.from;
-            bump(otherId, 45, roles[e.role]);
+            bump(otherId, 45, directRoleReason(node, e.role));
             const via = idx.db.get(otherId)!;
             for (const e2 of idx.nodeEdgesMap.get(otherId) ?? []) {
                 const candidate = e2.from === otherId ? e2.to : e2.from;
@@ -227,7 +241,7 @@ export function relatedAlbumsFor(idx: ArchiveIndex, node: AtlasNode, limit = 4) 
         for (const e of idx.nodeEdgesMap.get(node.id) ?? []) {
             if (e.confidence === 'debatable') continue;
             const otherId = e.from === node.id ? e.to : e.from;
-            bump(otherId, 55, roles[e.role]);
+            bump(otherId, 55, directRoleReason(node, e.role));
             for (const a of idx.artistAlbumsMap.get(otherId) ?? []) bump(a.id, 20, '关联音乐人作品');
         }
     }

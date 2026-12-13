@@ -610,7 +610,7 @@ function renderPage(force = false) {
         unbindCatalog = undefined;
         if (state.page === 'home') {
             heroElapsed = 0;
-            main.innerHTML = renderHomePage(archive, spotlightId, state.selected, editorialArt, editionArt);
+            main.innerHTML = renderHomePage(archive, spotlightId, state.selected, editorialArt);
             heroObserver.observe(main.querySelector('.homeHero')!);
             tintHero(main.querySelector<HTMLElement>('.heroFeature')!);
         } else if (state.page === 'albums') {
@@ -869,6 +869,7 @@ document.addEventListener('click', e => {
     if (openEd?.dataset.openEdition) {
         trackQuery = '';
         activeEditionCatalog = openEd.dataset.openEdition;
+        lastPageKey = '';
         closeDrawer(false, false);
         navigate({ page: 'editions', story: '' }, 'tracks', true);
         return;

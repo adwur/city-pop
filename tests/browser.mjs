@@ -207,7 +207,7 @@ async function checkArtworkCatalog() {
     return { albums, keys: Object.keys(manifest).sort(), failures, digests,
       sources: Object.fromEntries(Object.entries(manifest).map(([id, art]) => [id, art.source])) };
   })()`);
-  assert.deepEqual(result.keys, result.albums, '离线封面目录须覆盖全部 202 张专辑');
+  assert.deepEqual(result.keys, result.albums, '离线封面目录须覆盖全部 ' + result.albums.length + ' 张专辑');
   assert.deepEqual(result.failures, [], '全部正式专辑封面须离线可解码');
   assert.deepEqual(result.sources, JSON.parse(fs.readFileSync('ui/album-art/sources.json', 'utf8')));
   for (const id of result.albums) {
@@ -491,6 +491,13 @@ try {
   await clickVisible('#editionList li button[data-node]');
   await waitFor("document.getElementById('inspectorDialog').open && document.getElementById('drawerRecordTitle').textContent.includes('菊池桃子')", '点击合辑音乐人应打开菊池桃子档案');
   await clickVisible('#closeDrawer');
+  // Same-page compilation jump regression: from search -> event drawer -> open another compilation while already on #page=editions with active search
+  await typeSearch('#search', 'Tokyo Bliss');
+  await waitFor("!!document.querySelector('[data-search-hit=\"wewantsounds-tokyo-bliss\"]')", '全局搜索应找到 Tokyo Bliss 合辑事件');
+  await clickVisible('[data-search-hit="wewantsounds-tokyo-bliss"]');
+  await waitFor("!!document.querySelector('[data-open-edition=\"WWSCD98 / WWSLP98\"]')", '事件抽屉应提供直达完整选集曲目入口');
+  await clickVisible('[data-open-edition="WWSCD98 / WWSLP98"]');
+  await waitFor("document.querySelector('#trackSearch')?.value === '' && document.querySelector('#editionDeskPanel h3')?.textContent?.trim() === 'Tokyo Bliss' && document.querySelector('[data-select-edition=\"WWSCD98 / WWSLP98\"]')?.getAttribute('aria-pressed') === 'true'", '在合辑页内跨跳另一合辑应清空筛选并切到目标曲目台');
 
   // 8. Theme toggle + Colophon modal
   await clickVisible('#themeToggle');
@@ -499,6 +506,7 @@ try {
   await waitFor("document.documentElement.dataset.theme === 'paper'", '应切回日间画廊模式');
   await clickVisible('#openColophon');
   await waitFor("document.getElementById('colophonDialog').open && document.getElementById('researchCoverage').textContent.includes('收录')", '页脚应打开收录体例说明');
+  assert.ok(await js(`[...document.querySelectorAll('#colophonDialog a[href^="http"]')].every(a => a.target === '_blank' && a.rel.includes('noopener'))`), '收录说明中的所有外链均应在新标签页安全打开');
   await clickVisible('#closeColophon');
 
   // Compact picker, fixed carousel height and tablet layout across breakpoints.
