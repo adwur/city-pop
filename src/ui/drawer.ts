@@ -3,7 +3,6 @@ import { markets, missingMarketNote, revivalLabels, roles } from '../data/model'
 import { editions } from '../data/listening-index';
 import { listenLinks } from '../data/listen-links';
 import { displayTitle, secondaryTitleEntries } from '../titles';
-import { firstPressings } from './pressings';
 import type { ArchiveIndex } from './helpers';
 import {
     albumTitleLang,
@@ -33,7 +32,6 @@ function safeLink(url: string | undefined, label: string): string {
 function sourceLinksHtml(node: AtlasNode, coverSource?: string): string {
     const entries = [
         [node.source, '条目资料'],
-        [firstPressings[node.id]?.source, '日本初版 LP'],
         [node.commercial_source, '发行期记录'],
         [node.market_source, '传播记录'],
         [node.platform_audience?.source, 'Last.fm 页面'],
@@ -151,7 +149,6 @@ export function renderDrawerContent(idx: ArchiveIndex, allEdges: Edge[], ctx: Dr
     const ownAlbums = idx.artistAlbumsMap.get(node.id) ?? [];
     const relations = filteredRelations(node, allEdges);
     const related = relatedAlbumsFor(idx, node, 4);
-    const pressing = firstPressings[node.id];
     const secondary = secondaryTitleEntries(node);
 
     const topLeft = backNode
@@ -196,7 +193,6 @@ export function renderDrawerContent(idx: ArchiveIndex, allEdges: Edge[], ctx: Dr
                 artworkMarkup +
                 '<div class="drawerTitleCol">' +
                     '<h2 id="drawerRecordTitle" lang="' + titleLang + '">' + esc(title) + '</h2>' +
-                    (pressing ? '<p class="drawerPressing">' + esc(pressing.label) + ' · ' + esc(pressing.catalog) + '</p>' : '') +
                     (secondary.length
                         ? '<p class="drawerAltNames">' + secondary.map(item => '<span lang="' + item.lang + '">' + esc(item.text) + '</span>').join(' / ') + '</p>'
                         : '') +

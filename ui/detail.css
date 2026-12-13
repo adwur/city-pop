@@ -220,15 +220,6 @@
     color: var(--muted);
   }
 
-  .drawerPressing {
-    margin-block-start: 8px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    font: 400 0.74rem/1.55 var(--mono);
-    text-wrap: balance;
-  }
-
   .drawerByline {
     display: flex;
     flex-wrap: wrap;
