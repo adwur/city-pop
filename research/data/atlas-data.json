@@ -8303,6 +8303,140 @@
       "source": "https://www.sentimental-city-romance.com/discography/%E3%82%BB%E3%83%B3%E3%83%81%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%BB%E3%82%B7%E3%83%86%E3%82%A3%E3%83%BB%E3%83%AD%E3%83%9E%E3%83%B3%E3%82%B9"
     },
     {
+      "id": "mai-yamane",
+      "kind": "artist",
+      "zh": "山根麻衣",
+      "ja": "山根麻衣",
+      "en": "Mai Yamane",
+      "aliases": [
+        "山根麻以",
+        "Yamane Mai",
+        "山根麻衣"
+      ],
+      "year": 1980,
+      "branch": "都会与律动",
+      "x": -46,
+      "y": -32,
+      "confidence": "verified",
+      "musicology_note": "以极具穿透力的沙哑灵魂声线著称的八十年代女歌手，1980 年首专《たそがれ》由松下诚首次担纲制作兼编曲，奠定都会蓝调与和制 AOR 的经典样本。",
+      "source": "https://citypop.onvinyl.jp/item/tea11/"
+    },
+    {
+      "id": "hi-fi-set",
+      "kind": "artist",
+      "zh": "Hi-Fi Set",
+      "ja": "ハイ・ファイ・セット",
+      "en": "Hi-Fi Set",
+      "aliases": [
+        "ハイ・ファイ・セット",
+        "山本潤子",
+        "Junko Yamamoto",
+        "Hi-Fi Set"
+      ],
+      "year": 1975,
+      "branch": "民谣与新音乐",
+      "x": 6,
+      "y": -14,
+      "confidence": "verified",
+      "musicology_note": "由山本润子、山本俊彦、大川茂组成的男女三重唱组合，七十年代以细腻多声部和声演绎荒井由实词曲与都会抒情作品，在职业和声流行线上影响深远。",
+      "source": "https://www.110107.com/s/oto/discography/MHCL-30030"
+    },
+    {
+      "id": "ken-tamura",
+      "kind": "artist",
+      "zh": "Ken Tamura",
+      "ja": "ケン田村",
+      "en": "Ken Tamura",
+      "aliases": [
+        "ケン田村",
+        "田村憲",
+        "Tamura Ken"
+      ],
+      "year": 1981,
+      "branch": "都会与律动",
+      "x": -44,
+      "y": 24,
+      "confidence": "verified",
+      "musicology_note": "八十年代初代表性的西海岸路线唱作人，1981 年首专《Light Ace》赴洛杉矶携手大村雅朗及一线录音室乐手录制，将英语语感与精致日语旋律融为一体。",
+      "source": "https://www.110107.com/s/oto/discography/MHCL-31010"
+    },
+    {
+      "id": "noriki",
+      "kind": "artist",
+      "zh": "NORIKI",
+      "ja": "NORIKI",
+      "en": "NORIKI",
+      "aliases": [
+        "野力奏一",
+        "Soichi Noriki",
+        "NORIKI"
+      ],
+      "year": 1983,
+      "branch": "融合与器乐",
+      "x": -58,
+      "y": -34,
+      "confidence": "verified",
+      "musicology_note": "爵士钢琴与键盘手野力奏一领衔的融合乐团，八十年代初以利落都会放克编排与特邀国分友里惠献声的跨界人声曲目在国内外再发现中广受推崇。",
+      "source": "https://music.apple.com/jp/album/noriki/720349596"
+    },
+    {
+      "id": "aru-takamura",
+      "kind": "artist",
+      "zh": "高村亚留",
+      "ja": "高村亜留",
+      "en": "Aru Takamura",
+      "aliases": [
+        "高村亜留",
+        "Takamura Aru",
+        "ARU"
+      ],
+      "year": 1985,
+      "branch": "都会与律动",
+      "x": -38,
+      "y": -26,
+      "confidence": "verified",
+      "musicology_note": "八十年代中期以清爽跃动的舞曲嗓音留名的女歌手，1985 年首专《ARU FIRST》集结笹路正德编曲与青山纯、伊藤广规节奏组，因《恋は最高 (I’M IN LOVE)》入选海外合辑重获关注。",
+      "source": "https://music.apple.com/jp/album/aru-first/1752429824"
+    },
+    {
+      "id": "keiko-mizukoshi",
+      "kind": "artist",
+      "zh": "水越惠子",
+      "ja": "水越恵子",
+      "en": "Keiko Mizukoshi",
+      "aliases": [
+        "水越けいこ",
+        "Mizukoshi Keiko",
+        "水越惠子",
+        "水越恵子"
+      ],
+      "year": 1978,
+      "branch": "民谣与新音乐",
+      "x": -22,
+      "y": 18,
+      "confidence": "verified",
+      "musicology_note": "七八十年代活跃的创作型女歌手，清亮抒情的词曲风格在 1982 年洛杉矶录音作《I’M FINE》中与大村雅朗及 TOTO 核心班底碰撞出明朗的跨太平洋 AOR 质感。",
+      "source": "https://www.universal-music.co.jp/mizukoshi-keiko/products/upcy-90114"
+    },
+    {
+      "id": "mioko-yamaguchi",
+      "kind": "artist",
+      "zh": "山口美央子",
+      "ja": "山口美央子",
+      "en": "Mioko Yamaguchi",
+      "aliases": [
+        "山口美央子",
+        "Yamaguchi Mioko"
+      ],
+      "year": 1980,
+      "branch": "融合与器乐",
+      "x": -14,
+      "y": -48,
+      "confidence": "verified",
+      "musicology_note": "以合成器音色美学与东方幻想意象独树一帜的唱作键盘手，1980 年首专《夢飛行》在井上鉴、松武秀树与 PARACHUTE 乐手协力下开辟了精致合成器都会流行旁支。",
+      "source": "https://musicbrainz.org/release-group/c0faf419-5eed-4422-8f72-b044c766ecbf"
+    },
+    {
       "id": "boku-no-naka-no-shounen",
       "kind": "album",
       "zh": "僕の中の少年",
@@ -10994,6 +11128,388 @@
       "market_source": "https://store.vap.co.jp/syousai.asp?item=VPCC-86401",
       "source": "https://sugiyamakiyotaka.jp/release-archives/#outline_1__1_56",
       "revival": "unknown"
+    },
+    {
+      "id": "touch-and-go",
+      "kind": "album",
+      "zh": "Touch and Go",
+      "ja": "TOUCH AND GO",
+      "en": "Touch and Go",
+      "aliases": [
+        "TOUCH AND GO",
+        "タッチ・アンド・ゴー",
+        "Take It Away",
+        "August Rain",
+        "Pile Driver"
+      ],
+      "year": 1986,
+      "branch": "都会与律动",
+      "x": -58,
+      "y": -54,
+      "confidence": "verified",
+      "commercial": "unknown",
+      "revival_basis": "unknown",
+      "musicology_note": "角松敏生 1986 年 6 月发行的第六张录音室专辑，衔接《GOLD DIGGER》与器乐作《SEA IS A LADY》。本作首次大规模赴纽约与洛杉矶录制，邀请 Anthony Jackson、Richard Tee、David T. Walker、Jerry Hey 铜管组与今刚、国分友里惠等人合作，《Take It Away》《August Rain》展现高度国际化的都会放克体格。",
+      "source": "https://www.sonymusic.co.jp/artist/ToshikiKadomatsu/discography/BVCR-1524",
+      "revival": "unknown",
+      "market_note": "缺少可核对的日本发行期专辑成绩与整张专辑的再发现记录。"
+    },
+    {
+      "id": "point-zero",
+      "kind": "album",
+      "zh": "Point Zero",
+      "ja": "POINT ZERO",
+      "en": "Point Zero",
+      "aliases": [
+        "POINT ZERO",
+        "ポイント・ゼロ",
+        "Sensual Night",
+        "Dancin'",
+        "Tokyo Nights"
+      ],
+      "year": 1983,
+      "branch": "都会与律动",
+      "x": -60,
+      "y": -56,
+      "confidence": "verified",
+      "commercial": "unknown",
+      "revival_basis": "reissue",
+      "musicology_note": "大桥纯子 1983 年赴纽约录制的第十一张个人专辑，由佐藤健与中村照夫共同制作，集结 Anthony Jackson、John Tropea、Jorge Dalto 及 David Sanborn 萨克斯独奏；《Dancin’》与《Sensual Night》双双入选海外经典合辑《Tokyo Nights》。",
+      "market_note": "2022 年入选环球日本「City Pop Selections」限量再版 CD（UPCY-90154）。",
+      "market_source": "https://www.universal-music.co.jp/ohashi-junko/products/upcy-90154/",
+      "source": "https://www.universal-music.co.jp/ohashi-junko/products/upcy-90154/",
+      "revival": "unknown"
+    },
+    {
+      "id": "cool-cut",
+      "kind": "album",
+      "zh": "Cool Cut",
+      "ja": "Cool Cut",
+      "en": "Cool Cut",
+      "aliases": [
+        "Cool Cut",
+        "クールカット",
+        "真夏のゲーム",
+        "チャイナタウンの殺人鬼",
+        "Ice Heart"
+      ],
+      "year": 1984,
+      "branch": "都会与律动",
+      "x": -34,
+      "y": -42,
+      "confidence": "verified",
+      "commercial": "unknown",
+      "revival_basis": "reissue",
+      "musicology_note": "松原美纪 1984 年 5 月发表的第七张录音室专辑，填补《REVUE》与《LADY BOUNCE》之间的空白。吉他手森园胜敏担纲制作并包办除开场曲《真夏のゲーム》外的全部作编曲，《チャイナタウンの殺人鬼》等曲目呈现冷冽利落的吉他都会律动。",
+      "source": "https://www.ponycanyon.co.jp/music/PCCA000050313",
+      "revival": "unknown",
+      "market_note": "缺少可核对的日本发行期专辑成绩与整张专辑的再发现记录。"
+    },
+    {
+      "id": "uwasa-ni-naritai",
+      "kind": "album",
+      "zh": "う・わ・さ・に・な・り・た・い",
+      "ja": "う・わ・さ・に・な・り・た・い",
+      "en": "Uwasa ni Naritai",
+      "aliases": [
+        "うわさになりたい",
+        "Rumor",
+        "Girl in me",
+        "真夏の青写真",
+        "Secret Agent",
+        "JOEPO〜DOWN TOWN"
+      ],
+      "year": 1982,
+      "branch": "都会与律动",
+      "x": -38,
+      "y": -28,
+      "confidence": "verified",
+      "commercial": "unknown",
+      "revival_basis": "reissue",
+      "musicology_note": "EPO 1982 年 5 月推出的第三张原创专辑，衔接《JOEPO》与《VITAMIN E・P・O》。清水信之与大村宪司分担全碟主力编曲，开场曲《Girl in me》邀得 Ray Parker Jr. 作曲献弹，青山纯、伊藤广规与村上秀一坐镇节奏，兼备舞曲张力与轻盈都市叙事。",
+      "source": "https://musicbrainz.org/release-group/d3c1095b-8706-4826-8e3e-5ac5a5c04acf",
+      "revival": "unknown",
+      "market_note": "缺少可核对的日本发行期专辑成绩与整张专辑的再发现记录。"
+    },
+    {
+      "id": "chaki-chaki-club",
+      "kind": "album",
+      "zh": "Chaki Chaki Club",
+      "ja": "CHAKI CHAKI CLUB",
+      "en": "Chaki Chaki Club",
+      "aliases": [
+        "CHAKI CHAKI CLUB",
+        "チャキ・チャキ・クラブ",
+        "宇宙恋愛",
+        "やきもちやきルンバ・ボーイ",
+        "Kiss In The Morning Light"
+      ],
+      "year": 1985,
+      "branch": "都会与律动",
+      "x": -40,
+      "y": -12,
+      "confidence": "verified",
+      "commercial": "unknown",
+      "revival_basis": "unknown",
+      "musicology_note": "中原芽衣子 1985 年 5 月发行的第五张录音室专辑，位于《LOTOS》与《MOODS》之间。本人包办全碟词曲、佐藤准担纲制作与全部编曲并邀今刚、山木秀夫参与录制，《宇宙恋愛》的合成器律动与《やきもちやきルンバ・ボーイ》的拉丁舞曲节拍将她标志性的摩登热带能量推向新阶段。",
+      "source": "https://music.apple.com/jp/album/chaki-chaki-club/720477592",
+      "revival": "unknown",
+      "market_note": "缺少可核对的日本发行期专辑成绩与整张专辑的再发现记录。"
+    },
+    {
+      "id": "my-crew",
+      "kind": "album",
+      "zh": "My Crew",
+      "ja": "MY CREW",
+      "en": "My Crew",
+      "aliases": [
+        "MY CREW",
+        "マイ・クルー",
+        "SUMMER VACATION",
+        "あの波をつかまえて",
+        "SEXY PACIFIC"
+      ],
+      "year": 1984,
+      "branch": "海岸与度假",
+      "x": -38,
+      "y": 74,
+      "confidence": "verified",
+      "commercial": "unknown",
+      "revival_basis": "reissue",
+      "musicology_note": "村田和人 1984 年 7 月发行的第三张录音室专辑，亦是其首次由巡演班底（山本圭右吉他、中西康晴键盘等）进棚的自主制作之作。山下达郎特别编曲并弹奏《あの波をつかまえて》《SEXY PACIFIC》，竹内玛莉亚则于收官名曲《SUMMER VACATION》献声对唱。",
+      "source": "https://musicbrainz.org/release-group/841e6c5e-837f-4143-ae66-cbb9a5ed6f1c",
+      "revival": "unknown",
+      "market_note": "缺少可核对的日本发行期专辑成绩与整张专辑的再发现记录。"
+    },
+    {
+      "id": "gravy-agawa",
+      "kind": "album",
+      "zh": "Gravy",
+      "ja": "GRAVY",
+      "en": "Gravy",
+      "aliases": [
+        "GRAVY",
+        "グレイヴィー",
+        "L.A. Night",
+        "L.A.NIGHT",
+        "Pacific Breeze"
+      ],
+      "year": 1984,
+      "branch": "融合与器乐",
+      "x": -64,
+      "y": -44,
+      "confidence": "verified",
+      "commercial": "unknown",
+      "revival_basis": "reissue",
+      "musicology_note": "阿川泰子 1984 年 6 月赴洛杉矶录制的跨界爵士放克名盘，由 Side Effect 灵魂人物 Augie Johnson 制作编曲，David T. Walker、Bobby Lyle 与 Victor Feldman 等西海岸名手护航；《L.A. Night》历经伦敦舞池到《Pacific Breeze》合辑成为跨越四十年的都市夜色定番。",
+      "source": "https://music.apple.com/jp/album/gravy/1465563444",
+      "revival": "unknown",
+      "market_note": "缺少可核对的日本发行期专辑成绩与整张专辑的再发现记录。"
+    },
+    {
+      "id": "style-kimura",
+      "kind": "album",
+      "zh": "Style",
+      "ja": "Style",
+      "en": "Style",
+      "aliases": [
+        "Style",
+        "スタイル",
+        "電話しないで",
+        "泉に誘って",
+        "Good Morning",
+        "Do You Remember me"
+      ],
+      "year": 1988,
+      "branch": "歌谣与主流",
+      "x": -18,
+      "y": -36,
+      "confidence": "verified",
+      "commercial": "unknown",
+      "revival_basis": "reissue",
+      "musicology_note": "木村惠子 1988 年 5 月发表的出道专辑，由铃木茂全碟制作、编曲并担任吉他，汇聚松本隆填词以及杉真理、加藤和彦、门麻美供曲与今刚客座吉他。《電話しないで》兼具都市舞曲与优雅克制，《泉に誘って》的波萨诺瓦气韵尤为迷人。",
+      "market_note": "近年因《CITY MUSIC TOKYO multiple》收录与日本哥伦比亚黑胶复刻（COJA-9588）重受关注。",
+      "market_source": "https://columbia.jp/artist-info/kimurakeiko/discography/COJA-9588.html",
+      "source": "https://columbia.jp/artist-info/kimurakeiko/discography/COJA-9588.html",
+      "revival": "unknown"
+    },
+    {
+      "id": "tasogare-yamane",
+      "kind": "album",
+      "zh": "たそがれ",
+      "ja": "たそがれ",
+      "en": "Tasogare",
+      "aliases": [
+        "Tasogare",
+        "黄昏",
+        "シティー・ドライブ",
+        "City Drive",
+        "光と風と波と",
+        "山根麻以"
+      ],
+      "year": 1980,
+      "branch": "都会与律动",
+      "x": -48,
+      "y": -38,
+      "confidence": "verified",
+      "commercial": "unknown",
+      "revival_basis": "reissue",
+      "musicology_note": "山根麻衣 1980 年 5 月推出的首张个人专辑，由松下诚首次担纲制作并包办全碟编曲与主力吉他，另收芳野藤丸、安部恭弘供曲。同名曲《たそがれ》与疾走感十足的《シティー・ドライブ》以厚实干练的节奏衬托沙哑女声，堪称松下诚《First Light》之前的重要前奏。",
+      "market_note": "近年多次通过 CITY POP on VINYL 企划限量复刻黑胶，在海内外黑胶藏家与采样文化中热度持久。",
+      "market_source": "https://citypop.onvinyl.jp/item/tea11/",
+      "source": "https://citypop.onvinyl.jp/item/tea11/",
+      "revival": "unknown"
+    },
+    {
+      "id": "love-collection",
+      "kind": "album",
+      "zh": "Love Collection",
+      "ja": "LOVE COLLECTION",
+      "en": "Love Collection",
+      "aliases": [
+        "LOVE COLLECTION",
+        "ラブ・コレクション",
+        "中央フリーウェイ",
+        "雨のステイション"
+      ],
+      "year": 1977,
+      "branch": "民谣与新音乐",
+      "x": 8,
+      "y": -18,
+      "confidence": "verified",
+      "commercial": "unknown",
+      "revival_basis": "reissue",
+      "musicology_note": "Hi-Fi Set 1977 年 2 月发行的第三张原创专辑，由濑尾一三担纲主力编曲。专辑收录荒井由实词曲的《中央フリーウェイ》与《雨のステイション》，以透亮的三声部和声赋予公路与车站叙事迥异于独唱原版的都市电影感。",
+      "source": "https://www.110107.com/s/oto/discography/MHCL-30030",
+      "revival": "unknown",
+      "market_note": "缺少可核对的日本发行期专辑成绩与整张专辑的再发现记录。"
+    },
+    {
+      "id": "light-ace",
+      "kind": "album",
+      "zh": "Light Ace",
+      "ja": "Light Ace",
+      "en": "Light Ace",
+      "aliases": [
+        "Light Ace",
+        "ライト・エース",
+        "わすれておしまい",
+        "Ken Tamura"
+      ],
+      "year": 1981,
+      "branch": "都会与律动",
+      "x": -46,
+      "y": 26,
+      "confidence": "verified",
+      "commercial": "unknown",
+      "revival_basis": "reissue",
+      "musicology_note": "Ken Tamura（ケン田村）1981 年赴洛杉矶 Sound Factory 录制的首张专辑，本人包办全碟词曲、大村雅朗负责全部编曲，Mike Baird、Ian Underwood 与 Waters 和声组等西海岸班底助阵，是 Sony ALDELIGHT 复刻序列中极具代表性的和制 AOR 遗珠。",
+      "market_note": "2024 年入选 Sony Music ALDELIGHT CITY POP 系列再版（MHCL-31010）。",
+      "market_source": "https://www.110107.com/s/oto/discography/MHCL-31010",
+      "source": "https://www.110107.com/s/oto/discography/MHCL-31010",
+      "revival": "unknown"
+    },
+    {
+      "id": "noriki-debut",
+      "kind": "album",
+      "zh": "NORIKI",
+      "ja": "NORIKI",
+      "en": "NORIKI",
+      "aliases": [
+        "NORIKI",
+        "野力奏一",
+        "You Need Me",
+        "Do What You Do",
+        "国分友里恵"
+      ],
+      "year": 1983,
+      "branch": "融合与器乐",
+      "x": -60,
+      "y": -38,
+      "confidence": "verified",
+      "commercial": "unknown",
+      "revival_basis": "collecting",
+      "musicology_note": "键盘手野力奏一率领六人融合乐团 NORIKI 于 1983 年 11 月发表的同名首专。全碟在精致利落的电钢琴与萨克斯融合器乐间，特邀国分友里惠献唱《You Need Me》与《Do What You Do》两首英文都会灵魂乐佳作，成为融合乐跨入 City Pop 的高口碑坐标。",
+      "source": "https://music.apple.com/jp/album/noriki/720349596",
+      "revival": "unknown",
+      "market_note": "缺少可核对的日本发行期专辑成绩与整张专辑的再发现记录。"
+    },
+    {
+      "id": "aru-first",
+      "kind": "album",
+      "zh": "ARU FIRST",
+      "ja": "ARU FIRST",
+      "en": "ARU FIRST",
+      "aliases": [
+        "ARU FIRST",
+        "I'm In Love",
+        "恋は最高",
+        "LAST STEP",
+        "Tokyo Nights"
+      ],
+      "year": 1985,
+      "branch": "都会与律动",
+      "x": -40,
+      "y": -24,
+      "confidence": "verified",
+      "commercial": "unknown",
+      "revival_basis": "reissue",
+      "musicology_note": "高村亚留 1985 年由 Invitation 推出的首张专辑，由笹路正德担纲主力编曲，青山纯与伊藤广规坐镇多首节奏。开场翻唱山下达郎作曲、吉田美奈子填词的《LAST STEP》，紧随其后的《恋は最高（I’M IN LOVE）》则因入选《Tokyo Nights》合辑在海外广为流传。",
+      "source": "https://music.apple.com/jp/album/aru-first/1752429824",
+      "revival": "unknown",
+      "market_note": "缺少可核对的日本发行期专辑成绩与整张专辑的再发现记录。"
+    },
+    {
+      "id": "im-fine-mizukoshi",
+      "kind": "album",
+      "zh": "I'm Fine",
+      "ja": "I'M FINE",
+      "en": "I'm Fine",
+      "aliases": [
+        "I'M FINE",
+        "アイム・ファイン",
+        "Dear Summer Time",
+        "Moonlight and Sweet Night",
+        "Bayside Court",
+        "水越けいこ"
+      ],
+      "year": 1982,
+      "branch": "民谣与新音乐",
+      "x": -28,
+      "y": 34,
+      "confidence": "verified",
+      "commercial": "unknown",
+      "revival_basis": "reissue",
+      "musicology_note": "水越惠子 1982 年远赴洛杉矶 Sunset Sound 录制的创作专辑，本人包办全碟词曲、大村雅朗编曲，邀得 Steve Lukather、Jeff Porcaro、David Paich 等 TOTO 成员及 Bill Champlin 等西海岸顶尖乐手全面护航，《Dear Summer Time》尽显清朗丰润的跨太平洋 AOR 色彩。",
+      "market_note": "2022 年入选环球日本「City Pop Selections」限量再版 CD（UPCY-90114）。",
+      "market_source": "https://www.universal-music.co.jp/mizukoshi-keiko/products/upcy-90114",
+      "source": "https://www.universal-music.co.jp/mizukoshi-keiko/products/upcy-90114",
+      "revival": "unknown"
+    },
+    {
+      "id": "yume-hiko",
+      "kind": "album",
+      "zh": "梦飞行",
+      "ja": "夢飛行",
+      "en": "Yume Hiko",
+      "aliases": [
+        "夢飛行",
+        "Yume Hiko",
+        "アラビアン・ラプソディー",
+        "東京LOVER",
+        "A DREAM OF Eμ"
+      ],
+      "year": 1980,
+      "branch": "融合与器乐",
+      "x": -16,
+      "y": -48,
+      "confidence": "verified",
+      "commercial": "unknown",
+      "revival_basis": "reissue",
+      "musicology_note": "山口美央子 1980 年 11 月发表的出道专辑，本人包办全碟词曲与键盘，由井上鉴担任总监兼编曲、松武秀树负责合成器编程，并集结今刚、林立夫与山木秀夫等乐手；《アラビアン・ラプソディー》《東京LOVER》以细腻晶莹的电子音色构筑出东方幻想风的早期合成器都会流行。",
+      "source": "https://musicbrainz.org/release-group/c0faf419-5eed-4422-8f72-b044c766ecbf",
+      "revival": "unknown",
+      "market_note": "缺少可核对的日本发行期专辑成绩与整张专辑的再发现记录。"
     }
   ],
   "edges": [
@@ -18618,6 +19134,156 @@
       "source": "https://sugiyamakiyotaka.jp/release-archives/#outline_1__1_56"
     },
     {
+      "from": "kadomatsu",
+      "to": "touch-and-go",
+      "role": "artist",
+      "year": 1986,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://www.sonymusic.co.jp/artist/ToshikiKadomatsu/discography/BVCR-1524"
+    },
+    {
+      "from": "junko-ohashi",
+      "to": "point-zero",
+      "role": "artist",
+      "year": 1983,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://www.universal-music.co.jp/ohashi-junko/products/upcy-90154/"
+    },
+    {
+      "from": "miki",
+      "to": "cool-cut",
+      "role": "artist",
+      "year": 1984,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://www.ponycanyon.co.jp/music/PCCA000050313"
+    },
+    {
+      "from": "epo",
+      "to": "uwasa-ni-naritai",
+      "role": "artist",
+      "year": 1982,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://musicbrainz.org/release-group/d3c1095b-8706-4826-8e3e-5ac5a5c04acf"
+    },
+    {
+      "from": "meiko-nakahara",
+      "to": "chaki-chaki-club",
+      "role": "artist",
+      "year": 1985,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://music.apple.com/jp/album/chaki-chaki-club/720477592"
+    },
+    {
+      "from": "kazuhito-murata",
+      "to": "my-crew",
+      "role": "artist",
+      "year": 1984,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://musicbrainz.org/release-group/841e6c5e-837f-4143-ae66-cbb9a5ed6f1c"
+    },
+    {
+      "from": "yasuko-agawa",
+      "to": "gravy-agawa",
+      "role": "artist",
+      "year": 1984,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://music.apple.com/jp/album/gravy/1465563444"
+    },
+    {
+      "from": "keiko-kimura",
+      "to": "style-kimura",
+      "role": "artist",
+      "year": 1988,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://columbia.jp/artist-info/kimurakeiko/discography/COJA-9588.html"
+    },
+    {
+      "from": "mai-yamane",
+      "to": "tasogare-yamane",
+      "role": "artist",
+      "year": 1980,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://citypop.onvinyl.jp/item/tea11/"
+    },
+    {
+      "from": "hi-fi-set",
+      "to": "love-collection",
+      "role": "artist",
+      "year": 1977,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://www.110107.com/s/oto/discography/MHCL-30030"
+    },
+    {
+      "from": "ken-tamura",
+      "to": "light-ace",
+      "role": "artist",
+      "year": 1981,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://www.110107.com/s/oto/discography/MHCL-31010"
+    },
+    {
+      "from": "noriki",
+      "to": "noriki-debut",
+      "role": "artist",
+      "year": 1983,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://music.apple.com/jp/album/noriki/720349596"
+    },
+    {
+      "from": "aru-takamura",
+      "to": "aru-first",
+      "role": "artist",
+      "year": 1985,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://music.apple.com/jp/album/aru-first/1752429824"
+    },
+    {
+      "from": "keiko-mizukoshi",
+      "to": "im-fine-mizukoshi",
+      "role": "artist",
+      "year": 1982,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://www.universal-music.co.jp/mizukoshi-keiko/products/upcy-90114"
+    },
+    {
+      "from": "mioko-yamaguchi",
+      "to": "yume-hiko",
+      "role": "artist",
+      "year": 1980,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "主艺人正式发行专辑。",
+      "source": "https://musicbrainz.org/release-group/c0faf419-5eed-4422-8f72-b044c766ecbf"
+    },
+    {
       "from": "hosono",
       "to": "horo-kosaka",
       "role": "production",
@@ -19936,6 +20602,416 @@
       "confidence": "verified",
       "musicology_note": "铃木茂编曲《サンセット・ラヴソング》和《I’LL BE THERE》。",
       "source": "https://store.vap.co.jp/syousai.asp?item=VPCC-86401"
+    },
+    {
+      "from": "tsuyoshi-kon",
+      "to": "touch-and-go",
+      "role": "guitar",
+      "year": 1986,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "今刚参与专辑日本录音部分电吉他演奏。",
+      "source": "https://www.sonymusic.co.jp/artist/ToshikiKadomatsu/discography/BVCR-1524"
+    },
+    {
+      "from": "nobuyuki-shimizu",
+      "to": "uwasa-ni-naritai",
+      "role": "arrangement",
+      "year": 1982,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "清水信之编曲《Girl in me》《真夏の青写真》《夜の寝息》等大半曲目并包办多重合成器演奏。",
+      "source": "https://musicbrainz.org/release-group/d3c1095b-8706-4826-8e3e-5ac5a5c04acf"
+    },
+    {
+      "from": "kenji-omura",
+      "to": "uwasa-ni-naritai",
+      "role": "arrangement",
+      "year": 1982,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "大村宪司编曲《うわさになりたい》《On Sundays》《ワンダーランド》等四曲。",
+      "source": "https://musicbrainz.org/release-group/d3c1095b-8706-4826-8e3e-5ac5a5c04acf"
+    },
+    {
+      "from": "kenji-omura",
+      "to": "uwasa-ni-naritai",
+      "role": "guitar",
+      "year": 1982,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "大村宪司参与专辑电吉他演奏。",
+      "source": "https://musicbrainz.org/release-group/d3c1095b-8706-4826-8e3e-5ac5a5c04acf"
+    },
+    {
+      "from": "aoyama",
+      "to": "uwasa-ni-naritai",
+      "role": "drums",
+      "year": 1982,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "青山纯担任专辑多首曲目鼓组演奏。",
+      "source": "https://musicbrainz.org/release-group/d3c1095b-8706-4826-8e3e-5ac5a5c04acf"
+    },
+    {
+      "from": "shuichi-murakami",
+      "to": "uwasa-ni-naritai",
+      "role": "drums",
+      "year": 1982,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "村上“Ponta”秀一参与专辑鼓组演奏。",
+      "source": "https://musicbrainz.org/release-group/d3c1095b-8706-4826-8e3e-5ac5a5c04acf"
+    },
+    {
+      "from": "ito-koki",
+      "to": "uwasa-ni-naritai",
+      "role": "bass",
+      "year": 1982,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "伊藤广规参与专辑电贝斯演奏。",
+      "source": "https://musicbrainz.org/release-group/d3c1095b-8706-4826-8e3e-5ac5a5c04acf"
+    },
+    {
+      "from": "tatsuro",
+      "to": "uwasa-ni-naritai",
+      "role": "composition",
+      "year": 1982,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "收官串烧《JOEPO〜DOWN TOWN》包含山下达郎作曲的《DOWN TOWN》。",
+      "source": "https://musicbrainz.org/release-group/d3c1095b-8706-4826-8e3e-5ac5a5c04acf"
+    },
+    {
+      "from": "tsuyoshi-kon",
+      "to": "chaki-chaki-club",
+      "role": "guitar",
+      "year": 1985,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "今刚参与专辑电吉他演奏。",
+      "source": "https://music.apple.com/jp/album/chaki-chaki-club/720477592"
+    },
+    {
+      "from": "keisuke-yamamoto",
+      "to": "my-crew",
+      "role": "guitar",
+      "year": 1984,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "PIPER 主创山本圭右作为村田乐队核心吉他手担纲全碟大部分电吉他演奏与和声。",
+      "source": "https://musicbrainz.org/release-group/841e6c5e-837f-4143-ae66-cbb9a5ed6f1c"
+    },
+    {
+      "from": "tatsuro",
+      "to": "my-crew",
+      "role": "arrangement",
+      "year": 1984,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "山下达郎特别编曲《あの波をつかまえて》并与村田和人共同编曲《SEXY PACIFIC》。",
+      "source": "https://musicbrainz.org/release-group/841e6c5e-837f-4143-ae66-cbb9a5ed6f1c"
+    },
+    {
+      "from": "tatsuro",
+      "to": "my-crew",
+      "role": "guitar",
+      "year": 1984,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "山下达郎在《あの波をつかまえて》《SEXY PACIFIC》中担任电吉他演奏。",
+      "source": "https://musicbrainz.org/release-group/841e6c5e-837f-4143-ae66-cbb9a5ed6f1c"
+    },
+    {
+      "from": "suzuki",
+      "to": "style-kimura",
+      "role": "production",
+      "year": 1988,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "铃木茂出任木村惠子首专《Style》制作人。",
+      "source": "https://columbia.jp/artist-info/kimurakeiko/discography/COJA-9588.html"
+    },
+    {
+      "from": "suzuki",
+      "to": "style-kimura",
+      "role": "arrangement",
+      "year": 1988,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "铃木茂包办全碟十首曲目编曲。",
+      "source": "https://columbia.jp/artist-info/kimurakeiko/discography/COJA-9588.html"
+    },
+    {
+      "from": "suzuki",
+      "to": "style-kimura",
+      "role": "composition",
+      "year": 1988,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "铃木茂谱写《Good Morning》《泉に誘って》《電話しないで》三首开篇核心曲目。",
+      "source": "https://columbia.jp/artist-info/kimurakeiko/discography/COJA-9588.html"
+    },
+    {
+      "from": "suzuki",
+      "to": "style-kimura",
+      "role": "guitar",
+      "year": 1988,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "铃木茂担任专辑主力电吉他演奏。",
+      "source": "https://columbia.jp/artist-info/kimurakeiko/discography/COJA-9588.html"
+    },
+    {
+      "from": "matsumoto",
+      "to": "style-kimura",
+      "role": "lyrics",
+      "year": 1988,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "松本隆为《Good Morning》《泉に誘って》《電話しないで》三首主打曲填词。",
+      "source": "https://columbia.jp/artist-info/kimurakeiko/discography/COJA-9588.html"
+    },
+    {
+      "from": "masamichi-sugi",
+      "to": "style-kimura",
+      "role": "composition",
+      "year": 1988,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "杉真理谱写《シンジラレネーション》。",
+      "source": "https://columbia.jp/artist-info/kimurakeiko/discography/COJA-9588.html"
+    },
+    {
+      "from": "kazuhiko-kato",
+      "to": "style-kimura",
+      "role": "composition",
+      "year": 1988,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "收录加藤和彦作曲的《Do You Remember me》翻唱版。",
+      "source": "https://columbia.jp/artist-info/kimurakeiko/discography/COJA-9588.html"
+    },
+    {
+      "from": "asami-kado",
+      "to": "style-kimura",
+      "role": "composition",
+      "year": 1988,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "门麻美为专辑谱写收官曲《シャレード’88》。",
+      "source": "https://columbia.jp/artist-info/kimurakeiko/discography/COJA-9588.html"
+    },
+    {
+      "from": "tsuyoshi-kon",
+      "to": "style-kimura",
+      "role": "guitar",
+      "year": 1988,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "今刚客座参与专辑电吉他演奏。",
+      "source": "https://columbia.jp/artist-info/kimurakeiko/discography/COJA-9588.html"
+    },
+    {
+      "from": "makoto-matsushita",
+      "to": "tasogare-yamane",
+      "role": "production",
+      "year": 1980,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "松下诚首次担纲完整专辑声音制作人。",
+      "source": "https://citypop.onvinyl.jp/item/tea11/"
+    },
+    {
+      "from": "makoto-matsushita",
+      "to": "tasogare-yamane",
+      "role": "arrangement",
+      "year": 1980,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "松下诚包办专辑绝大部分曲目编曲，确立冷峻干练的都会放克与 AOR 风格。",
+      "source": "https://citypop.onvinyl.jp/item/tea11/"
+    },
+    {
+      "from": "makoto-matsushita",
+      "to": "tasogare-yamane",
+      "role": "guitar",
+      "year": 1980,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "松下诚担纲全碟电吉他与和声演奏。",
+      "source": "https://citypop.onvinyl.jp/item/tea11/"
+    },
+    {
+      "from": "fujimaru-yoshino",
+      "to": "tasogare-yamane",
+      "role": "composition",
+      "year": 1980,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "芳野藤丸谱写《Get Away》与代表作《シティー・ドライブ》。",
+      "source": "https://citypop.onvinyl.jp/item/tea11/"
+    },
+    {
+      "from": "yasuhiro-abe",
+      "to": "tasogare-yamane",
+      "role": "composition",
+      "year": 1980,
+      "weight": 0.8,
+      "confidence": "verified",
+      "musicology_note": "安部恭弘为《光と風と波と》谱曲。",
+      "source": "https://citypop.onvinyl.jp/item/tea11/"
+    },
+    {
+      "from": "arai-yumi",
+      "to": "love-collection",
+      "role": "composition",
+      "year": 1977,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "荒井由实谱写代表曲《中央フリーウェイ》与《雨のステイション》。",
+      "source": "https://www.110107.com/s/oto/discography/MHCL-30030"
+    },
+    {
+      "from": "arai-yumi",
+      "to": "love-collection",
+      "role": "lyrics",
+      "year": 1977,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "荒井由实执笔《中央フリーウェイ》与《雨のステイション》歌词。",
+      "source": "https://www.110107.com/s/oto/discography/MHCL-30030"
+    },
+    {
+      "from": "masaaki-omura",
+      "to": "light-ace",
+      "role": "arrangement",
+      "year": 1981,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "大村雅朗包办《Light Ace》全碟洛杉矶录音编曲。",
+      "source": "https://www.110107.com/s/oto/discography/MHCL-31010"
+    },
+    {
+      "from": "tatsuro",
+      "to": "aru-first",
+      "role": "composition",
+      "year": 1985,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "开场曲《LAST STEP》由山下达郎作曲。",
+      "source": "https://music.apple.com/jp/album/aru-first/1752429824"
+    },
+    {
+      "from": "yoshida-minako",
+      "to": "aru-first",
+      "role": "lyrics",
+      "year": 1985,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "开场曲《LAST STEP》由吉田美奈子填词。",
+      "source": "https://music.apple.com/jp/album/aru-first/1752429824"
+    },
+    {
+      "from": "aoyama",
+      "to": "aru-first",
+      "role": "drums",
+      "year": 1985,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "青山纯担任《恋は最高 (I’M IN LOVE)》等主力曲目鼓手。",
+      "source": "https://music.apple.com/jp/album/aru-first/1752429824"
+    },
+    {
+      "from": "ito-koki",
+      "to": "aru-first",
+      "role": "bass",
+      "year": 1985,
+      "weight": 0.9,
+      "confidence": "verified",
+      "musicology_note": "伊藤广规担任《恋は最高 (I’M IN LOVE)》等主力曲目电贝斯手。",
+      "source": "https://music.apple.com/jp/album/aru-first/1752429824"
+    },
+    {
+      "from": "masaaki-omura",
+      "to": "im-fine-mizukoshi",
+      "role": "arrangement",
+      "year": 1982,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "大村雅朗担纲全碟编曲，赴洛杉矶携 TOTO 乐手班底录制完成。",
+      "source": "https://www.universal-music.co.jp/mizukoshi-keiko/products/upcy-90114"
+    },
+    {
+      "from": "akira-inoue",
+      "to": "yume-hiko",
+      "role": "arrangement",
+      "year": 1980,
+      "weight": 0.95,
+      "confidence": "verified",
+      "musicology_note": "井上鉴出任《夢飛行》音乐总监、全碟编曲并担任电钢琴与合成器演奏。",
+      "source": "https://musicbrainz.org/release-group/c0faf419-5eed-4422-8f72-b044c766ecbf"
+    },
+    {
+      "from": "tsuyoshi-kon",
+      "to": "yume-hiko",
+      "role": "guitar",
+      "year": 1980,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "今刚参与专辑电吉他演奏。",
+      "source": "https://musicbrainz.org/release-group/c0faf419-5eed-4422-8f72-b044c766ecbf"
+    },
+    {
+      "from": "tatsuo-hayashi",
+      "to": "yume-hiko",
+      "role": "drums",
+      "year": 1980,
+      "weight": 0.85,
+      "confidence": "verified",
+      "musicology_note": "林立夫参与专辑鼓组演奏。",
+      "source": "https://musicbrainz.org/release-group/c0faf419-5eed-4422-8f72-b044c766ecbf"
+    },
+    {
+      "from": "point-zero",
+      "to": "cultures-tokyo-nights",
+      "role": "inclusion",
+      "year": 2017,
+      "weight": 0.94,
+      "confidence": "verified",
+      "musicology_note": "该选集收录大桥纯子《POINT ZERO》中的《Dancin’》与《Sensual Night》。",
+      "source": "https://culturesofsoul.com/products/tokyo-nights-female-j-pop-boogie-funk-1981-to-1988"
+    },
+    {
+      "from": "aru-first",
+      "to": "cultures-tokyo-nights",
+      "role": "inclusion",
+      "year": 2017,
+      "weight": 0.94,
+      "confidence": "verified",
+      "musicology_note": "该选集收录高村亚留《ARU FIRST》中的《恋は最高 (I’M IN LOVE)》。",
+      "source": "https://culturesofsoul.com/products/tokyo-nights-female-j-pop-boogie-funk-1981-to-1988"
+    },
+    {
+      "from": "gravy-agawa",
+      "to": "pacific-breeze-1",
+      "role": "inclusion",
+      "year": 2019,
+      "weight": 0.94,
+      "confidence": "verified",
+      "musicology_note": "该选集收录阿川泰子《GRAVY》中的《L.A. Night》。",
+      "source": "https://lightintheattic.net/products/pacific-breeze-japanese-city-pop-aor-boogie-1976-1986"
+    },
+    {
+      "from": "style-kimura",
+      "to": "cmt-multiple",
+      "role": "inclusion",
+      "year": 2023,
+      "weight": 1,
+      "confidence": "verified",
+      "musicology_note": "该选集收录木村惠子《Style》中的《電話しないで》。",
+      "source": "https://shop.columbia.jp/shop/g/gS4902/"
     }
   ],
   "editions": [
@@ -20853,7 +21929,9 @@
         [
           "kaoru-akimoto"
         ],
-        [],
+        [
+          "aru-takamura"
+        ],
         [],
         [],
         [
@@ -21197,6 +22275,11 @@
     "artisan": {
       "discogs": "https://www.discogs.com/master/1303509"
     },
+    "aru-first": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_koK6a2EWmT8qKlOVLW5hwcXDJhrHfz2w4",
+      "apple": "https://music.apple.com/jp/album/aru-first/1752429824",
+      "discogs": "https://www.discogs.com/master/1633543"
+    },
     "aventure": {
       "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mRgSV7okwrXm6X_D7PdTTRFmz8avWw8s4",
       "spotify": "https://open.spotify.com/album/1d26tc3DbvjrYQhrlVvZN8",
@@ -21344,6 +22427,12 @@
       "apple": "https://music.apple.com/jp/album/catch-the-nite/606677114",
       "discogs": "https://www.discogs.com/master/1076923"
     },
+    "chaki-chaki-club": {
+      "spotify": "https://open.spotify.com/album/3FUiHPBzWLMJ4PEtIFaxfz",
+      "apple": "https://music.apple.com/jp/album/chaki-chaki-club/720477592",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/505586"
+    },
     "chefs-special": {
       "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nx2cjiS8UNwwbR7frX4hB242lLJh2FkMU",
       "apple": "https://music.apple.com/us/album/chefs-special/1536716433"
@@ -21371,6 +22460,11 @@
       "spotify": "https://open.spotify.com/album/0JBcQWgE2jz93YdFmYOA4j",
       "apple": "https://music.apple.com/jp/album/cologne/1091191558",
       "discogs": "https://www.discogs.com/master/446906"
+    },
+    "cool-cut": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lD-8dd1XQ8qpE0kFH6gzfsJGQ_b7ozpaY",
+      "apple": "https://music.apple.com/jp/album/cool-cut-remastered/1457961360",
+      "discogs": "https://www.discogs.com/master/853144"
     },
     "coool": {
       "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_km0bV-QJjcEBwasm7xrL8gdmzRd6rIndo",
@@ -21565,6 +22659,11 @@
     "gold-digger": {
       "discogs": "https://www.discogs.com/master/458985"
     },
+    "gravy-agawa": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kCZJ32KWdxqxPgdrMSuzAZdPEjCplIBbU",
+      "apple": "https://music.apple.com/jp/album/gravy/1465563444",
+      "discogs": "https://www.discogs.com/master/47749"
+    },
     "heart-cocktail-hamada": {
       "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_msny0PdZX1NJui3TfDNPzidV1OFSprv7k",
       "spotify": "https://open.spotify.com/album/74K90n0E2BkJMLUAt82SRA",
@@ -21627,6 +22726,11 @@
       "spotify": "https://open.spotify.com/album/3k1Nq98O8w5PVpEWmGBe8z",
       "apple": "https://music.apple.com/gb/album/332036758",
       "discogs": "https://www.discogs.com/master/539073"
+    },
+    "im-fine-mizukoshi": {
+      "apple": "https://music.apple.com/jp/album/im-fine/314345626",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/2388047"
     },
     "im-not-in-love-piper": {
       "spotify": "https://open.spotify.com/album/3hEvfseqRCFSODegZBDq6K",
@@ -21821,6 +22925,11 @@
       "appleJpOnly": true,
       "discogs": "https://www.discogs.com/master/1011377"
     },
+    "light-ace": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kOozIjvw6jq7YZ_OafXmrhZJCQNiwbL1k",
+      "discogs": "https://www.discogs.com/master/1094080",
+      "note": "YouTube Music 为含 3 首加曲的 +THREE 再版。"
+    },
     "lightn-up": {
       "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_miH2__446b9wGVRQMHN1sObSMSS2qaKzE",
       "spotify": "https://open.spotify.com/album/1HkD7anWh1N7oUqQvbHQa7",
@@ -21843,6 +22952,12 @@
       "spotify": "https://open.spotify.com/album/3eUV7xEoXqQb43ek7Db04H",
       "apple": "https://music.apple.com/jp/album/a-long-vacation/1556260397",
       "discogs": "https://www.discogs.com/master/440808"
+    },
+    "love-collection": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_m_kVKcvc6N8BNyeQTgHE7L02MkAx7SQsE",
+      "apple": "https://music.apple.com/jp/album/%E3%83%A9%E3%83%96-%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3/1536765156",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/2136301"
     },
     "love-songs-takeuchi": {
       "spotify": "https://open.spotify.com/album/4m5Rko9RpsBpLS0PsX8zIN",
@@ -22022,6 +23137,13 @@
       "appleJpOnly": true,
       "discogs": "https://www.discogs.com/release/4354106"
     },
+    "my-crew": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_k_jBImavj1wnWxXbJunuvY-Jacztdg3HM",
+      "spotify": "https://open.spotify.com/album/2NyV4qvoz6DhYsUty1AsCC",
+      "apple": "https://music.apple.com/jp/album/my-crew-debut-30th-anniversary-edition/1568355393",
+      "discogs": "https://www.discogs.com/master/1211690",
+      "note": "流媒体为收录加曲的纪念重制版。"
+    },
     "myself-matsubara": {
       "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kNaRbvgvv3-y7xwy3xMQssGvAyXgfLyws",
       "spotify": "https://open.spotify.com/album/4uLCX1wPBIcZmipKHFOrCB",
@@ -22079,6 +23201,12 @@
     "niagara-triangle-vol2": {
       "apple": "https://music.apple.com/jp/album/niagara-triangle-vol-2-40th-anniversary-edition/1611103275",
       "discogs": "https://www.discogs.com/master/666412"
+    },
+    "noriki-debut": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_lIUy7AHQKAupoJQx-3KRW_V21IfPiu-JU",
+      "spotify": "https://open.spotify.com/album/6lxQfXC6TPFnNPtH4afah7",
+      "apple": "https://music.apple.com/jp/album/noriki/720349596",
+      "discogs": "https://www.discogs.com/master/1782882"
     },
     "obscure-ride": {
       "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kPfXiM5bMCQgGHtbcO9NVXwSKXvGqEAWM",
@@ -22234,6 +23362,12 @@
       "spotify": "https://open.spotify.com/album/2KdA0eZh5kenzjSKfPAriM",
       "apple": "https://music.apple.com/jp/album/pocket-park-2008-remastered/1858846505",
       "discogs": "https://www.discogs.com/master/949357"
+    },
+    "point-zero": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nkUoDcv9ZzlJuan20NJQC2yKxTj1BBPBY",
+      "spotify": "https://open.spotify.com/album/07CzCCoVJhKfo5G3H1DEEY",
+      "apple": "https://music.apple.com/jp/album/point-zero/1444159972",
+      "discogs": "https://www.discogs.com/master/1717536"
     },
     "portrait-takeuchi": {
       "spotify": "https://open.spotify.com/album/71F8k5XDB6TqLEDrdzqGrP",
@@ -22542,6 +23676,11 @@
       "apple": "https://music.apple.com/us/album/studio-cat-tsuyoshi-kon/784375642",
       "discogs": "https://www.discogs.com/master/1105215"
     },
+    "style-kimura": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mV9nNljQvP5FK_fObQBDXuiQa1zt5LxnE",
+      "apple": "https://music.apple.com/jp/album/style/1540686292",
+      "discogs": "https://www.discogs.com/master/1101965"
+    },
     "such-a-funky-thang": {
       "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mVUKFO3-Y7M4P5P_sGYfWYhENBD4OgvZE",
       "spotify": "https://open.spotify.com/album/5DeYEMb90tlpu06cmcAmln",
@@ -22611,6 +23750,10 @@
       "spotify": "https://open.spotify.com/album/0dr012aQxGuticnr32vnhG",
       "apple": "https://music.apple.com/jp/album/talio/1537047004",
       "discogs": "https://www.discogs.com/release/16180437"
+    },
+    "tasogare-yamane": {
+      "discogs": "https://www.discogs.com/master/668955",
+      "note": "1980 年完整 10 曲原版暂未全面上架海外主流流媒体，可先通过 Discogs 查阅实体发行。"
     },
     "tea-for-tears": {
       "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nsP95IpF-m3tsUP3Gezw2M9hwytFwgZIM",
@@ -22691,6 +23834,10 @@
       "apple": "https://music.apple.com/jp/album/1596709137",
       "discogs": "https://www.discogs.com/master/861369"
     },
+    "touch-and-go": {
+      "discogs": "https://www.discogs.com/master/426633",
+      "note": "原版整碟暂未上架主流流媒体平台，可先通过 Discogs 查阅实体发行与曲目信息。"
+    },
     "tropic-of-capricorn": {
       "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kM4QmsNWvy0zmKf7hPEzznBAQHdmTjhu0",
       "apple": "https://music.apple.com/jp/album/tropic-of-capricorn/1610488702",
@@ -22746,6 +23893,12 @@
       "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_nnXK8YxhP5xt7hTLwyR8ZvRFKzrWG1qzE",
       "apple": "https://music.apple.com/jp/album/%E3%83%A6%E3%83%BC%E3%83%88%E3%83%94%E3%82%A2/1536761818",
       "discogs": "https://www.discogs.com/master/428209"
+    },
+    "uwasa-ni-naritai": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_njfUumHVc-tlNELfwnDBaSksM_g4c4xSs",
+      "spotify": "https://open.spotify.com/album/4QBE10aTHw6ePoBvvPLFxW",
+      "apple": "https://music.apple.com/jp/album/%E3%81%86-%E3%82%8F-%E3%81%95-%E3%81%AB-%E3%81%AA-%E3%82%8A-%E3%81%9F-%E3%81%84/1529003218",
+      "discogs": "https://www.discogs.com/master/1558623"
     },
     "variety": {
       "spotify": "https://open.spotify.com/album/3CBcuIFKPBBTHy7wLfGudH",
@@ -22847,6 +24000,12 @@
       "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kMXyXewoF-9nSTE2lpoioS-u2g7DNbsFY",
       "discogs": "https://www.discogs.com/master/1109973"
     },
+    "yume-hiko": {
+      "youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_n3z4g0dFBO3LdabXeTF_4Rm7s-K1iD-wY",
+      "apple": "https://music.apple.com/jp/album/%E5%A4%A2%E9%A3%9B%E8%A1%8C/1537222605",
+      "appleJpOnly": true,
+      "discogs": "https://www.discogs.com/master/4296355"
+    },
     "yuming-love-wars": {
       "discogs": "https://www.discogs.com/master/1181182"
     }
@@ -22891,6 +24050,10 @@
     "artisan": {
       "image": "ui/album-art/artisan.jpg",
       "source": "https://musicbrainz.org/release-group/574bfc9e-9efe-30f4-a1db-c74731ddba2f"
+    },
+    "aru-first": {
+      "image": "ui/album-art/aru-first.jpg",
+      "source": "https://music.apple.com/jp/album/aru-first/1752429824"
     },
     "aventure": {
       "image": "ui/album-art/aventure.jpg",
@@ -23008,6 +24171,10 @@
       "image": "ui/album-art/catch-the-nite.jpg",
       "source": "https://music.apple.com/jp/album/catch-the-nite/606677114"
     },
+    "chaki-chaki-club": {
+      "image": "ui/album-art/chaki-chaki-club.jpg",
+      "source": "https://music.apple.com/jp/album/chaki-chaki-club/720477592"
+    },
     "chefs-special": {
       "image": "ui/album-art/chefs-special.jpg",
       "source": "https://music.apple.com/us/album/chefs-special/1536716433"
@@ -23031,6 +24198,10 @@
     "cologne": {
       "image": "ui/album-art/cologne.jpg",
       "source": "https://www.jvcmusic.co.jp/-/Discography/A000886/VEATP-39048.html"
+    },
+    "cool-cut": {
+      "image": "ui/album-art/cool-cut.jpg",
+      "source": "https://music.apple.com/jp/album/cool-cut-remastered/1457961360"
     },
     "coool": {
       "image": "ui/album-art/coool.jpg",
@@ -23176,6 +24347,10 @@
       "image": "ui/album-art/gold-digger.jpg",
       "source": "https://musicbrainz.org/release-group/c0c9accc-56ee-4c98-b25f-d26900152862"
     },
+    "gravy-agawa": {
+      "image": "ui/album-art/gravy-agawa.jpg",
+      "source": "https://music.apple.com/jp/album/gravy/1465563444"
+    },
     "heart-cocktail-hamada": {
       "image": "ui/album-art/heart-cocktail-hamada.jpg",
       "source": "https://music.apple.com/jp/album/%E3%83%8F%E3%83%BC%E3%83%88%E3%82%AB%E3%82%AF%E3%83%86%E3%83%AB/720318718"
@@ -23223,6 +24398,10 @@
     "iijima-rose": {
       "image": "ui/album-art/iijima-rose.jpg",
       "source": "https://www.jvcmusic.co.jp/-/Discography/A000283/VIZL-1648.html"
+    },
+    "im-fine-mizukoshi": {
+      "image": "ui/album-art/im-fine-mizukoshi.jpg",
+      "source": "https://music.apple.com/jp/album/im-fine/314345626"
     },
     "im-not-in-love-piper": {
       "image": "ui/album-art/im-not-in-love-piper.jpg",
@@ -23360,6 +24539,10 @@
       "image": "ui/album-art/life-ozawa.jpg",
       "source": "https://music.apple.com/jp/album/life-2024-remaster/1758304671"
     },
+    "light-ace": {
+      "image": "ui/album-art/light-ace.jpg",
+      "source": "https://www.110107.com/s/oto/discography/MHCL-31010"
+    },
     "lightn-up": {
       "image": "ui/album-art/lightn-up.jpg",
       "source": "https://www.110107.com/s/oto/discography/MHJL-18"
@@ -23375,6 +24558,10 @@
     "long-vacation": {
       "image": "ui/album-art/long-vacation.jpg",
       "source": "https://music.apple.com/jp/album/a-long-vacation/1556260397"
+    },
+    "love-collection": {
+      "image": "ui/album-art/love-collection.jpg",
+      "source": "https://music.apple.com/jp/album/%E3%83%A9%E3%83%96-%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3/1536765156"
     },
     "love-songs-takeuchi": {
       "image": "ui/album-art/love-songs-takeuchi.jpg",
@@ -23504,6 +24691,10 @@
       "image": "ui/album-art/mugshot.jpg",
       "source": "https://music.apple.com/jp/album/mugshot/41280009"
     },
+    "my-crew": {
+      "image": "ui/album-art/my-crew.jpg",
+      "source": "https://music.apple.com/jp/album/my-crew-9-2006-remastered/1576715480"
+    },
     "myself-matsubara": {
       "image": "ui/album-art/myself-matsubara.jpg",
       "source": "https://music.apple.com/jp/album/myself-2009-remastered/1859519519"
@@ -23547,6 +24738,10 @@
     "niagara-triangle-vol2": {
       "image": "ui/album-art/niagara-triangle-vol2.jpg",
       "source": "https://music.apple.com/jp/album/niagara-triangle-vol-2-40th-anniversary-edition/1611103275"
+    },
+    "noriki-debut": {
+      "image": "ui/album-art/noriki-debut.jpg",
+      "source": "https://music.apple.com/jp/album/noriki/720349596"
     },
     "obscure-ride": {
       "image": "ui/album-art/obscure-ride.jpg",
@@ -23663,6 +24858,10 @@
     "pocket-park": {
       "image": "ui/album-art/pocket-park.jpg",
       "source": "https://music.apple.com/jp/album/pocket-park-2008-remastered/1858846505"
+    },
+    "point-zero": {
+      "image": "ui/album-art/point-zero.jpg",
+      "source": "https://music.apple.com/jp/album/point-zero/1444159972"
     },
     "portrait-takeuchi": {
       "image": "ui/album-art/portrait-takeuchi.jpg",
@@ -23908,6 +25107,10 @@
       "image": "ui/album-art/studio-cat.jpg",
       "source": "https://music.apple.com/us/album/studio-cat-tsuyoshi-kon/784375642"
     },
+    "style-kimura": {
+      "image": "ui/album-art/style-kimura.jpg",
+      "source": "https://music.apple.com/jp/album/style/1540686292"
+    },
     "such-a-funky-thang": {
       "image": "ui/album-art/such-a-funky-thang.jpg",
       "source": "https://music.apple.com/jp/album/such-a-funky-thang/1534587825"
@@ -23955,6 +25158,10 @@
     "talio": {
       "image": "ui/album-art/talio.jpg",
       "source": "https://www.jvcmusic.co.jp/-/Discography/A026842/VICL-65441.html"
+    },
+    "tasogare-yamane": {
+      "image": "ui/album-art/tasogare-yamane.jpg",
+      "source": "https://citypop.onvinyl.jp/item/tea11/"
     },
     "tea-for-tears": {
       "image": "ui/album-art/tea-for-tears.jpg",
@@ -24012,6 +25219,10 @@
       "image": "ui/album-art/tokyo-special.jpg",
       "source": "https://musicbrainz.org/release-group/d5117d1d-169c-4661-b3d1-6eda86dd5bc5"
     },
+    "touch-and-go": {
+      "image": "ui/album-art/touch-and-go.jpg",
+      "source": "https://musicbrainz.org/release-group/0fd932d9-3387-4469-a461-66fb8f6080ed"
+    },
     "tropic-of-capricorn": {
       "image": "ui/album-art/tropic-of-capricorn.jpg",
       "source": "https://music.apple.com/jp/album/tropic-of-capricorn/1610488702"
@@ -24055,6 +25266,10 @@
     "utopia": {
       "image": "ui/album-art/utopia.jpg",
       "source": "https://music.apple.com/jp/album/%E3%83%A6%E3%83%BC%E3%83%88%E3%83%94%E3%82%A2/1536761818"
+    },
+    "uwasa-ni-naritai": {
+      "image": "ui/album-art/uwasa-ni-naritai.jpg",
+      "source": "https://music.apple.com/jp/album/%E3%81%86-%E3%82%8F-%E3%81%95-%E3%81%AB-%E3%81%AA-%E3%82%8A-%E3%81%9F-%E3%81%84/1529003218"
     },
     "variety": {
       "image": "ui/album-art/variety.jpg",
@@ -24131,6 +25346,10 @@
     "yoshino-fujimal": {
       "image": "ui/album-art/yoshino-fujimal.jpg",
       "source": "https://wmg.jp/wmjda/discography/26904"
+    },
+    "yume-hiko": {
+      "image": "ui/album-art/yume-hiko.jpg",
+      "source": "https://music.apple.com/jp/album/%E5%A4%A2%E9%A3%9B%E8%A1%8C/1537222605"
     },
     "yuming-love-wars": {
       "image": "ui/album-art/yuming-love-wars.jpg",
