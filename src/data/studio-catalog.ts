@@ -40,8 +40,8 @@ type ArtistRow = [
 const artistRows: ArtistRow[] = [
   ['hiroshi-sato','佐藤博','佐藤博','Hiroshi Sato',['Satō Hiroshi','佐藤 博'],1976,city,-65,-25,
     '1976 年，佐藤发表个人首作《Super Market》。到《Awakening》，佐藤把电钢琴、合成器与可编程鼓组合起来，键盘手也能独自搭建歌曲的节奏。',archive.sato],
-  ['kenji-omura','大村宪司','大村憲司','Kenji Ohmura',['Kenji Omura','Ōmura Kenji','大村憲司'],1978,fusion,-71,17,
-    '早年在赤い鳥弹吉他，随后兼做录音室演奏和编曲。他在 1978 年发表个人唱片《Kenji Shock》，也曾为南佳孝编曲。',archive.ohmura],
+  ['kenji-omura','大村宪司','大村憲司','Kenji Ohmura',['Kenji Omura','Ōmura Kenji','大村憲司'],1977,fusion,-71,17,
+    '早年在赤い鳥弹吉他，随后兼做录音室演奏和编曲，1977 年起活跃于佐藤博《TIME》等录音室名盘，1978 年发表个人唱片《Kenji Shock》，也曾为南佳孝编曲。',archive.ohmura],
   ['naoya-matsuoka','松冈直也','松岡直也','Naoya Matsuoka',['Matsuoka Naoya','松岡直也'],1977,fusion,-74,58,
     '松冈在 1977 年发表《Joyful Feet》。他的作品既有拉丁合奏，也有海边配乐，钢琴与键盘旋律常由康加鼓和天巴鼓托住。',archive.matsuoka],
   ['naoya-matsuoka-wesing','松冈直也与 Wesing','松岡直也＆ウィシング','Naoya Matsuoka & Wesing',['Wesing','Wishing','松岡直也＆ウィシング'],1979,fusion,-77,60,
@@ -58,9 +58,9 @@ const artistRows: ArtistRow[] = [
     '1973 年以《摩天楼のヒロイン》出道。沙哑的人声与自己写的旋律是主线，同一批都市题材作品则可请坂本龙一、大村宪司等人分别编曲。',archive.minamiBio],
   ['junichi-inagaki','稻垣润一','稲垣潤一','Junichi Inagaki',["Jun'ichi Inagaki",'稻垣潤一','稲垣潤一'],1982,pop,18,-34,
     '从驻场打鼓、演唱转入唱片业，1982 年推出《雨のリグレット》。次年的《Shylights》收录他演唱的《ドラマティック・レイン》和《風のアフロディーテ》，两首分别由船山基纪和井上鉴编曲。',archive.inagaki],
-  ['akira-inoue','井上鉴','井上鑑','Akira Inoue',['井上鑑','Inoue Akira','井上鉴'],1981,city,-51,-24,
-    '1981 年为《ルビーの指環》编曲，随后为稻垣润一写编曲，还在《Seaside Lovers》三人合作企划中拿出自己的器乐作品。',archive.arrangerAward],
-  ['keisuke-yamamoto','山本圭右','山本圭右','Keisuke Yamamoto',['山本耕右','Yamamoto Keisuke'],1981,coast,-58,72,
+  ['akira-inoue','井上鉴','井上鑑','Akira Inoue',['井上鑑','Inoue Akira','井上鉴'],1980,city,-51,-24,
+    '1980 年出任山口美央子《夢飛行》音乐总监与全碟编曲，1981 年为《ルビーの指環》编曲，随后为稻垣润一写编曲，还在《Seaside Lovers》三人合作企划中拿出自己的器乐作品。',archive.arrangerAward],
+  ['keisuke-yamamoto','山本圭右','山本圭右','Keisuke Yamamoto',['山本耕右','Yamamoto Keisuke'],1981,coast,-56,75,
     '从乐队前身 SKUNK 到 PIPER，山本担任吉他手并写曲。他在再版文字中讲述三人阵容如何用节奏机、合唱与夏日题材建立唱片的声音。',archive.piperNotes],
   ['the-square','THE SQUARE','ザ・スクェア','THE SQUARE',['T-SQUARE','Tスクエア','ザ・スクエア'],1978,fusion,-79,29,
     '乐队于 1978 年发行首张唱片。1987 年《Truth》仍以 THE SQUARE 署名，安藤正容的电吉他与伊東たけし的萨克斯风、电吹管共同领奏。乐队后来改名为 T-SQUARE。',archive.square],
@@ -122,7 +122,7 @@ const albumRows: AlbumRow[] = [
     '1979 年原发。芳野藤丸的乐队从电视剧《俺たちは天使だ！》配乐转向同名首张唱片，让电视音乐与录音室乐手主导的流行歌在同一时期相遇。',archive.shogun],
   ['truth',['the-square'],'Truth','TRUTH','Truth',1987,fusion,-81,37,'debatable',['トゥルース','Truth T-SQUARE'],
     '1987 年以 THE SQUARE 名义发表。伊東たけし的萨克斯风、电吹管和安藤正容的电吉他共同领奏这张融合乐唱片。',archive.square],
-  ['california-shower',['sadao-watanabe'],'California Shower','カリフォルニア・シャワー','California Shower',1978,fusion,-89,54,'debatable',['California Shower Sadao Watanabe','加州阵雨'],
+  ['california-shower',['sadao-watanabe'],'California Shower','カリフォルニア・シャワー','California Shower',1978,fusion,-86,56,'debatable',['California Shower Sadao Watanabe','加州阵雨'],
     '1978 年 3 月在洛杉矶录音，5 月原发。渡边贞夫的萨克斯风与长笛居前，Dave Grusin、Lee Ritenour、Chuck Rainey 和 Harvey Mason 分别负责键盘、吉他、贝斯和鼓。',archive.california]
 ];
 const albums: AtlasNode[] = albumRows.map(([id,,zh,ja,en,year,branch,x,y,confidence,aliases,musicology_note,source]) => ({

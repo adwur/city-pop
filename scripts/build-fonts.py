@@ -74,6 +74,7 @@ def subset_to_woff2(
     subsetter = Subsetter(options=opts)
     subsetter.populate(unicodes=present)
     subsetter.subset(font)
+    font.flavor = "woff2"
     font.save(str(out_path))
     font.close()
     return present

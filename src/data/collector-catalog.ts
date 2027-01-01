@@ -49,7 +49,7 @@ const albums: RecordRow[] = [
     '日本原版于 1973 年 5 月 1 日发行。《怪傑シルヴァー・チャイルド》由 Mika 填词、高中正义作曲、全团编曲。由这条合作可以回看高中成为个人器乐艺人之前的乐队经验。', debut]],
   ['sadistic-mika-band', ['kurofune', '黑船', '黒船', 'Kurofune', ['Black Ship', 'タイムマシンにおねがい'], 1974, indie, -38, -12, 'debatable',
     '日本原版于 1974 年 11 月 5 日发行。加藤作曲的《タイムマシンにおねがい》之后是三段以嘉永六年六月二日至四日为题的音乐。依据人员往来收在摇滚前史。', blackShip]],
-  ['sadistic-mika-band', ['mika-hot-menu', 'Hot! Menu', 'HOT! MENU', 'Hot! Menu', ['WA-KAH! CHICO', 'テキーラ・サンライズ', 'ミラージュ'], 1975, indie, -42, 24, 'debatable',
+  ['sadistic-mika-band', ['mika-hot-menu', 'Hot! Menu', 'HOT! MENU', 'Hot! Menu', ['WA-KAH! CHICO', 'テキーラ・サンライズ', 'ミラージュ'], 1975, indie, -40, 21, 'debatable',
     '第一期乐队的第三张录音室专辑于 1975 年 11 月 1 日推出。《ミラージュ》由今井裕与高中正义共同作曲，末曲《テキーラ・サンライズ》由 Mika 填词作曲。', menu]],
   ['nanako-sato', ['funny-walkin', 'Funny Walkin’', 'ファニー・ウォーキン', "Funny Walkin'", ['Funny Walking', '赤いドレスでファニー・ウォーキン', '綱渡り', 'サブタレニアン二人ぼっち'], 1977, groove, -26, -12, 'consensus',
     '初版 LP 编号 LX-7016，发行于 1977 年 6 月 25 日。《綱渡り》可听佐藤奈奈子与佐野元春的早期合作，大野雄二为全碟编曲，让爵士和拉格泰姆的节奏进入日语唱作。', funny]],
